@@ -1,0 +1,278 @@
+/* Private prototype: original fantasy chibi and local guided portfolio assistant. */
+.pm-layer{position:fixed;inset:0;pointer-events:none;z-index:42;font-family:Inter,Arial,sans-serif;color:var(--ink,#122033)}
+.pm-layer[hidden],.pm-panel[hidden],.pm-avatar[hidden],.pm-restore[hidden]{display:none!important}
+.pm-avatar{position:absolute;left:0;top:0;width:58px;height:68px;display:grid;place-items:center;pointer-events:auto;cursor:pointer;background:transparent;border:0;padding:0;isolation:isolate;touch-action:manipulation;will-change:transform;filter:drop-shadow(0 3px 4px #0f172a26)}
+.pm-avatar:focus-visible,.pm-panel button:focus-visible,.pm-panel a:focus-visible,.pm-panel input:focus-visible,.pm-restore:focus-visible{outline:2px solid var(--focus,#3269dc);outline-offset:3px;border-radius:12px}
+.pm-avatar::before{content:"";position:absolute;z-index:-1;bottom:2px;width:32px;height:7px;border-radius:50%;background:#10233b25;filter:blur(1px)}
+.pm-avatar:hover .pm-character,.pm-avatar:focus-visible .pm-character{filter:drop-shadow(0 0 8px #8f7cf050)}
+.pm-character{width:53px;height:64px;overflow:visible;transform-origin:50% 85%;shape-rendering:crispEdges;image-rendering:pixelated;transition:filter .15s}
+.pm-avatar.pm-face-left .pm-character{scale:-1 1}
+.pm-character .pm-step-b,.pm-character .pm-wave-pose{display:none}
+.pm-avatar.pm-moving .pm-character{animation:pm-bob .56s steps(2,end) infinite}
+.pm-avatar.pm-moving .pm-character .pm-step-a{animation:pm-step-first .56s steps(1,end) infinite}
+.pm-avatar.pm-moving .pm-character .pm-step-b{display:inline;animation:pm-step-second .56s steps(1,end) infinite}
+.pm-avatar.pm-react .pm-character{animation:pm-cheer .6s steps(3,end) 1}
+.pm-avatar.pm-react .pm-character .pm-idle-arm{display:none}
+.pm-avatar.pm-react .pm-character .pm-wave-pose{display:inline;animation:pm-wave .55s steps(2,end) 2;transform-origin:29px 28px}
+.pm-panel{position:absolute;right:max(15px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));width:min(360px,calc(100vw - 30px));max-height:min(540px,calc(100dvh - 45px));display:flex;flex-direction:column;pointer-events:auto;background:var(--card,#fff);border:1px solid var(--line,#e1e6eb);border-radius:20px;box-shadow:0 12px 45px #18283a33;overflow:hidden;animation:pm-panel-in .18s ease-out;overscroll-behavior:contain}
+.pm-panel h2,.pm-panel p{margin:0}.pm-panel-header{display:flex;gap:10px;align-items:center;padding:15px 15px 12px;border-bottom:1px solid var(--line,#e1e6eb)}
+.pm-panel-title{flex:1;min-width:0}.pm-panel-title h2{font-weight:730;font-size:15px;line-height:1.35;letter-spacing:-.025em}.pm-panel-title p{font-size:11px;color:var(--secondary,#566574);line-height:1.35;margin-top:3px}
+.pm-panel-portrait{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:linear-gradient(145deg,#e4dcff,#cbdffd);border:1px solid #d5d8f6;font-size:18px;color:#5440ad}.pm-close{width:34px;height:34px;flex:none;border:0;border-radius:10px;background:transparent;color:var(--secondary,#526071);font-size:24px;line-height:1;cursor:pointer}.pm-close:hover{background:#80808016}
+.pm-log{padding:14px;min-height:110px;max-height:250px;overflow:auto;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;flex:1}.pm-line{font-size:13px;line-height:1.5;padding:9px 11px;border-radius:12px;max-width:90%;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--bg,#f4f5f7);color:var(--ink,#151c27);align-self:flex-start;border:1px solid var(--line,#e1e6eb)}.pm-line.pm-visitor{align-self:flex-end;background:#2456d2;color:white;border:0}.pm-line a{display:block;color:var(--accent,#2456d2);text-decoration:underline;text-underline-offset:2px;font-weight:650;margin-top:5px}.pm-line button{border:0;background:transparent;color:var(--accent,#2456d2);padding:4px 0;text-decoration:underline;display:block;font:inherit;font-weight:650;cursor:pointer;text-align:left}
+.pm-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}.pm-chip{border:1px solid var(--line,#e1e6eb);border-radius:9px;background:var(--surface,#fff);color:var(--ink,#151c27);font-size:12px;font-weight:650;min-height:33px;padding:5px 9px;cursor:pointer}.pm-chip:hover{color:var(--accent,#2456d2)}
+.pm-form{padding:11px 14px;border-top:1px solid var(--line,#e1e6eb);display:flex;gap:6px;min-width:0}.pm-input{min-width:0;flex:1;height:40px;padding:8px 10px;border:1px solid var(--line,#e1e6eb);border-radius:10px;background:var(--bg,#f5f7f9);color:var(--ink,#151c27);font:inherit;font-size:14px}.pm-send{height:40px;flex:none;font-size:12px;font-weight:700;border-radius:10px;padding:0 12px;border:0;background:#2456d2;color:white;cursor:pointer}
+.pm-settings{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line,#e1e6eb);padding:8px 14px 10px}.pm-settings button{font:inherit;font-size:11px;color:var(--secondary,#526071);border:0;background:transparent;cursor:pointer;padding:7px 0;min-height:30px;text-decoration:underline;text-underline-offset:3px}.pm-settings button:hover{color:var(--accent,#2456d2)}.pm-settings button[disabled]{text-decoration:none;cursor:default}
+.pm-restore{position:absolute;right:max(15px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));pointer-events:auto;background:var(--card,#fff);color:var(--ink,#151c27);padding:8px 12px;min-height:39px;border-radius:999px;border:1px solid var(--line,#e1e6eb);box-shadow:0 4px 14px #18283a16;font:inherit;font-size:12px;cursor:pointer}
+[data-theme=dark] .pm-panel-portrait{background:linear-gradient(145deg,#343052,#283d59);border-color:#4c4a66;color:#d4cbff}[data-theme=dark] .pm-chip{background:#243042}[data-theme=dark] .pm-line{background:#222c3e}[data-theme=dark] .pm-visitor{background:#3267e0;color:white}
+body.video-open .pm-layer,body:has(#about-drawer[open]) .pm-layer{visibility:hidden}
+@keyframes pm-bob{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes pm-step-first{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes pm-step-second{0%,49%{opacity:0}50%,100%{opacity:1}}
+@keyframes pm-cheer{0%,100%{translate:0 0}45%{translate:0 -9px}}
+@keyframes pm-wave{0%,100%{rotate:-9deg}50%{rotate:12deg}}
+@keyframes pm-panel-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:610px){.pm-avatar{width:48px;height:58px}.pm-character{width:44px;height:54px}.pm-panel{right:10px;bottom:10px;width:calc(100vw - 20px);max-height:min(470px,calc(100dvh - 28px))}.pm-log{max-height:180px}.pm-panel-header{padding:12px}.pm-restore{right:10px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){.pm-avatar,.pm-character,.pm-character *,.pm-panel{animation:none!important;transition:none!important}.pm-character .pm-step-a{display:inline!important;opacity:1!important}.pm-character .pm-step-b{display:none!important}.pm-avatar.pm-moving .pm-character .pm-step-b{display:none!important}}
+/* Adventurer v2: physical state poses and shaded pixel effects. */
+.pm-avatar{width:64px;height:76px;touch-action:none;user-select:none;transition:opacity .13s ease-out;filter:drop-shadow(0 3px 4px #17243833);cursor:grab}
+.pm-character{width:61px;height:74px;overflow:visible;transform-origin:50% 92%}
+.pm-avatar:focus-visible{cursor:pointer}.pm-avatar.pm-offstage{opacity:0;pointer-events:none}.pm-avatar[data-activity=held]{cursor:grabbing}
+.pm-avatar::before{bottom:2px;width:36px;height:7px;transition:transform .15s,opacity .15s}.pm-avatar[data-activity=jump]::before,.pm-avatar[data-activity=fall]::before,.pm-avatar[data-activity=held]::before{transform:scaleX(.65);opacity:.2}
+.pm-character .pm-sparkles,.pm-character .pm-sleep-mark,.pm-character .pm-closed-eyes,.pm-character .pm-held-arms,.pm-character .pm-surprise-face,.pm-character .pm-laugh-mouth,.pm-character .pm-dust{display:none}
+.pm-avatar[data-activity=greet] .pm-wave-pose,.pm-avatar[data-activity=wake] .pm-wave-pose,.pm-avatar[data-activity=stretch] .pm-wave-pose,.pm-avatar[data-activity=climb] .pm-wave-pose{display:inline;transform-origin:33px 31px;animation:pm-wave .42s steps(2,end) 2}
+.pm-avatar[data-activity=greet] .pm-idle-arm,.pm-avatar[data-activity=wake] .pm-idle-arm,.pm-avatar[data-activity=stretch] .pm-idle-arm,.pm-avatar[data-activity=climb] .pm-idle-arm{display:none}
+.pm-avatar[data-activity=greet] .pm-sparkles,.pm-avatar[data-activity=jump] .pm-sparkles,.pm-avatar.pm-react .pm-sparkles{display:inline;animation:pm-twinkle .58s steps(2,end) infinite}
+.pm-avatar[data-activity=jump] .pm-character{animation:pm-air .48s ease both}.pm-avatar[data-activity=jump] .pm-step-a{transform:translate(1px,-1px)}
+.pm-avatar[data-activity=climb] .pm-character{animation:pm-climb .34s steps(2,end) infinite}.pm-avatar[data-activity=climb] .pm-step-a{animation:pm-step-first .34s steps(1,end) infinite}.pm-avatar[data-activity=climb] .pm-step-b{display:inline;animation:pm-step-second .34s steps(1,end) infinite}
+.pm-avatar[data-activity=climb]{pointer-events:none}
+.pm-avatar[data-activity=stretch] .pm-character{animation:pm-stretch .8s steps(3,end) both}.pm-avatar[data-activity=stretch] .pm-held-arms{display:inline}
+.pm-avatar[data-activity=sleep] .pm-character{animation:pm-rest .75s steps(2,end) infinite;rotate:-7deg;translate:0 3px}.pm-avatar[data-activity=sleep] .pm-eyes{display:none}.pm-avatar[data-activity=sleep] .pm-closed-eyes,.pm-avatar[data-activity=sleep] .pm-sleep-mark{display:inline}.pm-avatar[data-activity=sleep] .pm-sleep-mark{animation:pm-twinkle 1s steps(2,end) infinite}
+.pm-avatar[data-activity=held] .pm-character{animation:pm-dangle .55s steps(3,end) infinite;rotate:7deg}.pm-avatar[data-activity=held] .pm-held-arms,.pm-avatar[data-activity=held] .pm-surprise-face,.pm-avatar[data-activity=fall] .pm-surprise-face{display:inline}.pm-avatar[data-activity=held] .pm-eyes,.pm-avatar[data-activity=fall] .pm-eyes{display:none}.pm-avatar[data-activity=held] .pm-idle-arm{display:none}.pm-avatar[data-activity=held] .pm-step-a{animation:pm-hang .55s steps(2,end) infinite;transform-origin:24px 39px}
+.pm-avatar[data-activity=fall] .pm-character{animation:pm-fall .6s ease both;rotate:4deg}
+.pm-avatar[data-activity=land] .pm-character{animation:pm-land .26s steps(3,end) both}.pm-avatar[data-activity=land] .pm-dust{display:inline;animation:pm-dust .26s steps(2,end) both}
+.pm-avatar.pm-react .pm-character{animation:pm-tickle .52s steps(4,end) 1!important}.pm-avatar.pm-react .pm-eyes{display:none}.pm-avatar.pm-react .pm-closed-eyes,.pm-avatar.pm-react .pm-laugh-mouth{display:inline}.pm-avatar.pm-react .pm-idle-arm{display:none}.pm-avatar.pm-react .pm-wave-pose{display:inline;transform-origin:33px 31px}
+@keyframes pm-tickle{0%,100%{translate:0 0;rotate:0deg}15%{translate:-2px -2px;rotate:-7deg}35%{translate:2px -5px;rotate:7deg}52%{translate:-1px -2px;rotate:-6deg}70%{translate:1px -3px;rotate:4deg}}
+@keyframes pm-air{0%{scale:1 1;rotate:0deg}45%{scale:.95 1.05;rotate:-7deg}100%{scale:1 1;rotate:0deg}}
+@keyframes pm-climb{0%,100%{translate:0 0;rotate:-5deg}50%{translate:-2px 0;rotate:3deg}}
+@keyframes pm-rest{0%,100%{scale:1 .96}50%{scale:1 .99}}
+@keyframes pm-stretch{0%,100%{scale:1 1;translate:0 0}50%{scale:.92 1.10;translate:0 -1px}}
+@keyframes pm-dangle{0%,100%{rotate:-5deg}50%{rotate:6deg}}
+@keyframes pm-hang{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+@keyframes pm-fall{0%{scale:1 1}80%,100%{scale:.96 1.06}}
+@keyframes pm-land{0%{scale:1 1}35%{scale:1.13 .82}75%{scale:.97 1.03}100%{scale:1 1}}
+@keyframes pm-dust{0%{opacity:0;scale:.7 1}40%{opacity:1}100%{opacity:0;scale:1.25 1}}
+@keyframes pm-twinkle{0%,100%{opacity:.5}50%{opacity:1}}
+@media(max-width:610px){.pm-avatar{width:51px;height:62px}.pm-character{width:49px;height:60px}}
+@media(prefers-reduced-motion:reduce){.pm-avatar{animation:none!important;transition:none!important}.pm-avatar .pm-character,.pm-avatar .pm-character *{animation:none!important;transition:none!important;rotate:0deg!important;translate:0 0!important;transform:none!important}.pm-avatar .pm-sparkles,.pm-avatar .pm-dust,.pm-avatar .pm-sleep-mark,.pm-avatar .pm-wave-pose,.pm-avatar .pm-held-arms{display:none!important}.pm-avatar .pm-idle-arm{display:inline!important}}
+/* Card links remain clickable and safe paths avoid their hitboxes. */
+.pm-avatar.pm-nohit{pointer-events:none}
+/* Private v3: actual card patrol, home marker, and pixel-prop activities. */
+
+
+
+.pm-character .pm-phone-prop,.pm-character .pm-laptop-prop{display:none}
+.pm-avatar[data-activity=phone] .pm-phone-prop,.pm-avatar[data-activity=typing] .pm-laptop-prop,.pm-avatar[data-activity=home] .pm-laptop-prop{display:inline}
+.pm-avatar[data-activity=phone] .pm-idle-arm,.pm-avatar[data-activity=typing] .pm-idle-arm,.pm-avatar[data-activity=home] .pm-idle-arm{display:none}
+.pm-avatar[data-activity=home] .pm-character,.pm-avatar[data-activity=typing] .pm-character{scale:1 .89;translate:0 4px}
+.pm-avatar[data-activity=phone] .pm-tap,.pm-avatar[data-activity=typing] .pm-typing-hand,.pm-avatar[data-activity=home] .pm-typing-hand{animation:pm-type .36s steps(2,end) infinite}
+@keyframes pm-type{0%,100%{translate:0 0}50%{translate:0 -1.5px}}
+@media(prefers-reduced-motion:reduce){.pm-typing-hand,.pm-tap{animation:none!important}}
+
+/* Original front-facing chairless sitting, little boots over the contact button. */
+.pm-seat-art{display:none;position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:65px;height:80px;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 2px #17243844)}
+.pm-avatar[data-activity=home] .pm-character{visibility:hidden}
+.pm-avatar[data-activity=home] .pm-seat-art{display:block}
+.pm-avatar[data-activity=home]::before{display:none}
+.pm-seat-wave-arm{display:none}
+.pm-avatar[data-home-pose=wave] .pm-seat-wave-arm{display:inline;transform-origin:42px 33px;animation:pm-seat-wave .38s steps(3,end) 4}
+.pm-avatar[data-home-pose=wave] .pm-seat-idle-arm,.pm-avatar[data-home-pose=wave] .pm-seat-laptop{display:none}
+.pm-seat-leg-left{transform-box:fill-box;transform-origin:top center;animation:pm-seat-swing 1.15s ease-in-out infinite alternate}
+.pm-seat-leg-right{transform-box:fill-box;transform-origin:top center;animation:pm-seat-swing 1.15s ease-in-out infinite alternate-reverse}
+.pm-seat-hands{animation:pm-bed-type .33s steps(2,end) infinite}
+@keyframes pm-seat-wave{0%,100%{rotate:-9deg}50%{rotate:14deg}}
+@keyframes pm-seat-swing{from{rotate:-10deg;translate:0 -1px}to{rotate:10deg;translate:0 1px}}
+@keyframes pm-bed-type{0%,100%{translate:0 0}50%{translate:0 -1.7px}}
+.pm-avatar.pm-suspended,.pm-avatar.pm-suspended *{animation-play-state:paused!important}
+.pm-magic-return .pm-character .pm-sparkles{display:inline;animation:pm-twinkle .18s steps(2,end) infinite;filter:drop-shadow(0 0 4px #a5b9ff)}
+.pm-magic-return::after{content:"";position:absolute;inset:8px 10px 24px;border:2px solid #a6cdff80;border-radius:50%;animation:pm-magic .65s ease-out infinite;pointer-events:none}
+@keyframes pm-magic{from{scale:.68;opacity:1}to{scale:1.55;opacity:0}}
+@media(max-width:610px){.pm-seat-art{width:53px;height:66px;bottom:-9px}}
+@media(prefers-reduced-motion:reduce){.pm-seat-art *,.pm-magic-return::after{animation:none!important}}
+/* Reserve just the height of the seated character above the real CTA; no recruiter copy is obscured. */
+.hero-actions:has(a.cta[href^="mailto:"]){margin-top:76px}
+@media(max-width:610px){.hero-actions:has(a.cta[href^="mailto:"]){margin-top:63px}}
+/* Only exterior ledges. Desktop row clearance makes the actual physical path possible. */
+
+.pm-avatar[data-activity=magic]{opacity:var(--pm-magic-opacity,1)!important;pointer-events:none}
+.pm-avatar[data-activity=magic].pm-offstage{opacity:0!important}
+.pm-seat-laptop{display:none!important}
+/* Smaller roaming sprite fits 36px physical corridors; contact pose keeps full size. */
+.pm-avatar.pm-roaming{width:28px;height:32px}
+.pm-avatar.pm-roaming .pm-character{width:27px;height:31px}
+.pm-avatar.pm-roaming::before{width:17px;height:3px;bottom:1px}
+.pm-avatar.pm-roaming .pm-seat-art{display:none!important}
+/* Replacement seat art: independent anatomy/props. Keep platform physics elsewhere. */
+.pm-seat-art{display:none;position:absolute;left:50%;top:calc(100% + 4px - 53px);bottom:auto;transform:translateX(-50%);width:64px;height:70px;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px #17243844);shape-rendering:crispEdges}
+.pm-avatar[data-activity=home] .pm-character{visibility:hidden}
+.pm-avatar[data-activity=home] .pm-seat-art{display:block}
+.pm-avatar[data-activity=home]::before{display:none}
+.pm-seat-art .pm-seat-wave-arm,.pm-seat-art .pm-seat-laptop{display:none}
+.pm-avatar[data-home-pose=wave] .pm-seat-wave-arm{display:inline}
+.pm-avatar[data-home-pose=wave] .pm-seat-idle-arm{display:none}
+.pm-avatar[data-home-pose=seated] .pm-seat-idle-arms{display:none}
+.pm-avatar[data-home-pose=seated] .pm-seat-laptop{display:inline}
+.pm-seat-art .pm-seat-leg-left{transform-box:view-box;transform-origin:24px 53px;animation:pm-seat-knee 1.35s ease-in-out infinite alternate}
+.pm-seat-art .pm-seat-leg-right{transform-box:view-box;transform-origin:40px 53px;animation:pm-seat-knee 1.35s ease-in-out infinite alternate-reverse}
+.pm-avatar[data-home-pose=wave] .pm-seat-wave-forearm{transform-box:view-box;transform-origin:49px 39px;animation:pm-seat-palmwave .45s steps(3,end) 4}
+.pm-avatar[data-home-pose=seated] .pm-seat-hand-left{animation:pm-seat-keystroke .42s steps(2,end) infinite}
+.pm-avatar[data-home-pose=seated] .pm-seat-hand-right{animation:pm-seat-keystroke .49s steps(2,end) .16s infinite}
+@keyframes pm-seat-knee{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes pm-seat-palmwave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+@keyframes pm-seat-keystroke{0%,100%{translate:0 0}50%{translate:0 -1px}}
+.pm-avatar.pm-suspended .pm-seat-art,.pm-avatar.pm-suspended .pm-seat-art *{animation-play-state:paused!important}
+@media(max-width:610px){.pm-seat-art{width:54px;height:59.0625px;top:calc(100% + 4px - 44.71875px)}}
+@media(prefers-reduced-motion:reduce){.pm-seat-art *{animation:none!important;transform:none!important;translate:0 0!important}}
+.pm-avatar[data-home-pose=idle] .pm-seat-laptop{display:none!important}
+
+.pm-avatar[data-home-pose=wave] .pm-seat-wave-arm{animation:none!important;transform:none!important}
+
+.pm-avatar[data-activity=home][data-home-pose=seated] .pm-seat-laptop{display:inline!important}
+/* Friendly original roach ornament. Parent controls positioning alongside the seated adventurer. */
+.pm-roach{display:block;width:34px;height:25.5px;overflow:visible;pointer-events:none;shape-rendering:crispEdges;image-rendering:pixelated;filter:drop-shadow(0 1px 1px #18213133)}
+.pm-roach .pm-roach-eyes-open{animation:pm-roach-eye-open 5.3s linear infinite}
+.pm-roach .pm-roach-eyes-closed{opacity:0;animation:pm-roach-eye-closed 5.3s linear infinite}
+.pm-roach .pm-roach-antenna-left{transform-box:view-box;transform-origin:9px 11px;animation:pm-roach-feeler 1.65s ease-in-out infinite alternate}
+.pm-roach .pm-roach-antenna-right{transform-box:view-box;transform-origin:12px 9px;animation:pm-roach-feeler 1.82s ease-in-out .18s infinite alternate-reverse}
+.pm-roach.pm-roach-nudge,.pm-roach-nudge .pm-roach{animation:pm-roach-soft-nudge .65s ease-in-out both}
+.pm-roach .pm-roach-leg-a,.pm-roach .pm-roach-leg-b,.pm-roach .pm-roach-leg-c{transform-box:fill-box;transform-origin:50% 12%}
+.pm-roach.pm-roach-nudge .pm-roach-leg-a,.pm-roach.pm-roach-nudge .pm-roach-leg-c,.pm-roach-nudge .pm-roach .pm-roach-leg-a,.pm-roach-nudge .pm-roach .pm-roach-leg-c{animation:pm-roach-tiny-step .22s steps(2,end) 3}
+.pm-roach.pm-roach-nudge .pm-roach-leg-b,.pm-roach-nudge .pm-roach .pm-roach-leg-b{animation:pm-roach-tiny-step .22s steps(2,end) .04s 3 reverse}
+@keyframes pm-roach-eye-open{0%,44%,47%,84%,87%,100%{opacity:1}44.5%,46.5%,84.5%,86.5%{opacity:0}}
+@keyframes pm-roach-eye-closed{0%,44%,47%,84%,87%,100%{opacity:0}44.5%,46.5%,84.5%,86.5%{opacity:1}}
+@keyframes pm-roach-feeler{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes pm-roach-tiny-step{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes pm-roach-soft-nudge{0%,15%{translate:0 0}40%{translate:4px 0}70%,100%{translate:2px 0}}
+@media(max-width:610px){.pm-roach{width:29px;height:21.75px}}
+@media(prefers-reduced-motion:reduce){.pm-roach,.pm-roach *{animation:none!important;transform:none!important;translate:0 0!important}.pm-roach .pm-roach-eyes-open{opacity:1!important}.pm-roach .pm-roach-eyes-closed{opacity:0!important}}
+/* V7: two fixed document-anchored scenes, no roaming, no card traversal. */
+.pm-avatar{touch-action:manipulation;cursor:pointer}
+.pm-avatar.pm-suspended,.pm-avatar.pm-suspended *,.pm-bottom-scene.pm-suspended,.pm-bottom-scene.pm-suspended *{animation-play-state:paused!important}
+.pm-bottom-scene{position:absolute;top:0;left:0;width:92px;height:78px;pointer-events:none;will-change:transform}
+.pm-bottom-scene[hidden]{display:none!important}
+.pm-bottom-avatar{width:52px;height:62px;transform:none!important;pointer-events:auto}
+.pm-bottom-avatar .pm-seat-art{width:52px;height:56.875px;top:calc(100% + 4px - 43.0625px)}
+.pm-bottom-avatar .pm-seat-push-arm{display:none}
+.pm-bottom-avatar[data-home-pose=push] .pm-seat-push-arm{display:inline}
+.pm-bottom-avatar[data-home-pose=push] .pm-seat-idle-arm{display:none}
+.pm-bottom-avatar .pm-seat-laptop{display:none!important}
+.pm-roach-slot{position:absolute;left:49px;top:41px;width:36px;height:26px;pointer-events:none}
+.pm-roach-slot .pm-roach{position:relative;width:34px;height:25.5px}
+article.about#about{margin-top:57px}
+@media(max-width:610px){.pm-bottom-scene{width:82px;height:70px}.pm-bottom-avatar{width:42px;height:54px}.pm-bottom-avatar .pm-seat-art{width:42px;height:45.9375px;top:calc(100% + 4px - 34.78125px)}.pm-roach-slot{left:40px;top:35px;width:32px;height:23px}.pm-roach-slot .pm-roach{width:29px;height:21.75px}article.about#about{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){.pm-roach,.pm-roach *,.pm-bottom-avatar,.pm-bottom-avatar *{animation:none!important}}
+/* V8: viewport-safe dialog above both independent anchored scenes. */
+.pm-layer .pm-panel{z-index:20;animation:none;transform-origin:center center;will-change:transform,opacity;background:rgba(251,253,255,.92);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(19px) saturate(145%);-webkit-backdrop-filter:blur(19px) saturate(145%);box-shadow:0 20px 70px #16223c45,0 1px 2px #17243822}
+[data-theme=dark] .pm-layer .pm-panel{background:rgba(20,25,36,.94);border-color:#d6e5ff29;box-shadow:0 20px 68px #0009,0 1px 1px #ffffff18}
+.pm-layer .pm-panel.pm-closing{pointer-events:none}
+.pm-bottom-scene{z-index:2}
+.pm-layer>.pm-avatar{z-index:2}
+.pm-roach-slot{display:block;border:0;padding:0;background:transparent;pointer-events:auto;cursor:pointer;outline-offset:3px}
+.pm-roach-slot:focus-visible{outline:2px solid #6c9bff;border-radius:6px}
+.pm-layer .pm-panel-portrait{background:linear-gradient(145deg,#dceaff,#cbe5fd);border:1px solid #aebfe7}
+[data-theme=dark] .pm-layer .pm-panel-portrait{background:#253851;border-color:#516a94}
+@media(prefers-reduced-motion:reduce){.pm-layer .pm-panel{will-change:auto;animation:none!important;transition:none!important}}
+/* V8 Nico rendition: standing/seated eyes retain rig selectors. Real eye blink, no invented portrait. */
+.pm-seat-art .pm-seat-eyes-closed{opacity:0;animation:pm-nico-seat-blink-closed 5.2s linear infinite}
+.pm-seat-art .pm-seat-eyes-open{animation:pm-nico-seat-blink-open 5.2s linear infinite}
+@keyframes pm-nico-seat-blink-open{0%,44%,47%,84%,87%,100%{opacity:1}44.5%,46.5%,84.5%,86.5%{opacity:0}}
+@keyframes pm-nico-seat-blink-closed{0%,44%,47%,84%,87%,100%{opacity:0}44.5%,46.5%,84.5%,86.5%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pm-seat-art .pm-seat-eyes-open{animation:none!important;opacity:1!important}.pm-seat-art .pm-seat-eyes-closed{animation:none!important;opacity:0!important}}
+/* V9: no hover lift under the seated figure; preserve the CTA's visible feedback without moving its plane. */
+.hero-actions a.cta[href^="mailto:"]{transform:none!important;transition:filter .18s ease,box-shadow .18s ease}
+.hero-actions a.cta[href^="mailto:"]:hover{filter:brightness(1.07)}
+.pm-avatar,.pm-avatar:hover,.pm-avatar:focus-visible{cursor:pointer;transition:opacity .13s ease-out}
+.pm-avatar .pm-seat-art{transform:translateX(-50%);pointer-events:none}
+.pm-avatar:hover .pm-seat-art{filter:drop-shadow(0 2px 2px #17243844)}
+/* All poses remain mounted; opacity changes are soft, never a body-position/size animation. */
+.pm-avatar .pm-seat-art .pm-seat-wave-arm,.pm-avatar .pm-seat-art .pm-seat-laptop,.pm-avatar .pm-seat-art .pm-seat-push-arm{display:inline!important;opacity:0;transition:opacity .17s ease-in-out;pointer-events:none}
+.pm-avatar .pm-seat-art .pm-seat-idle-arms,.pm-avatar .pm-seat-art .pm-seat-idle-arm{display:inline!important;opacity:1;transition:opacity .17s ease-in-out}
+.pm-avatar[data-home-pose=wave] .pm-seat-art .pm-seat-wave-arm,.pm-avatar[data-home-pose=seated] .pm-seat-art .pm-seat-laptop,.pm-bottom-avatar[data-home-pose=push] .pm-seat-art .pm-seat-push-arm{opacity:1}
+.pm-avatar[data-home-pose=wave] .pm-seat-art .pm-seat-idle-arm,.pm-avatar[data-home-pose=seated] .pm-seat-art .pm-seat-idle-arms,.pm-bottom-avatar[data-home-pose=push] .pm-seat-art .pm-seat-idle-arm{opacity:0}
+@media(prefers-reduced-motion:reduce){.pm-avatar .pm-seat-art *{transition:none!important}}
+/* V8 Nico rendition: standing/seated eyes retain rig selectors. Real eye blink, no invented portrait. */
+.pm-seat-art .pm-seat-eyes-closed{opacity:0;animation:pm-nico-seat-blink-closed 5.2s linear infinite}
+.pm-seat-art .pm-seat-eyes-open{animation:pm-nico-seat-blink-open 5.2s linear infinite}
+@keyframes pm-nico-seat-blink-open{0%,44%,47%,84%,87%,100%{opacity:1}44.5%,46.5%,84.5%,86.5%{opacity:0}}
+@keyframes pm-nico-seat-blink-closed{0%,44%,47%,84%,87%,100%{opacity:0}44.5%,46.5%,84.5%,86.5%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pm-seat-art .pm-seat-eyes-open{animation:none!important;opacity:1!important}.pm-seat-art .pm-seat-eyes-closed{animation:none!important;opacity:0!important}}
+/* V9 posture: fixed knees, no swinging palms and no independent floating sleeves. */
+.pm-seat-art .pm-seat-leg-left,.pm-seat-art .pm-seat-leg-right{transform-box:view-box;animation-duration:1.75s}
+.pm-seat-art .pm-seat-leg-left{transform-origin:24px 53px;animation-name:pm-nico-calf-swing}
+.pm-seat-art .pm-seat-leg-right{transform-origin:40px 53px;animation-name:pm-nico-calf-swing}
+@keyframes pm-nico-calf-swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.pm-avatar[data-home-pose=wave] .pm-seat-wave-forearm{transform-origin:49px 39px;animation:pm-nico-wave .64s ease-in-out 2}
+@keyframes pm-nico-wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.pm-avatar[data-home-pose=seated] .pm-seat-hand-left,.pm-avatar[data-home-pose=seated] .pm-seat-hand-right,.pm-avatar[data-home-pose=seated] .pm-seat-hands{animation:none!important;translate:0 0!important}
+.pm-avatar[data-home-pose=seated] .pm-seat-fingers-left{animation:pm-nico-keypress .58s steps(2,end) infinite}
+.pm-avatar[data-home-pose=seated] .pm-seat-fingers-right{animation:pm-nico-keypress .66s steps(2,end) .24s infinite}
+@keyframes pm-nico-keypress{0%,100%{translate:0 0}50%{translate:0 1px}}
+.pm-avatar.pm-suspended .pm-seat-art,.pm-avatar.pm-suspended .pm-seat-art *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.pm-seat-art *{animation:none!important;transform:none!important;translate:0 0!important}}
+.pm-avatar[data-home-pose=seated] .pm-seat-head{translate:0 .7px}
+.pm-avatar[data-home-pose=seated] .pm-seat-gaze{translate:0 .65px}
+@media(prefers-reduced-motion:reduce){.pm-avatar[data-home-pose=seated] .pm-seat-head,.pm-avatar[data-home-pose=seated] .pm-seat-gaze{translate:0 0!important}}
+.pm-seat-art .pm-seat-head,.pm-seat-art .pm-seat-gaze{transition:translate .18s ease-in-out}
+@media(prefers-reduced-motion:reduce){.pm-seat-art .pm-seat-head,.pm-seat-art .pm-seat-gaze{transition:none!important}}
+/* Reduced motion removes only animation, not static anatomical head transforms. */
+@media(prefers-reduced-motion:reduce){
+  
+  .pm-character [transform='translate(1.92 5) scale(.92 .82)']{transform:matrix(.92,0,0,.82,1.92,5)!important;transform-origin:0 0;transform-box:view-box}
+}
+/* V10 genuinely seated 3/4 silhouette: fixed horizontal thighs, knee pivot y53, no standing overlap. */
+.pm-seat-art .pm-seat-leg-left{transform-box:view-box;transform-origin:37px 53px;animation:pm-nico-calf-swing 1.8s ease-in-out infinite alternate}
+.pm-seat-art .pm-seat-leg-right{transform-box:view-box;transform-origin:49px 53px;animation:pm-nico-calf-swing 1.8s ease-in-out infinite alternate-reverse}
+@keyframes pm-nico-calf-swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.pm-seat-art .pm-seat-eyes-closed{opacity:0;animation:pm-nico-seat-blink-closed 5.2s linear infinite}
+.pm-seat-art .pm-seat-eyes-open{animation:pm-nico-seat-blink-open 5.2s linear infinite}
+@keyframes pm-nico-seat-blink-open{0%,44%,47%,84%,87%,100%{opacity:1}44.5%,46.5%,84.5%,86.5%{opacity:0}}
+@keyframes pm-nico-seat-blink-closed{0%,44%,47%,84%,87%,100%{opacity:0}44.5%,46.5%,84.5%,86.5%{opacity:1}}
+.pm-seat-art .pm-seat-stretch-arms,.pm-seat-art .pm-seat-coffee,.pm-seat-art .pm-seat-push-arm{display:none}
+.pm-avatar[data-home-pose=stretch] .pm-seat-art .pm-seat-idle-arms,.pm-avatar[data-home-pose=coffee] .pm-seat-art .pm-seat-idle-arms{display:none}
+.pm-avatar[data-home-pose=stretch] .pm-seat-art .pm-seat-stretch-arms,.pm-avatar[data-home-pose=coffee] .pm-seat-art .pm-seat-coffee,.pm-avatar[data-home-pose=push] .pm-seat-art .pm-seat-push-arm{display:inline}
+.pm-avatar[data-home-pose=push] .pm-seat-art .pm-seat-idle-arm{display:none}
+.pm-avatar[data-home-pose=wave] .pm-seat-wave-forearm{transform-box:view-box;transform-origin:44px 39px;animation:pm-nico-wave .64s ease-in-out 2}
+@keyframes pm-nico-wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.pm-avatar[data-home-pose=seated] .pm-seat-hand-left,.pm-avatar[data-home-pose=seated] .pm-seat-hand-right,.pm-avatar[data-home-pose=seated] .pm-seat-hands{animation:none!important;translate:0 0!important}
+.pm-avatar[data-home-pose=seated] .pm-seat-fingers-left{animation:pm-nico-keypress .58s steps(2,end) infinite}
+.pm-avatar[data-home-pose=seated] .pm-seat-fingers-right{animation:pm-nico-keypress .66s steps(2,end) .24s infinite}
+@keyframes pm-nico-keypress{0%,100%{translate:0 0}50%{translate:0 1px}}
+.pm-avatar[data-home-pose=seated] .pm-seat-head{translate:2px 1.2px}
+.pm-avatar[data-home-pose=seated] .pm-seat-gaze{translate:.5px .65px}
+.pm-avatar[data-home-pose=look] .pm-seat-head{animation:pm-nico-look 1.35s ease-in-out both;transform-box:view-box;transform-origin:26px 26px}
+.pm-avatar[data-home-pose=look] .pm-seat-gaze{animation:pm-nico-glance 1.35s ease-in-out both}
+@keyframes pm-nico-look{0%,100%{transform:rotate(0)}40%,75%{transform:rotate(5deg)}}
+@keyframes pm-nico-glance{0%,100%{translate:0 0}35%,80%{translate:1px 0}}
+.pm-avatar[data-home-pose=stretch] .pm-seat-torso{animation:pm-nico-stretch-rise 1.1s ease-in-out both;transform-origin:26px 44px;transform-box:view-box}
+.pm-avatar[data-home-pose=stretch] .pm-seat-head{animation:pm-nico-head-rise 1.1s ease-in-out both}
+@keyframes pm-nico-stretch-rise{0%,100%{transform:scaleY(1)}45%{transform:scaleY(1.04)}}
+@keyframes pm-nico-head-rise{0%,100%{translate:0 0}45%{translate:0 -1px}}
+.pm-avatar[data-home-pose=reposition] .pm-seat-rest-palm-left{animation:pm-nico-reposition .75s ease-in-out both}
+.pm-avatar[data-home-pose=reposition] .pm-seat-rest-palm-right{animation:pm-nico-reposition .75s ease-in-out .18s both}
+@keyframes pm-nico-reposition{0%,100%{translate:0 0}45%{translate:1px 0}}
+.pm-avatar[data-home-pose=coffee] .pm-seat-head{translate:1px .7px}
+.pm-avatar[data-home-pose=coffee] .pm-seat-gaze{translate:.5px .4px}
+.pm-avatar.pm-suspended .pm-seat-art,.pm-avatar.pm-suspended .pm-seat-art *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.pm-seat-art *{animation:none!important;transform:none!important;translate:0 0!important}.pm-seat-art .pm-seat-eyes-open{opacity:1!important}.pm-seat-art .pm-seat-eyes-closed{opacity:0!important}}
+/* States are crossfaded on the same body, not rebuilt. Look retains the grounded laptop with paused hands. */
+.pm-seat-art .pm-seat-idle-arms,.pm-seat-art .pm-seat-wave-arm,.pm-seat-art .pm-seat-laptop,.pm-seat-art .pm-seat-stretch-arms,.pm-seat-art .pm-seat-coffee,.pm-seat-art .pm-seat-push-arm,.pm-seat-art .pm-seat-idle-arm{display:inline!important;transition:opacity .13s ease;opacity:0}
+.pm-seat-art .pm-seat-idle-arms,.pm-seat-art .pm-seat-idle-arm{opacity:1}
+.pm-avatar[data-home-pose=wave] .pm-seat-art .pm-seat-idle-arm,.pm-avatar[data-home-pose=push] .pm-seat-art .pm-seat-idle-arm{opacity:0}
+.pm-avatar[data-home-pose=seated] .pm-seat-art .pm-seat-idle-arms,.pm-avatar[data-home-pose=look] .pm-seat-art .pm-seat-idle-arms,.pm-avatar[data-home-pose=stretch] .pm-seat-art .pm-seat-idle-arms,.pm-avatar[data-home-pose=coffee] .pm-seat-art .pm-seat-idle-arms{opacity:0}
+.pm-avatar[data-home-pose=wave] .pm-seat-art .pm-seat-wave-arm,.pm-avatar[data-home-pose=push] .pm-seat-art .pm-seat-push-arm,.pm-avatar[data-home-pose=seated] .pm-seat-art .pm-seat-laptop,.pm-avatar[data-home-pose=look] .pm-seat-art .pm-seat-laptop,.pm-avatar[data-home-pose=stretch] .pm-seat-art .pm-seat-stretch-arms,.pm-avatar[data-home-pose=coffee] .pm-seat-art .pm-seat-coffee{opacity:1}
+.pm-bottom-avatar .pm-seat-art .pm-seat-laptop{opacity:0!important}
+.pm-avatar[data-home-pose=look] .pm-seat-head{translate:1px 0}
+.pm-avatar[data-home-pose=look] .pm-seat-fingers-left,.pm-avatar[data-home-pose=look] .pm-seat-fingers-right,.pm-avatar[data-home-pose=look] .pm-seat-hands,.pm-avatar[data-home-pose=look] .pm-seat-hand-left,.pm-avatar[data-home-pose=look] .pm-seat-hand-right{animation:none!important;translate:0 0!important}
+@media(prefers-reduced-motion:reduce){.pm-seat-art *{transition:none!important}}
+/* V10 seated pose transitions: stable body and smooth in-place prop changes. */
+.pm-avatar .pm-seat-art .pm-seat-idle-arms,.pm-avatar .pm-seat-art .pm-seat-wave-arm,.pm-avatar .pm-seat-art .pm-seat-laptop,.pm-avatar .pm-seat-art .pm-seat-stretch-arms,.pm-avatar .pm-seat-art .pm-seat-coffee,.pm-avatar .pm-seat-art .pm-seat-push-arm,.pm-avatar .pm-seat-art .pm-seat-idle-arm{transition:opacity .17s ease-in-out}
+@media(prefers-reduced-motion:reduce){.pm-avatar .pm-seat-art *{transition:none!important}}

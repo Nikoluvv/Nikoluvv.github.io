@@ -1,0 +1,380 @@
+(() => {
+  'use strict';
+  if(document.querySelector('#pm-layer')) return;
+  // Original pixel-art rendition of the user-provided Duello protagonist.
+  const sprite=`<svg class="pm-character" viewBox="0 0 48 56" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<!-- Original anime-pixel rendition of the on-screen Duello protagonist. Chestnut fringe, blue-grey eyes, grey tank, red hibiscus shorts, bare feet. -->
+<g class="pm-effects"><g class="pm-sparkles" fill="#e5c581"><path d="M38 5h1v3h3v1h-3v3h-1V9h-3V8h3z"/><rect x="5" y="18" width="2" height="2" fill="#b3d5de"/></g><g class="pm-sleep-mark" fill="#8acbdd"><path d="M35 2h7v2h-2v2h-2v2h4v2h-7V8h2V6h2V4h-4z"/></g></g>
+<!-- Natural opposing strides, rounded ankles and small barefoot silhouettes. -->
+<g class="pm-step-a">
+  <path fill="#60423d" d="M15 42H23V45H22V49H20V51H21V53H19V54H13V53H11V51H13V48H14V45H15Z M27 42H34V46H33V50H34V51H37V53H35V54H28V53H26V50H27Z"/>
+  <path fill="#c18d76" d="M16 43H21V46H20V49H18V51H20V52H18V53H13V52H12V51H14V49H15V46H16Z M28 43H33V46H32V51H34V52H36V53H28V52H27V50H28Z"/>
+  <path fill="#e8b99b" d="M16 43H19V46H18V49H16V51H14V52H13V51H14V48H15V45H16Z M28 43H30V46H29V50H30V52H28Z"/>
+  <path fill="#96665b" d="M20 46H21V49H19V51H20V52H17V50H18V47H20Z M32 47H33V50H34V52H31V50H32Z"/>
+  <path fill="#f3caae" d="M13 52H16V53H13Z M33 52H35V53H33Z"/><rect x="15" y="52" width="1" height="1" fill="#b48672"/><rect x="34" y="52" width="1" height="1" fill="#b48672"/>
+</g>
+<g class="pm-step-b">
+  <path fill="#60423d" d="M15 42H23V46H22V50H24V51H25V53H22V54H15V53H13V50H14V45H15Z M27 42H35V45H34V49H32V51H35V52H36V54H26V53H25V51H27V46Z"/>
+  <path fill="#c18d76" d="M16 43H22V46H21V50H23V52H24V53H15V52H14V50H15V46H16Z M28 43H33V46H32V49H30V51H33V52H35V53H27V52H26V51H28Z"/>
+  <path fill="#e8b99b" d="M16 43H19V46H18V50H19V52H15V50H16Z M28 43H31V46H30V49H28V51H27V50H28Z"/>
+  <path fill="#98685e" d="M21 47H22V50H24V52H21V50H20V48H21Z M32 46H33V49H31V51H34V52H30V50H31V47H32Z"/>
+  <path fill="#f3caae" d="M21 52H23V53H21Z M32 52H35V53H32Z"/><rect x="22" y="52" width="1" height="1" fill="#b48672"/><rect x="33" y="52" width="1" height="1" fill="#b48672"/>
+</g>
+<!-- Hibiscus shorts; two panels and cream-white flower motifs copied in style, not pixels. -->
+<path fill="#592f35" d="M15 35h18v4h3v6H26v-2h-4v2H12v-6h3z"/>
+<path fill="#ac4b4d" d="M15 36h18v4h2v4h-9v-2h-4v2h-9v-4h2z"/>
+<path fill="#ca6560" d="M16 37h6v4h-2v2h-6v-3h2zM27 37h5v3h2v3h-5v-2h-2z"/>
+<path fill="#7f3b40" d="M22 38h4v4h-2v1h-2zM33 40h2v4h-2z"/>
+<g fill="#e6d9c8"><path d="M16 38h1v1h2v1h-2v2h-1v-1h-2v-1h2zM28 38h2v1h1v1h-1v2h-1v-1h-2v-1h2zM19 43h2v1h-2zM32 42h2v1h-2z"/></g>
+<path fill="#e9b1a0" d="M17 37h3v1h-3M29 36h3v1h-3"/>
+<!-- Shoulders and athletic upper body, pale blue-gray scoop-neck tank. -->
+<path fill="#62433e" d="M17 25h5v-2h5v2h4v1h5v3h2v8h-4v4h-6v-1H20v1h-6v-4h-4v-8h2v-3h5z"/>
+<path fill="#c18e78" d="M14 27h7v-3h6v3h7v2h2v7h-3v3h-7v-1h-4v1h-7v-3h-3v-6h2z"/>
+<path fill="#e9b99c" d="M15 27h5v3h-4v4h-3v-4h2zM28 27h5v1h2v4h-3v-2h-4zM22 24h4v3h-4z"/>
+<path fill="#809ba1" d="M17 26h3v3h3v1h3v-1h3v-3h3v5h1v6h-1v2H16v-2h-1v-6h2z"/>
+<path fill="#c3cdca" d="M18 27h1v3h3v1h5v-1h3v-3h1v5h1v5H17v-2h-1v-3h2z"/>
+<path fill="#e2e4d8" d="M18 31h5v1h4v-1h4v3h-2v1h-6v1h-5v-2h-1v-2h1z"/>
+<path fill="#9aaead" d="M30 33h2v4h-2v1H18v-1h6v-1h6zM17 35h1v2h-1z"/>
+<path fill="#73888d" d="M17 38h14v1H17z"/>
+<!-- Arms, extra pose overlays retain the existing rig class contract. -->
+<path fill="#5b413e" d="M11 28h5v4h-1v3h-2v4h-3v2H7v-2H6v-3h2v-5h3z"/>
+<path fill="#c28c76" d="M11 29h4v3h-2v4h-2v3H8v-3h2v-5h1z"/>
+<path fill="#ebbb9c" d="M11 29h2v3h-1v3h-2v3H8v-2h2v-4h1z"/>
+<g class="pm-idle-arm"><path fill="#5b413e" d="M32 28h5v2h2v5h2v4h-1v2h-4v-2h-2v-4h-2z"/><path fill="#c28c76" d="M33 29h4v2h1v4h2v4h-3v-2h-2v-4h-2z"/><path fill="#ebbb9c" d="M34 29h2v3h2v4h1v2h-2v-3h-2v-3h-1z"/></g>
+<g class="pm-wave-pose"><path fill="#5b413e" d="M31 28h5v-1h3v-5h1v-3h4v2h2v4h-2v5h-3v3h-3v3h-5v-3h-2z"/><path fill="#c79178" d="M33 29h4v-1h3v-5h1v-3h3v2h1v2h-2v5h-3v3h-3v2h-3z"/><path fill="#f3c4a4" d="M34 29h3v-1h3v-4h1v-3h2v4h-1v4h-3v2h-4z"/><rect x="41" y="19" width="2" height="2" fill="#f6d2b0"/></g>
+<g transform="translate(1.92 5) scale(.92 .82)"><!-- Neck and face: angular jaw, straight nose, narrow calm eyes and warm chestnut side fringe. -->
+<path fill="#62433e" d="M20 20h8v7h-8z"/><path fill="#c08a75" d="M21 21h6v6h-6z"/><path fill="#e7b597" d="M22 21h4v5h-4z"/>
+<path fill="#5c403c" d="M16 8h17v4h3v5h2v3h-3v3h-3v2h-4v2h-7v-2h-4v-2h-3v-3h-2v-4h2v-5h2z"/>
+<path fill="#c08d78" d="M16 9h17v4h2v4h2v2h-3v3h-3v2h-4v2h-6v-2h-4v-2h-2v-3h-2v-2h2v-5h1z"/>
+<path fill="#e8b99b" d="M18 9h13v3h2v5h1v3h-3v3h-4v2h-6v-2h-3v-3h-2v-4h1v-4h1z"/>
+<path fill="#f2c9ad" d="M18 10h7v2h-4v2h-2v5h-2v-3h1zM23 18h2v3h-2z"/>
+<path fill="#b77c70" d="M31 18h2v2h-2v2h-4v2h-6v-1h5v-2h3v-2h2z"/>
+<path fill="#8d6158" d="M14 17h1v2h-1zM35 17h1v2h-1zM23 20h2v1h-2zM22 23h5v1h-5z"/>
+<g class="pm-eyes"><path fill="#46332f" d="M17 14h5v1h-4v1h-1zM26 14h5v2h-1v-1h-4zM17 17h5v2h-1v1h-4zM26 17h5v3h-4v-1h-1z"/><path fill="#eee7d8" d="M18 17h3v1h-3zM27 17h3v1h-3z"/><path fill="#517782" d="M19 17h2v2h-2zM28 17h2v2h-2z"/><path fill="#ddede6" d="M19 17h1v1h-1zM28 17h1v1h-1z"/></g>
+<g class="pm-closed-eyes" fill="#59423d"><path d="M17 18h2v1h3v1h-3v-1h-2zM26 19h3v-1h2v1h-2v1h-3z"/></g>
+<!-- Chestnut hair: irregular brushed-down fringe, tapered sides and warm highlights. -->
+<path fill="#372b29" d="M12 9h2V6h3V4h4V2h8v1h4v2h3v3h2v6h-2v4h-2v-3h-2v-3h-3v2h-3v-3h-2v4h-3v-2h-3v3h-3v2h-2v-4h-2z"/>
+<path fill="#554036" d="M15 8h3V5h4V3h7v1h4v2h3v6h-2v3h-2v-4h-3v2h-2v-3h-3v4h-2v-2h-3v3h-3v-3h-2z"/>
+<path fill="#765748" d="M17 7h3V5h3V4h5v1h-4v2h-3v3h-3v2h-2V9h1zM26 5h5v1h2v3h-2V7h-4z"/>
+<path fill="#926c52" d="M19 6h3v1h-3zM23 4h3v1h-3zM29 6h2v1h-2z"/>
+<path fill="#43312c" d="M31 7h3v2h2v6h-2v-3h-2v-3h-1zM24 7h2v4h-2v3h-2v-3h2zM18 10h2v3h-2v3h-2v-4h2z"/>
+</g><g class="pm-held-arms"><path fill="#60423d" d="M9 29h5v-6H10v-5H5v4h1v5h3zm25 0h5v-3h3v-4h2v-4h-5v5h-5z"/><path fill="#d6a185" d="M10 24h3v4h-3zm25 0h3v4h-3zM6 19h3v3H6zm34 0h3v3h-3z"/></g>
+<g class="pm-surprise-face" transform="translate(1.92 5) scale(.92 .82)"><path fill="#46332f" d="M17 16h5v4h-5zm9 0h5v4h-5z"/><path fill="#e9efe9" d="M18 17h3v2h-3zM27 17h3v2h-3z"/><path fill="#81594f" d="M23 22h3v2h-3z"/></g>
+<g class="pm-laugh-mouth" transform="translate(1.92 5) scale(.92 .82)"><path fill="#985a56" d="M22 22h6v2h-2v1h-3v-1h-1z"/><rect x="23" y="22" width="4" height="1" fill="#fff0d9"/></g>
+<g class="pm-phone-prop"><path fill="#293642" d="M30 30h8v11h-8z"/><path fill="#6d8f9b" d="M31 31h6v9h-6z"/><rect x="32" y="32" width="4" height="6" fill="#c5e1dc"/><rect x="33" y="39" width="2" height="1" fill="#273740"/><path fill="#e8b99b" d="M29 37h3v3h-3z"/><rect class="pm-tap" x="35" y="36" width="3" height="2" fill="#e8b99b"/></g>
+<g class="pm-laptop-prop"><path fill="#273642" d="M19 36h19l4 12H17z"/><path fill="#6b8392" d="M21 37h16l3 10H19z"/><path fill="#b5d1d2" d="M24 38h12l2 8H22z"/><path fill="#314c5b" d="M20 40h12v1H20z"/><path fill="#273642" d="M15 48h27v3H14z"/><rect x="17" y="48" width="23" height="1" fill="#9daeb4"/><g class="pm-typing-hand" fill="#e8b99b"><path d="M16 45h5v2h-5zM35 45h4v2h-4z"/></g></g>
+<g class="pm-dust" fill="#bdcbd0"><rect x="4" y="51" width="3" height="2"/><rect x="41" y="51" width="3" height="2"/></g>
+</svg>`;
+  const copy={it:{assistant:'Assistente del portfolio',guide:'Risposte guidate · nessun servizio IA collegato',greet:'Ciao! Come posso aiutarti?',placeholder:'Chiedimi dei progetti…',send:'Invia',close:'Chiudi chat',pause:'Pausa animazione',resume:'Riprendi camminata',reduced:'Animazione ridotta attiva',hide:'Nascondi assistente',restore:'Mostra assistente',avatar:'Apri assistente del portfolio',chips:['Progetti','Download','About Me','Contatti'],answers:{projects:'Qui trovi i sei progetti tecnici, con schede e risultati verificati. Ti porto alla panoramica.',downloads:'Puoi scaricare i sei pacchetti pubblici verificati dalle rispettive schede.',about:'Per il percorso e le informazioni pubbliche di Nico consulta About Me.',contact:'La sezione contatti contiene l’indirizzo pubblico scelto da Nico.',unknown:'Per ora conosco solo i collegamenti del portfolio. Le risposte personali saranno aggiunte quando Nico approverà una base di conoscenza.'},labels:{projects:'Vai ai progetti',about:'Apri About Me',contact:'Contatta Nico',ops:'OpsAgent Studio · sorgente ZIP',support:'SupportPilot · sorgente ZIP',qa:'Industrial QA Lab · sorgente ZIP',arena:'ArenaAI Studio · download',dev:'DevPulse · download',sense:'SensePort · download'}},en:{assistant:'Portfolio assistant',guide:'Guided answers · no connected AI service',greet:'Hi! How can I help?',placeholder:'Ask about the projects…',send:'Send',close:'Close chat',pause:'Pause animation',resume:'Resume walking',reduced:'Reduced motion active',hide:'Hide assistant',restore:'Show assistant',avatar:'Open portfolio assistant',chips:['Projects','Downloads','About Me','Contact'],answers:{projects:'Browse the six technical projects, with case studies and verified results. Here is the overview.',downloads:'Six verified public packages are available from their project pages.',about:'For Nico’s publicly shared background and information, see About Me.',contact:'The contact section contains the public email address Nico selected.',unknown:'For now I only know the portfolio navigation. Personal answers can be added later, once Nico approves a knowledge base.'},labels:{projects:'See projects',about:'Open About Me',contact:'Contact Nico',ops:'OpsAgent Studio · source ZIP',support:'SupportPilot · source ZIP',qa:'Industrial QA Lab · source ZIP',arena:'ArenaAI Studio · download',dev:'DevPulse · download',sense:'SensePort · download'}}};
+  const layer=document.createElement('div'); layer.id='pm-layer';layer.className='pm-layer';
+  layer.innerHTML=`<button type="button" class="pm-avatar" id="pm-avatar" aria-haspopup="dialog" aria-controls="pm-panel" aria-expanded="false">${sprite}</button><aside id="pm-panel" class="pm-panel" role="dialog" aria-modal="false" aria-labelledby="pm-heading" hidden><div class="pm-panel-header"><span class="pm-panel-portrait" aria-hidden="true">✦</span><div class="pm-panel-title"><h2 id="pm-heading" tabindex="-1"></h2><p id="pm-guide"></p></div><button type="button" id="pm-close" class="pm-close">×</button></div><div class="pm-log" id="pm-log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="pm-quick" id="pm-quick"></div><form class="pm-form" id="pm-form"><input id="pm-input" class="pm-input" type="text" autocomplete="off" maxlength="160"><button type="submit" id="pm-send" class="pm-send"></button></form><div class="pm-settings"><button type="button" id="pm-pause"></button><button type="button" id="pm-hide"></button></div></aside><button type="button" id="pm-restore" class="pm-restore" hidden></button>`;
+  document.body.append(layer);
+  const contact=document.querySelector('.hero-actions a.cta[href^="mailto:"]');
+    // Original seated Duello protagonist, knee pivot aligned to CTA.
+  const aHome=layer.querySelector('.pm-avatar');aHome.insertAdjacentHTML('beforeend',`<svg class="pm-seat-art" viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+  <!-- V10 three-quarter true seat: pelvis at x16–31,y48–53, two thighs project RIGHT horizontally to knees x37/49,y53. -->
+  <!-- Far shin and foot: knee bends DOWN at (37,53), with a deliberately short visible calf and compact plane of toes. -->
+  <g class="pm-seat-leg-left">
+    <path fill="#60423d" d="M32 50H40V51H42V55H40V59H39V61H40V63H43V65H41V66H34V65H32V63H33V60H34V56H32Z"/>
+    <path fill="#bf8873" d="M33 51H39V52H41V54H39V58H38V61H39V63H42V64H40V65H34V64H33V63H35V60H36V56H33Z"/>
+    <path fill="#e1ae91" d="M34 52H38V53H39V55H37V58H36V60H35V63H34V64H37V63H37V61H38V58H39V55H40V53H34Z"/>
+    <path fill="#f3c7a6" d="M34 52H37V53H34Z M35 63H37V64H35Z M39 63H41V64H39Z"/>
+    <path fill="#996b5f" d="M39 56H40V59H39V61H40V63H39V61H38V58H39Z M38 64H39V65H38Z"/>
+  </g>
+  <!-- Near shin: wider knee, narrow ankle, toes pointing slightly to right. -->
+  <g class="pm-seat-leg-right">
+    <path fill="#60423d" d="M44 50H52V52H54V55H53V59H51V62H53V64H56V65H57V67H53V68H46V67H44V65H45V62H46V59H46V55H43V52H44Z"/>
+    <path fill="#c58f75" d="M45 51H51V53H53V55H52V59H50V62H52V64H55V65H56V66H53V67H46V66H45V65H47V62H48V59H47V55H44V53H45Z"/>
+    <path fill="#ecbb9b" d="M45 52H49V53H51V55H50V58H49V61H48V63H49V65H52V66H48V65H47V63H48V61H47V58H46V55H45Z"/>
+    <path fill="#f5d0ae" d="M46 52H49V53H46Z M47 56H49V57H47Z M50 65H53V66H50Z M54 65H55V66H54Z"/>
+    <path fill="#a16f60" d="M51 56H52V59H50V62H51V64H50V62H49V60H50V58H51Z M52 66H53V67H52Z"/>
+  </g>
+  <!-- Far side of hips sits on ledge; horizontal thigh shape extends distinctly from seat toward right-knee. -->
+  <path fill="#593638" d="M17 42H29V43H35V45H39V47H43V50H41V53H32V52H28V50H23V52H16V50H14V46H17Z"/>
+  <path fill="#a0474a" d="M18 43H29V44H34V46H38V48H42V50H40V52H33V51H29V49H23V51H17V49H15V46H18Z"/>
+  <path fill="#c25c58" d="M19 44H27V45H33V47H37V49H40V51H34V50H29V48H22V49H17V47H19Z"/>
+  <path fill="#dd8170" d="M20 44H26V45H31V46H34V48H31V47H24V46H19Z"/>
+  <path fill="#7b3b40" d="M16 49H22V50H28V51H32V52H18V51H16Z"/>
+  <g fill="#e7d8c3"><path d="M22 44h1v1h2v1h-2v2h-1v-1h-2v-1h2zM31 47h2v1h1v1h-1v2h-1v-1h-2v-1h1zM37 49h2v1h-2z"/></g>
+  <!-- Near hip and long forward thigh: raised upper surface and curved floral hem. -->
+  <path fill="#592e34" d="M21 43H30V44H34V45H40V46H47V47H52V50H54V53H51V54H44V53H39V52H34V51H27V53H20V52H17V49H18V45H21Z"/>
+  <path fill="#b35152" d="M22 44H30V45H34V46H40V47H47V48H51V50H53V52H50V53H45V52H40V51H35V50H27V52H21V51H18V49H19V45H22Z"/>
+  <path fill="#d16c64" d="M24 45H30V46H34V47H40V48H47V49H51V51H48V52H44V51H38V50H32V49H27V50H22V48H21V46H24Z"/>
+  <path fill="#e1937b" d="M26 45H30V46H34V47H40V48H44V49H37V48H32V47H28V46H26Z"/>
+  <path fill="#803e43" d="M19 49H24V50H31V51H37V52H43V53H40V52H35V51H27V53H21V52H19Z"/>
+  <path fill="#9c4648" d="M46 49H51V50H53V52H51V53H48V52H46Z"/>
+  <g fill="#e7d8c3"><path d="M25 46h2v1h2v1h-2v2h-1v-1h-2v-1h1zM36 48h2v1h2v1h-2v1h-1v-1h-2v-1h1zM45 49h1v1h2v1h-2v1h-1v-1h-2v-1h2zM21 50h2v1h-2z"/></g>
+  <!-- Skin is visible at both bent knee caps where shorts stop, not an uninterrupted standing leg. -->
+  <path fill="#c18d76" d="M33 51H39V52H41V53H40V54H34V53H32V52H33Z M45 51H51V52H53V54H51V55H46V54H43V53H44V52H45Z"/>
+  <path fill="#edbfa0" d="M34 51H37V52H39V53H34Z M46 51H49V52H51V53H46Z"/>
+  <path fill="#9e6d60" d="M39 52H41V53H40V54H36V53H39Z M51 53H53V54H51V55H48V54H51Z"/>
+  <!-- Upright upper body leans forward naturally from pelvis. Shoulder width and tank echo the original film. -->
+  <g class="pm-seat-torso">
+    <path fill="#60433e" d="M19 28H22V25H29V28H33V29H38V31H41V35H42V42H39V46H32V45H15V46H11V43H10V35H12V31H15V29H19Z"/>
+    <path fill="#c18d76" d="M20 29H23V26H28V29H33V30H37V32H40V35H41V41H38V44H31V43H15V44H12V41H11V35H13V32H16V30H20Z"/>
+    <path fill="#e9b99b" d="M17 30H21V32H18V34H15V38H13V34H15V32H17Z M31 30H36V31H39V35H37V34H34V32H31Z"/>
+    <path fill="#e0b093" d="M23 26H28V29H31V31H26V30H22V29H23Z"/>
+    <path fill="#667d84" d="M16 29H19V31H21V33H30V31H32V29H35V32H37V36H38V42H36V45H15V42H13V36H15V32H16Z"/>
+    <path fill="#bac8c9" d="M17 30H18V32H21V34H30V32H33V30H34V33H36V36H37V42H35V44H16V42H14V36H16V33H17Z"/>
+    <path fill="#e1e4dc" d="M18 33H21V35H30V34H33V35H35V38H32V39H24V40H17V39H16V35H18Z"/>
+    <path fill="#91a5a9" d="M34 36H36V41H34V43H17V42H25V41H33Z M15 38H17V41H15Z"/>
+    <path fill="#dce0d4" d="M20 40H27V41H20Z"/><path fill="#748a8d" d="M16 44H35V45H16Z"/>
+  </g>
+  <!-- Idle arms on the forward thighs; reposition fingers move independently. -->
+  <g class="pm-seat-idle-arms">
+    <path fill="#60423d" d="M12 31H17V34H16V39H17V42H20V45H24V47H23V50H18V49H15V46H12V43H10V40H11V35H12Z"/>
+    <path fill="#c48e76" d="M13 32H16V35H15V39H16V42H19V45H23V47H22V49H18V48H16V45H13V42H11V40H12V35H13Z"/>
+    <path fill="#edbfa0" d="M13 32H15V36H13V39H12V41H14V43H16V44H18V45H16V44H14V42H12V39H13Z"/>
+    <g class="pm-seat-rest-palm-left"><path fill="#edbfa0" d="M19 45H23V47H22V49H18V48H17V46H19Z"/><rect x="19" y="46" width="3" height="1" fill="#f2cdb0"/></g>
+    <g class="pm-seat-idle-arm">
+      <path fill="#60423d" d="M34 31H39V34H42V39H43V43H46V45H50V48H48V50H43V49H40V47H38V44H36V39H34V34Z"/>
+      <path fill="#c48e76" d="M35 32H38V35H40V39H42V43H45V46H49V48H47V49H43V48H41V46H39V44H37V39H35V34Z"/>
+      <path fill="#edbfa0" d="M36 33H38V36H40V40H41V43H43V45H45V46H43V45H41V43H39V40H38V37H36Z"/>
+      <g class="pm-seat-rest-palm-right"><path fill="#edbfa0" d="M45 45H48V47H49V48H46V49H43V48H44V46H45Z"/><path fill="#f2cdb0" d="M45 46H48V47H45Z"/></g>
+    </g>
+  </g>
+  <!-- Wave anchored on right shoulder, pivot at elbow (44,39), palm and fingers remain attached. -->
+  <g class="pm-seat-wave-arm">
+    <path fill="#60423d" d="M35 31H40V34H42V36H46V40H44V43H40V41H37V38H34V34H35Z"/>
+    <path fill="#c48e76" d="M36 32H39V35H41V37H45V40H42V41H40V39H38V37H36Z"/>
+    <path fill="#edbfa0" d="M37 33H39V36H41V38H39V37H37Z"/>
+    <g class="pm-seat-wave-forearm">
+      <path fill="#60423d" d="M43 38H46V32H47V29H53V32H52V37H50V41H44Z"/>
+      <path fill="#c48e76" d="M46 34H48V30H51V34H50V38H48V40H44V39H46Z"/>
+      <path fill="#edbfa0" d="M48 31H50V35H48V37H46V35H48Z"/>
+      <path fill="#98635d" d="M47 28V25H45V24H44V22H46V23H47V20H49V19H51V21H53V20H55V23H56V28H55V30H49V29H47Z"/>
+      <path fill="#edc0a3" d="M48 27V24H46V23H47V24H49V20H50V23H51V22H52V24H53V22H54V25H55V28H53V29H49V28H48Z"/>
+      <path fill="#f6d5b9" d="M49 21H50V23H49Z M51 23H52V25H51Z M49 25H51V27H49Z"/>
+      <path fill="#c28d78" d="M53 25H55V28H53Z M49 28H53V29H49Z"/>
+    </g>
+  </g>
+  <!-- Stretch: two connected arms rise diagonally, elbows soft and hands relaxed overhead. -->
+  <g class="pm-seat-stretch-arms">
+    <path fill="#60423d" d="M12 31H17V29H14V26H12V22H9V18H8V15H5V17H4V22H7V27H9V31H11V35H15V33H12Z"/>
+    <path fill="#c78f77" d="M13 32H15V30H13V27H11V23H8V19H7V16H6V18H5V21H8V26H10V30H12Z"/>
+    <path fill="#efd0a9" d="M7 16H8V19H7Z M9 22H11V25H9Z M12 28H14V30H12Z"/>
+    <path fill="#60423d" d="M35 31H40V29H43V25H45V21H48V17H49V15H52V17H53V22H50V27H47V31H43V35H39V33H35Z"/>
+    <path fill="#c78f77" d="M36 32H39V30H42V26H44V22H47V18H49V16H51V18H52V21H49V26H46V30H42V33H39Z"/>
+    <path fill="#efd0a9" d="M49 16H50V19H49Z M45 22H47V25H45Z M41 28H43V30H41Z"/>
+  </g><svg class="pm-seat-head" x="0.7" y="4.5" width="50.4" height="50.96" viewBox="0 0 48 56" preserveAspectRatio="none" overflow="visible"><!-- Neck and face: angular jaw, straight nose, narrow calm eyes and warm chestnut side fringe. -->
+<path fill="#62433e" d="M20 20h8v7h-8z"/><path fill="#c08a75" d="M21 21h6v6h-6z"/><path fill="#e7b597" d="M22 21h4v5h-4z"/>
+<path fill="#5c403c" d="M16 8h17v4h3v5h2v3h-3v3h-3v2h-4v2h-7v-2h-4v-2h-3v-3h-2v-4h2v-5h2z"/>
+<path fill="#c08d78" d="M16 9h17v4h2v4h2v2h-3v3h-3v2h-4v2h-6v-2h-4v-2h-2v-3h-2v-2h2v-5h1z"/>
+<path fill="#e8b99b" d="M18 9h13v3h2v5h1v3h-3v3h-4v2h-6v-2h-3v-3h-2v-4h1v-4h1z"/>
+<path fill="#f2c9ad" d="M18 10h7v2h-4v2h-2v5h-2v-3h1zM23 18h2v3h-2z"/>
+<path fill="#b77c70" d="M31 18h2v2h-2v2h-4v2h-6v-1h5v-2h3v-2h2z"/>
+<path fill="#8d6158" d="M14 17h1v2h-1zM35 17h1v2h-1zM23 20h2v1h-2zM22 23h5v1h-5z"/>
+<g class="pm-seat-face pm-seat-eyes-open"><path fill="#46332f" d="M17 14h5v1h-4v1h-1zM26 14h5v2h-1v-1h-4zM17 17h5v2h-1v1h-4zM26 17h5v3h-4v-1h-1z"/><path fill="#eee7d8" d="M18 17h3v1h-3zM27 17h3v1h-3z"/><g class="pm-seat-gaze"><path fill="#517782" d="M19 17h2v2h-2zM28 17h2v2h-2z"/><path fill="#ddede6" d="M19 17h1v1h-1zM28 17h1v1h-1z"/></g></g>
+<g class="pm-seat-eyes-closed" fill="#59423d"><path d="M17 18h2v1h3v1h-3v-1h-2zM26 19h3v-1h2v1h-2v1h-3z"/></g>
+<!-- Chestnut hair: irregular brushed-down fringe, tapered sides and warm highlights. -->
+<path fill="#372b29" d="M12 9h2V6h3V4h4V2h8v1h4v2h3v3h2v6h-2v4h-2v-3h-2v-3h-3v2h-3v-3h-2v4h-3v-2h-3v3h-3v2h-2v-4h-2z"/>
+<path fill="#554036" d="M15 8h3V5h4V3h7v1h4v2h3v6h-2v3h-2v-4h-3v2h-2v-3h-3v4h-2v-2h-3v3h-3v-3h-2z"/>
+<path fill="#765748" d="M17 7h3V5h3V4h5v1h-4v2h-3v3h-3v2h-2V9h1zM26 5h5v1h2v3h-2V7h-4z"/>
+<path fill="#926c52" d="M19 6h3v1h-3zM23 4h3v1h-3zM29 6h2v1h-2z"/>
+<path fill="#43312c" d="M31 7h3v2h2v6h-2v-3h-2v-3h-1zM24 7h2v4h-2v3h-2v-3h2zM18 10h2v3h-2v3h-2v-4h2z"/>
+</svg>  <!-- Real typing: laptop flat on the forward thighs. Wrists reach keys; tiny independent finger taps and forward gaze. -->
+  <g class="pm-seat-laptop">
+    <path fill="#60423d" d="M12 31H17V35H16V39H18V42H23V44H28V46H29V49H26V50H21V48H17V46H14V43H10V40H11V35H12Z M35 31H40V35H42V39H44V42H46V44H50V47H49V49H44V48H41V46H38V43H36V39H35V35H34Z"/>
+    <path fill="#c48e76" d="M13 32H16V35H15V39H17V43H22V45H27V47H28V49H26V49H22V47H18V45H15V42H11V40H12V35H13Z M36 32H39V35H41V39H43V43H45V45H49V47H48V48H44V47H42V45H39V43H37V39H36V35H35Z"/>
+    <path fill="#edbfa0" d="M13 33H15V37H13V40H15V42H18V43H21V45H24V46H21V45H17V44H15V42H12V40H13Z M36 33H38V36H40V39H41V42H43V44H45V46H43V45H41V43H39V41H38V38H36Z"/>
+    <!-- Keyboard base: rear edge nearest torso; broad flat plane extends over both thighs. -->
+    <path fill="#263544" d="M25 44H47V45H51V48H53V51H55V53H24V52H22V49H23V46H25Z"/>
+    <path fill="#829aa9" d="M26 44H46V46H50V48H52V51H24V48H25V46H26Z"/>
+    <path fill="#4d6879" d="M28 45H45V46H48V48H50V50H25V48H27V46H28Z"/>
+    <path fill="#bbcad0" d="M28 46H30V47H28Z M31 46H33V47H31Z M34 46H36V47H34Z M37 46H39V47H37Z M40 46H42V47H40Z M43 46H46V47H43Z M26 48H30V49H26Z M45 48H49V49H45Z"/>
+    <g class="pm-seat-hands">
+      <g class="pm-seat-hand-left"><path fill="#a87166" d="M24 44H28V45H31V47H30V49H26V48H23V46H24Z"/><path fill="#edc0a3" d="M25 44H27V45H30V47H29V48H26V47H24V46H25Z"/><rect x="25" y="44" width="2" height="1" fill="#f7d8bd"/><g class="pm-seat-fingers-left"><path fill="#c8947e" d="M28 47H31V48H30V49H27V48H28Z"/><rect x="28" y="47" width="2" height="1" fill="#edc0a3"/></g></g>
+      <g class="pm-seat-hand-right"><path fill="#a87166" d="M44 44H47V45H49V47H48V49H44V48H42V46H43V45H44Z"/><path fill="#edc0a3" d="M44 44H46V45H48V47H46V48H44V47H43V46H44Z"/><rect x="44" y="44" width="2" height="1" fill="#f7d8bd"/><g class="pm-seat-fingers-right"><path fill="#c8947e" d="M44 47H47V49H44V48H43V47H44Z"/><rect x="44" y="47" width="2" height="1" fill="#edc0a3"/></g></g>
+    </g>
+    <!-- Lid rotates up from visible front hinge (x30–54,y50), oblique 3/4 view with metallic back and top bevel. -->
+    <path fill="#1e303f" d="M33 35H48V36H50V40H51V44H52V48H54V51H55V53H24V51H29V48H30V44H31V40H32V36H33Z"/>
+    <path fill="#617b8c" d="M34 36H48V37H49V40H50V44H51V48H52V50H30V48H31V44H32V40H33V37H34Z"/>
+    <path fill="#9cb1ba" d="M35 37H48V38H48V39H46V38H35V42H33V40H34V38H35Z"/>
+    <path fill="#3c566a" d="M49 41H50V44H51V48H52V49H31V48H49Z"/>
+    <path fill="#d1dfdb" d="M41 42H43V43H44V44H43V45H41V44H40V43H41Z"/>
+    <path fill="#263b4c" d="M24 51H55V53H24Z"/>
+    <path fill="#b0c1c8" d="M25 51H54V52H25Z"/><rect x="43" y="52" width="2" height="1" fill="#9bccb9"/>
+  </g>
+  <!-- Coffee break inspired by the end of the actual short, optional: near hand holds a small rounded cup and forearm touches shoulder. -->
+  <g class="pm-seat-coffee">
+    <path fill="#60423d" d="M12 31H17V35H16V39H17V42H20V45H24V48H22V50H17V48H14V45H11V42H10V40H11V35H12Z"/>
+    <path fill="#c78f77" d="M13 32H16V35H15V39H16V42H19V45H23V48H21V49H17V47H15V44H12V41H11V40H12V35H13Z"/>
+    <path fill="#edbfa0" d="M13 33H15V37H13V40H15V43H17V44H19V46H21V48H18V47H15V44H13V41H12V39H13Z"/>
+    <path fill="#60423d" d="M35 31H40V35H43V39H46V38H48V34H46V30H43V27H39V27H36V30H39V33H42V36H40V38H37V36H35Z"/>
+    <path fill="#c78f77" d="M36 32H39V36H42V39H44V38H47V34H45V31H42V28H39V29H40V31H43V35H41V39H39V37H37Z"/>
+    <path fill="#edbfa0" d="M37 33H39V36H41V38H42V36H44V33H42V31H40V29H41V30H44V32H46V35H44V38H42V40H39V37H37Z"/>
+    <g class="pm-seat-cup"><path fill="#364b56" d="M36 24H46V26H48V29H46V31H36V29H34V26H36Z"/><path fill="#b3c9cc" d="M36 25H45V27H46V29H44V30H37V29H35V26H36Z"/><path fill="#e0e5df" d="M37 25H43V26H37Z M36 27H38V29H36Z"/><rect x="38" y="25" width="5" height="1" fill="#8b644f"/></g>
+  </g>
+</svg>`);
+  const $=id=>document.getElementById(id),avatar=$('pm-avatar'),panel=$('pm-panel'),log=$('pm-log'),quick=$('pm-quick'),input=$('pm-input'),pauseButton=$('pm-pause'),restore=$('pm-restore');
+  const about=document.querySelector('article.about#about');
+  // A fixed scene only exists on the homepage. No floating follower on detail pages.
+  if(!contact||!about){layer.remove();return}
+  const bottomScene=document.createElement('div');bottomScene.id='pm-bottom-scene';bottomScene.className='pm-bottom-scene';bottomScene.hidden=true;
+  const bottomAvatar=avatar.cloneNode(true);bottomAvatar.id='pm-bottom-avatar';bottomAvatar.classList.add('pm-bottom-avatar');bottomAvatar.setAttribute('aria-expanded','false');
+  bottomScene.append(bottomAvatar);layer.append(bottomScene);
+  bottomAvatar.querySelector('.pm-seat-art').insertAdjacentHTML('beforeend',`<g class="pm-seat-push-arm"><path fill="#60423d" d="M35 31H39V34H43V37H46V40H51V42H56V43H61V44H64V47H62V49H57V47H51V45H46V43H42V40H38V37H35Z"/><path fill="#c48e76" d="M36 32H38V35H42V38H45V41H50V43H56V44H61V45H63V47H58V46H52V44H47V42H43V39H39V36H36Z"/><path fill="#edbfa0" d="M37 33H38V36H42V39H45V42H50V44H56V45H60V46H57V45H51V44H46V42H43V40H39V37H37Z"/><path fill="#f6d5b9" d="M59 44H61V45H63V46H59Z"/><path fill="#98635d" d="M58 47H62V48H58Z"/></g>`);
+  const roach=document.createElement('button');roach.type='button';roach.className='pm-roach-slot';roach.id='pm-roach-button';roach.setAttribute('aria-haspopup','dialog');roach.setAttribute('aria-controls','pm-panel');roach.setAttribute('aria-expanded','false');
+  roach.innerHTML=`<svg class="pm-roach" viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+  <!-- Original friendly pixel roach facing left; warm copper wing shells inspired by the color of the short's own poster. -->
+  <g class="pm-roach-far-legs">
+    <g class="pm-roach-leg-a"><path fill="#35242a" d="M14 18H16V21H13V24H11V23H10V22H12V20H14Z"/><path fill="#a55336" d="M14 19H15V21H13V23H12V21H14Z"/></g>
+    <g class="pm-roach-leg-b"><path fill="#35242a" d="M23 18H25V21H26V25H24V22H22V19H23Z"/><path fill="#a55336" d="M23 19H24V21H25V24H24V22H23Z"/></g>
+    <g class="pm-roach-leg-c"><path fill="#35242a" d="M30 19H32V21H34V24H38V26H33V25H32V23H30Z"/><path fill="#b46b3c" d="M31 20H32V22H33V24H35V25H33V24H32V23H31Z"/></g>
+  </g>
+  <!-- Chest/body underside and segmented abdomen. -->
+  <path fill="#291e25" d="M9 10H11V8H16V7H24V8H29V10H33V12H36V15H38V18H39V21H36V23H28V24H20V23H14V21H10V19H8V15H9Z"/>
+  <path fill="#583124" d="M11 12H14V10H23V11H28V13H32V15H35V18H37V21H34V22H27V23H21V22H15V20H12V18H10V15H11Z"/>
+  <path fill="#88472b" d="M15 17H20V18H26V20H33V21H35V22H28V23H21V22H16V21H14V19H15Z"/>
+  <path fill="#b66d36" d="M16 19H20V20H25V21H29V22H21V21H17V20H16Z"/>
+  <path fill="#3c2929" d="M18 20H19V22H18Z M23 21H24V23H23Z M29 21H30V22H29Z"/>
+  <!-- Upper elytra: curved faceted chestnut shell, amber top-left specular highlight, central seam. -->
+  <path fill="#3a2326" d="M14 8H19V7H25V8H30V10H34V13H36V16H38V19H36V21H30V20H25V19H21V18H17V17H14V15H12V11H14Z"/>
+  <path fill="#82422b" d="M15 9H19V8H25V9H30V11H33V14H35V16H37V19H35V20H30V19H25V18H20V17H17V16H15V14H13V11H15Z"/>
+  <path fill="#bc6b34" d="M16 9H23V10H29V11H31V13H34V15H35V17H33V18H29V17H24V16H20V15H17V14H15V11H16Z"/>
+  <path fill="#e6a14c" d="M17 9H23V10H27V11H29V12H25V11H18V12H16V11H17Z M31 13H33V15H34V17H32V15H31Z"/>
+  <path fill="#f3c878" d="M18 9H21V10H18Z M16 11H17V13H16Z M29 12H30V13H29Z"/>
+  <path fill="#8f492e" d="M18 14H24V15H28V16H31V17H34V19H30V18H25V17H21V16H18Z"/>
+  <path fill="#4a2827" d="M17 15H20V16H24V17H29V18H33V19H29V18H24V17H20V16H17Z"/>
+  <path fill="#a95930" d="M23 18H26V19H31V20H34V21H28V20H24V19H23Z"/>
+  <!-- Rounded dark chest plate, head angled toward the adventurer. -->
+  <path fill="#28232a" d="M9 10H12V8H16V9H18V12H17V15H15V18H10V17H7V15H6V12H7V11H9Z"/>
+  <path fill="#70402f" d="M9 11H12V9H16V10H17V12H16V15H14V17H10V16H8V15H7V12H9Z"/>
+  <path fill="#bd7745" d="M10 10H14V11H12V13H10V14H8V12H10Z"/>
+  <path fill="#dfad68" d="M10 10H12V11H10Z"/>
+  <path fill="#4a3030" d="M15 12H17V15H15V17H12V16H14V14H15Z"/>
+  <!-- Large readable little ivory eyes, cyan pupils; expressions animate without moving the head. -->
+  <g class="pm-roach-eyes-open">
+    <path fill="#221d28" d="M7 12H10V15H9V16H7V15H6V13H7Z M11 11H14V12H15V15H14V16H11V15H10V12H11Z"/>
+    <path fill="#f7e8ce" d="M7 13H9V15H7Z M11 12H14V15H11Z"/>
+    <path fill="#4a9f9e" d="M7 14H8V15H7Z M11 13H13V15H11Z"/>
+    <path fill="#1e3c4d" d="M7 14H8V15H7Z M11 14H12V15H11Z"/>
+    <path fill="#fffdf3" d="M7 13H8V14H7Z M12 12H13V13H12Z"/>
+  </g>
+  <g class="pm-roach-eyes-closed" fill="#241f29">
+    <path d="M6 14H7V15H9V14H10V15H9V16H7V15H6Z M10 14H11V15H14V14H15V15H14V16H11V15H10Z"/>
+  </g>
+  <path fill="#cf8b71" d="M11 16H13V17H11Z"/><path fill="#241d27" d="M8 16H9V17H11V16H12V17H11V18H9V17H8Z"/>
+  <!-- Two long segmented feelers with hinge pivots at the head. -->
+  <g class="pm-roach-antenna-left">
+    <path fill="#412a2c" d="M9 11H7V10H5V9H3V7H1V5H2V6H4V8H6V9H8V10H9Z"/>
+    <path fill="#c47f49" d="M2 5H3V6H2Z M4 7H5V8H4Z M6 9H7V10H6Z"/>
+  </g>
+  <g class="pm-roach-antenna-right">
+    <path fill="#412a2c" d="M12 9H10V7H9V5H7V3H5V2H3V1H6V2H8V4H10V6H11V8H12Z"/>
+    <path fill="#c47f49" d="M4 1H5V2H4Z M7 3H8V4H7Z M10 6H11V7H10Z"/>
+  </g>
+  <!-- Three near-side legs with pads, lean joints and warm highlights. -->
+  <g class="pm-roach-near-legs">
+    <g class="pm-roach-leg-a"><path fill="#39242a" d="M12 17H15V19H13V21H11V23H12V25H9V26H6V24H9V21H11V19H12Z"/>
+      <path fill="#b56b38" d="M13 18H14V19H12V21H10V24H8V25H7V24H9V21H11V19H13Z"/>
+      <path fill="#e7a95d" d="M12 19H13V20H12Z M9 22H10V23H9Z"/></g>
+    <g class="pm-roach-leg-b"><path fill="#39242a" d="M19 20H22V22H20V24H22V27H21V29H17V27H19V26H17V23H19Z"/>
+      <path fill="#af6336" d="M20 21H21V22H19V24H20V26H21V28H19V27H20V26H18V24H19V22H20Z"/>
+      <path fill="#e3a15a" d="M20 21H21V22H20Z M19 24H20V25H19Z"/></g>
+    <g class="pm-roach-leg-c"><path fill="#39242a" d="M28 20H31V22H33V24H34V26H36V28H32V27H31V25H29V23H27V21H28Z"/>
+      <path fill="#b56b38" d="M29 21H30V23H32V24H33V26H34V27H32V25H30V23H29Z"/>
+      <path fill="#e3a15a" d="M29 21H30V22H29Z M31 23H32V24H31Z"/></g>
+  </g>
+</svg>`;bottomScene.append(roach);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=false,dismissed=false,opened=false,closing=false,panelMotion=null,active='',origin=null,scheduled=0,timer=0,lastTick=performance.now(),reactTimer=0,chatTimer=0,forcedPushUntil=0,forcedWaveUntil=0,pendingClick=false;
+  let elapsed={top:0,bottom:0};
+  avatar.dataset.activity='home';bottomAvatar.dataset.activity='home';avatar.dataset.anchor='contact';bottomAvatar.dataset.anchor='about';avatar.dataset.homePose='wave';bottomAvatar.dataset.homePose='idle';const messages=[{type:'answer',intent:'greet'}],intents=['projects','downloads','about','contact'];
+  const lang=()=>document.documentElement.lang==='en'?'en':'it',tr=()=>copy[lang()];
+  function localLink(page,fragment=''){
+    const u=new URL(page,location.href);u.searchParams.set('lang',lang());const theme=document.documentElement.dataset.theme;if(theme==='dark'||theme==='light')u.searchParams.set('theme',theme);if(fragment)u.hash=fragment;return u.href;
+  }
+  function updateCopy(){const t=tr();avatar.setAttribute('aria-label',t.avatar);avatar.title=t.avatar;bottomAvatar.setAttribute('aria-label',t.avatar);bottomAvatar.title=t.avatar;roach.setAttribute('aria-label',lang()==='en'?'Open assistant from the little cockroach':'Apri assistente dallo scarafaggino');roach.title=lang()==='en'?'Open assistant':'Apri assistente';$('pm-heading').textContent=t.assistant;$('pm-guide').textContent=t.guide;$('pm-close').setAttribute('aria-label',t.close);$('pm-close').title=t.close;input.placeholder=t.placeholder;input.setAttribute('aria-label',t.placeholder);$('pm-send').textContent=t.send;pauseButton.textContent=reduced.matches?t.reduced:paused?(lang()==='en'?'Resume animation':'Riprendi animazione'):t.pause;pauseButton.disabled=reduced.matches;$('pm-hide').textContent=t.hide;restore.textContent=t.restore;quick.replaceChildren();t.chips.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='pm-chip';b.textContent=v;b.addEventListener('click',()=>submit(v,intents[i]));quick.append(b)});renderLog()}
+  function appendLink(node,label,url){const a=document.createElement('a');a.textContent=label;a.href=url;node.append(a)}
+  function renderLog(){const t=tr();log.replaceChildren();for(const m of messages){const node=document.createElement('div');node.className='pm-line'+(m.type==='user'?' pm-visitor':'');node.textContent=m.type==='user'?m.text:m.intent==='greet'?t.greet:t.answers[m.intent];if(m.type==='answer'){const l=t.labels;if(m.intent==='projects')appendLink(node,l.projects,localLink('index.html','progetti'));if(m.intent==='downloads'){appendLink(node,l.ops,localLink('opsagent.html','download'));appendLink(node,l.support,localLink('supportpilot.html','download'));appendLink(node,l.qa,localLink('industrial-qa-lab.html','download'));appendLink(node,l.arena,localLink('arenaai.html','download'));appendLink(node,l.dev,localLink('devpulse.html','download'));appendLink(node,l.sense,localLink('senseport.html','download'))}if(m.intent==='about')appendLink(node,l.about,localLink('index.html','about'));if(m.intent==='contact'){const c=document.querySelector('a[href^="mailto:"]');if(c)appendLink(node,l.contact,c.getAttribute('href'))}}log.append(node)}log.scrollTop=log.scrollHeight}
+  function intentFor(value){const s=value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(/\b(download|downloads|scarica\w*|zip|sorgent\w*|source)\b/.test(s))return'downloads';if(/\b(contatt\w*|contact|email|mail)\b/.test(s))return'contact';if(/\b(about|profilo|background|bio|biografia|curriculum)\b/.test(s))return'about';if(/\b(progett\w*|project\w*|opsagent|supportpilot|industrial|arenaai|devpulse|senseport|duello)\b/.test(s))return'projects';return'unknown'}
+  function submit(value,forced){const text=String(value).trim().slice(0,160);if(!text)return;messages.push({type:'user',text},{type:'answer',intent:forced||intentFor(text)});if(messages.length>31)messages.splice(1,2);input.value='';renderLog()}
+  $('pm-form').addEventListener('submit',e=>{e.preventDefault();submit(input.value)});
+  // Bloom from the visible clicked illustration. Positioning is independent of the two document-anchored scenes.
+  const sceneButtons=[avatar,bottomAvatar,roach];
+  function setPose(a,pose){if(a.dataset.homePose!==pose)a.dataset.homePose=pose;}
+  const artRect=a=>(a===roach?a.querySelector('.pm-roach'):a?.querySelector('.pm-seat-art'))?.getBoundingClientRect()||a?.getBoundingClientRect();
+  const originVisible=a=>!!a&&a.offsetParent&&!a.classList.contains('pm-offstage')&&a.getAttribute('aria-hidden')!=='true';
+  function stopPanelMotion(){if(panelMotion){panelMotion.onfinish=null;panelMotion.cancel();panelMotion=null}}
+  function placePanel(source){
+    const vw=document.documentElement.clientWidth,vh=innerHeight,pad=12,topLimit=Math.min(vh-120,(document.querySelector('header,.detail-header')?.getBoundingClientRect().bottom||52)+12);
+    panel.style.maxHeight=Math.max(130,Math.min(vw<=610?470:540,vh-topLimit-pad))+'px';panel.style.left='auto';panel.style.right=pad+'px';panel.style.top='auto';panel.style.bottom=pad+'px';
+    const base=panel.getBoundingClientRect(),r=source&&originVisible(source)?artRect(source):null,w=base.width,h=base.height;
+    let x,y;
+    if(r&&vw>610){x=r.left>w+26?r.left-w-14:r.right+14;if(x+w>vw-pad)x=vw-w-pad;y=r.top+r.height/2-h*.58;}
+    else if(r){x=(vw-w)/2;y=r.top>=h+topLimit+12?r.top-h-12:r.bottom+h+12<=vh?r.bottom+12:vh-h-pad;}
+    else{x=vw-w-pad;y=vh-h-pad;}
+    x=clamp(x,pad,Math.max(pad,vw-w-pad));y=clamp(y,topLimit,Math.max(topLimit,vh-h-pad));
+    const bottom=Math.max(pad,vh-y-h);panel.style.left=Math.round(x)+'px';panel.style.right='auto';panel.style.bottom=Math.round(bottom)+'px';
+    panel.style.maxHeight=Math.max(130,Math.min(vw<=610?470:540,vh-bottom-topLimit))+'px';
+  }
+  function sourceTransform(sourceRect,to){
+    if(!sourceRect||!to.width||!to.height)return'translate(0px,8px) scale(.96)';
+    const dx=sourceRect.left+sourceRect.width/2-(to.left+to.width/2),dy=sourceRect.top+sourceRect.height/2-(to.top+to.height/2);
+    const sx=clamp(sourceRect.width/to.width,.07,.35),sy=clamp(sourceRect.height/to.height,.07,.35);
+    return 'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')';
+  }
+  function openPanel(source){
+    pendingClick=false;if(dismissed||opened||closing)return;opened=true;origin=source||avatar;const from=artRect(origin);
+    stopPanelMotion();panel.classList.remove('pm-closing');panel.inert=false;panel.removeAttribute('aria-hidden');panel.hidden=false;
+    for(const a of sceneButtons)a.setAttribute('aria-expanded',String(a===origin));
+    updateCopy();placePanel(origin);const to=panel.getBoundingClientRect();panel.dataset.origin=origin.id;panel.dataset.transition='open';panel.dataset.originX=String(Math.round(from.left+from.width/2));panel.dataset.originY=String(Math.round(from.top+from.height/2));
+    if(!reduced.matches&&panel.animate){panelMotion=panel.animate([{opacity:.12,transform:sourceTransform(from,to),borderRadius:'30px'},{offset:.76,opacity:1,transform:'translate(0px,0px) scale(1.015,.997)',borderRadius:'20px'},{opacity:1,transform:'none',borderRadius:'20px'}],{duration:340,easing:'cubic-bezier(.18,.92,.28,1)',fill:'both'});panelMotion.onfinish=()=>{stopPanelMotion();panel.dataset.transition='idle'}}
+    else panel.dataset.transition='idle';
+    $('pm-heading').focus({preventScroll:true});render();
+  }
+  function closePanel(restoreFocus=true){
+    if(!opened||closing)return;closing=true;const source=origin,valid=originVisible(source),sourceRect=valid?artRect(source):null;
+    const fromTransform=getComputedStyle(panel).transform,fromOpacity=getComputedStyle(panel).opacity;stopPanelMotion();const to=panel.getBoundingClientRect();
+    for(const a of sceneButtons)a.setAttribute('aria-expanded','false');panel.classList.add('pm-closing');panel.inert=true;panel.dataset.transition='close';
+    if(restoreFocus&&!dismissed&&valid)source.focus({preventScroll:true});
+    function finish(){stopPanelMotion();panel.hidden=true;panel.classList.remove('pm-closing');panel.removeAttribute('aria-hidden');panel.dataset.transition='idle';opened=false;closing=false;origin=null;render()}
+    if(!reduced.matches&&panel.animate){panelMotion=panel.animate([{opacity:fromOpacity,transform:fromTransform==='none'?'none':fromTransform},{opacity:0,transform:sourceRect?sourceTransform(sourceRect,to):'translate(0px,7px) scale(.96)'}],{duration:sourceRect?245:145,easing:'cubic-bezier(.45,.02,.8,.40)',fill:'both'});panelMotion.onfinish=finish}
+    else finish();
+  }
+  function activate(source,e){
+    if(closing||pendingClick)return;if(opened){closePanel();return}if(e.detail===0||reduced.matches){openPanel(source);return}
+    pendingClick=true;const fromBottom=source===bottomAvatar||source===roach,now=performance.now();
+    // Fixed pose changes only; cursor proximity and repeated input never move or restart the figure.
+    if(fromBottom){forcedPushUntil=now+650;bottomScene.classList.add('pm-roach-nudge');setPose(bottomAvatar,'push')}
+    else{forcedWaveUntil=now+650;setPose(avatar,'wave')}
+    clearTimeout(chatTimer);chatTimer=setTimeout(()=>openPanel(source),120);
+  }  for(const a of sceneButtons)a.addEventListener('click',e=>activate(a,e));$('pm-close').addEventListener('click',()=>closePanel());  $('pm-hide').addEventListener('click',()=>{dismissed=true;pendingClick=false;clearTimeout(chatTimer);closePanel(false);restore.hidden=false;restore.focus({preventScroll:true});render()});
+  restore.addEventListener('click',()=>{dismissed=false;restore.hidden=true;render();const a=active==='bottom'?bottomAvatar:active==='top'?avatar:null;if(a)a.focus({preventScroll:true})});
+  pauseButton.addEventListener('click',()=>{if(!reduced.matches){paused=!paused;updateCopy();render()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened&&!document.body.classList.contains('video-open')&&!document.querySelector('#about-drawer[open]')){e.preventDefault();closePanel()}});
+  let oldLang=lang();new MutationObserver(()=>{if(lang()!==oldLang){oldLang=lang();updateCopy();render()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});reduced.addEventListener?.('change',()=>{updateCopy();render()});
+  const clamp=(n,l,u)=>Math.max(l,Math.min(u,n));
+  function visible(box,top){return box.x>=0&&box.x+box.w<=document.documentElement.clientWidth+1&&box.y>=top&&box.y+box.h<=innerHeight+1}
+  function place(a,x,y){a.style.transform='translate3d('+Math.round(x)+'px,'+Math.round(y)+'px,0)';a.dataset.worldX=String(Math.round(x+scrollX));a.dataset.worldY=String(Math.round(y+scrollY));}
+  function setVisible(a,show){a.classList.toggle('pm-offstage',!show);a.classList.toggle('pm-suspended',!show||paused||reduced.matches);a.tabIndex=show?0:-1;a.setAttribute('aria-hidden',String(!show))}
+  function render(){scheduled=0;const topBar=(document.querySelector('header,.detail-header')?.getBoundingClientRect().bottom||52)+3,
+    v=contact.getBoundingClientRect(),bw=avatar.offsetWidth||64,bh=avatar.offsetHeight||76,
+    t={x:v.left+(v.width-bw)/2,y:v.top-bh-4,w:bw,h:bh+17},
+    r=about.getBoundingClientRect(),w=innerWidth<=610?42:52,h=innerWidth<=610?54:62,sceneW=w+40,
+    b={x:clamp(r.right-sceneW-15,r.left+8,document.documentElement.clientWidth-sceneW-6),y:r.top-h-4,w:sceneW,h:h+16};
+    const tv=!dismissed&&visible(t,topBar),bv=!dismissed&&visible(b,topBar),old=active;
+    // Never two copies in one viewport. Preserve the active identity until it leaves the viewport.
+    if(active==='top'&&!tv||active==='bottom'&&!bv)active='';
+    if(!active)active=tv?'top':bv?'bottom':'';
+    if(document.hidden||document.body.classList.contains('video-open')||document.querySelector('#about-drawer[open]'))active='';
+    const showTop=active==='top',showBottom=active==='bottom';layer.dataset.activeScene=active||'none';
+    place(avatar,t.x,t.y);bottomScene.style.transform='translate3d('+Math.round(b.x)+'px,'+Math.round(b.y)+'px,0)';bottomAvatar.dataset.worldX=String(Math.round(b.x+scrollX));bottomAvatar.dataset.worldY=String(Math.round(b.y+scrollY));
+    setVisible(avatar,showTop);setVisible(bottomAvatar,showBottom);roach.tabIndex=showBottom?0:-1;roach.setAttribute('aria-hidden',String(!showBottom));bottomScene.hidden=!showBottom;bottomScene.classList.toggle('pm-suspended',!showBottom||paused||reduced.matches);
+    if(old!==active){lastTick=performance.now()}
+    if(active&&!paused&&!reduced.matches&&!document.hidden){if(!timer){lastTick=performance.now();timer=setTimeout(pulse,180)}}else{clearTimeout(timer);timer=0;if(reduced.matches){setPose(avatar,'idle');setPose(bottomAvatar,'idle');bottomScene.classList.remove('pm-roach-nudge')}}
+  }
+  function pulse(){timer=0;if(!active||paused||reduced.matches||document.hidden)return;let now=performance.now();elapsed[active]+=Math.min(.3,(now-lastTick)/1000);lastTick=now;
+    if(active==='top'){const t=elapsed.top%24;const pose=now<forcedWaveUntil||t<1.4?'wave':t<2.1?'idle':t<18.9?'seated':t<20.1?'look':t<21.7?'stretch':t<23?'coffee':t<23.8?'reposition':'idle';setPose(avatar,pose)}
+    else{const t=elapsed.bottom%8.5,nudge=now<forcedPushUntil||(t>3.6&&t<4.4);setPose(bottomAvatar,nudge?'push':'idle');bottomScene.classList.toggle('pm-roach-nudge',nudge)}
+    timer=setTimeout(pulse,180);
+  }
+  function schedule(){if(!scheduled)scheduled=requestAnimationFrame(render)}
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{schedule();if(opened&&!closing){stopPanelMotion();placePanel(origin);panel.dataset.transition='idle'}},{passive:true});document.addEventListener('visibilitychange',schedule);
+  new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']});
+  const drawer=document.querySelector('#about-drawer');if(drawer)new MutationObserver(schedule).observe(drawer,{attributes:true,attributeFilter:['open','hidden']});
+  const layout=document.querySelector('.showcase-layout');if(layout&&window.ResizeObserver)new ResizeObserver(schedule).observe(layout);
+  if(document.fonts?.ready)document.fonts.ready.then(schedule);
+  updateCopy();render();
+})();
