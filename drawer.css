@@ -7,3 +7,14 @@ body.drawer-open{overflow:hidden}
 @media(max-width:345px){.about-drawer{width:100%;border-radius:0}.drawer-panel{padding:17px 16px 21px}.profile-link span{font-size:11px}.drawer-identity h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.about-drawer,.about-drawer::backdrop{transition:none!important}}
 
+
+/* V12 exact pixel mascot, transparent in both header and existing drawer identity slot. */
+header .profile-link.profile-link--pixel{background:transparent!important}
+header .profile-link.profile-link--pixel img.pm-pixel-avatar{border-radius:0!important;background:transparent!important;object-fit:contain;filter:none}
+.drawer-monogram.drawer-pixel-monogram{border-radius:0;background:transparent;border:0;box-shadow:none;padding:0;overflow:visible}
+.drawer-pixel-avatar{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.drawer-pixel-avatar.drawer-pixel-zoom-target{visibility:hidden}
+.drawer-avatar-flight[popover]{position:fixed;inset:auto;margin:0;padding:0;border:0;background:transparent;overflow:visible;pointer-events:none;transform-origin:center;box-shadow:none}
+.drawer-avatar-flight[popover]::backdrop{background:transparent;pointer-events:none}
+.drawer-avatar-flight-image{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.drawer-pixel-avatar{animation:none!important;transition:none!important}}

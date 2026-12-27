@@ -1,0 +1,166 @@
+<svg class="pm-seat-art" viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+<style>
+/* Standalone rendering of the published e40aeaf seated/laptop state; geometry/colors unmodified. */
+.pm-seat-idle-arms,.pm-seat-idle-arm,.pm-seat-wave-arm,.pm-seat-stretch-arms,.pm-seat-coffee,.pm-seat-push-arm{display:none!important}
+.pm-seat-laptop{display:inline!important;opacity:1}
+.pm-seat-eyes-closed{opacity:0;animation:pm-nico-seat-blink-closed 5.2s linear infinite}
+.pm-seat-eyes-open{animation:pm-nico-seat-blink-open 5.2s linear infinite}
+.pm-seat-leg-left{transform-box:view-box;transform-origin:37px 53px;animation:pm-nico-calf-swing 1.8s ease-in-out infinite alternate}
+.pm-seat-leg-right{transform-box:view-box;transform-origin:49px 53px;animation:pm-nico-calf-swing 1.8s ease-in-out infinite alternate-reverse}
+.pm-seat-fingers-left{animation:pm-nico-keypress .58s steps(2,end) infinite}
+.pm-seat-fingers-right{animation:pm-nico-keypress .66s steps(2,end) .24s infinite}
+.pm-seat-hands,.pm-seat-hand-left,.pm-seat-hand-right{animation:none;translate:0 0}
+.pm-seat-head{translate:2px 1.2px}
+.pm-seat-gaze{translate:.5px .65px}
+@keyframes pm-nico-calf-swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes pm-nico-seat-blink-open{0%,44%,47%,84%,87%,100%{opacity:1}44.5%,46.5%,84.5%,86.5%{opacity:0}}
+@keyframes pm-nico-seat-blink-closed{0%,44%,47%,84%,87%,100%{opacity:0}44.5%,46.5%,84.5%,86.5%{opacity:1}}
+@keyframes pm-nico-keypress{0%,100%{translate:0 0}50%{translate:0 1px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;translate:0 0!important;transform:none!important}.pm-seat-eyes-open{opacity:1!important}.pm-seat-eyes-closed{opacity:0!important}}
+</style>
+  <!-- V10 three-quarter true seat: pelvis at x16ÔÇô31,y48ÔÇô53, two thighs project RIGHT horizontally to knees x37/49,y53. -->
+  <!-- Far shin and foot: knee bends DOWN at (37,53), with a deliberately short visible calf and compact plane of toes. -->
+  <g class="pm-seat-leg-left">
+    <path fill="#60423d" d="M32 50H40V51H42V55H40V59H39V61H40V63H43V65H41V66H34V65H32V63H33V60H34V56H32Z"/>
+    <path fill="#bf8873" d="M33 51H39V52H41V54H39V58H38V61H39V63H42V64H40V65H34V64H33V63H35V60H36V56H33Z"/>
+    <path fill="#e1ae91" d="M34 52H38V53H39V55H37V58H36V60H35V63H34V64H37V63H37V61H38V58H39V55H40V53H34Z"/>
+    <path fill="#f3c7a6" d="M34 52H37V53H34Z M35 63H37V64H35Z M39 63H41V64H39Z"/>
+    <path fill="#996b5f" d="M39 56H40V59H39V61H40V63H39V61H38V58H39Z M38 64H39V65H38Z"/>
+  </g>
+  <!-- Near shin: wider knee, narrow ankle, toes pointing slightly to right. -->
+  <g class="pm-seat-leg-right">
+    <path fill="#60423d" d="M44 50H52V52H54V55H53V59H51V62H53V64H56V65H57V67H53V68H46V67H44V65H45V62H46V59H46V55H43V52H44Z"/>
+    <path fill="#c58f75" d="M45 51H51V53H53V55H52V59H50V62H52V64H55V65H56V66H53V67H46V66H45V65H47V62H48V59H47V55H44V53H45Z"/>
+    <path fill="#ecbb9b" d="M45 52H49V53H51V55H50V58H49V61H48V63H49V65H52V66H48V65H47V63H48V61H47V58H46V55H45Z"/>
+    <path fill="#f5d0ae" d="M46 52H49V53H46Z M47 56H49V57H47Z M50 65H53V66H50Z M54 65H55V66H54Z"/>
+    <path fill="#a16f60" d="M51 56H52V59H50V62H51V64H50V62H49V60H50V58H51Z M52 66H53V67H52Z"/>
+  </g>
+  <!-- Far side of hips sits on ledge; horizontal thigh shape extends distinctly from seat toward right-knee. -->
+  <path fill="#593638" d="M17 42H29V43H35V45H39V47H43V50H41V53H32V52H28V50H23V52H16V50H14V46H17Z"/>
+  <path fill="#a0474a" d="M18 43H29V44H34V46H38V48H42V50H40V52H33V51H29V49H23V51H17V49H15V46H18Z"/>
+  <path fill="#c25c58" d="M19 44H27V45H33V47H37V49H40V51H34V50H29V48H22V49H17V47H19Z"/>
+  <path fill="#dd8170" d="M20 44H26V45H31V46H34V48H31V47H24V46H19Z"/>
+  <path fill="#7b3b40" d="M16 49H22V50H28V51H32V52H18V51H16Z"/>
+  <g fill="#e7d8c3"><path d="M22 44h1v1h2v1h-2v2h-1v-1h-2v-1h2zM31 47h2v1h1v1h-1v2h-1v-1h-2v-1h1zM37 49h2v1h-2z"/></g>
+  <!-- Near hip and long forward thigh: raised upper surface and curved floral hem. -->
+  <path fill="#592e34" d="M21 43H30V44H34V45H40V46H47V47H52V50H54V53H51V54H44V53H39V52H34V51H27V53H20V52H17V49H18V45H21Z"/>
+  <path fill="#b35152" d="M22 44H30V45H34V46H40V47H47V48H51V50H53V52H50V53H45V52H40V51H35V50H27V52H21V51H18V49H19V45H22Z"/>
+  <path fill="#d16c64" d="M24 45H30V46H34V47H40V48H47V49H51V51H48V52H44V51H38V50H32V49H27V50H22V48H21V46H24Z"/>
+  <path fill="#e1937b" d="M26 45H30V46H34V47H40V48H44V49H37V48H32V47H28V46H26Z"/>
+  <path fill="#803e43" d="M19 49H24V50H31V51H37V52H43V53H40V52H35V51H27V53H21V52H19Z"/>
+  <path fill="#9c4648" d="M46 49H51V50H53V52H51V53H48V52H46Z"/>
+  <g fill="#e7d8c3"><path d="M25 46h2v1h2v1h-2v2h-1v-1h-2v-1h1zM36 48h2v1h2v1h-2v1h-1v-1h-2v-1h1zM45 49h1v1h2v1h-2v1h-1v-1h-2v-1h2zM21 50h2v1h-2z"/></g>
+  <!-- Skin is visible at both bent knee caps where shorts stop, not an uninterrupted standing leg. -->
+  <path fill="#c18d76" d="M33 51H39V52H41V53H40V54H34V53H32V52H33Z M45 51H51V52H53V54H51V55H46V54H43V53H44V52H45Z"/>
+  <path fill="#edbfa0" d="M34 51H37V52H39V53H34Z M46 51H49V52H51V53H46Z"/>
+  <path fill="#9e6d60" d="M39 52H41V53H40V54H36V53H39Z M51 53H53V54H51V55H48V54H51Z"/>
+  <!-- Upright upper body leans forward naturally from pelvis. Shoulder width and tank echo the original film. -->
+  <g class="pm-seat-torso">
+    <path fill="#60433e" d="M19 28H22V25H29V28H33V29H38V31H41V35H42V42H39V46H32V45H15V46H11V43H10V35H12V31H15V29H19Z"/>
+    <path fill="#c18d76" d="M20 29H23V26H28V29H33V30H37V32H40V35H41V41H38V44H31V43H15V44H12V41H11V35H13V32H16V30H20Z"/>
+    <path fill="#e9b99b" d="M17 30H21V32H18V34H15V38H13V34H15V32H17Z M31 30H36V31H39V35H37V34H34V32H31Z"/>
+    <path fill="#e0b093" d="M23 26H28V29H31V31H26V30H22V29H23Z"/>
+    <path fill="#667d84" d="M16 29H19V31H21V33H30V31H32V29H35V32H37V36H38V42H36V45H15V42H13V36H15V32H16Z"/>
+    <path fill="#bac8c9" d="M17 30H18V32H21V34H30V32H33V30H34V33H36V36H37V42H35V44H16V42H14V36H16V33H17Z"/>
+    <path fill="#e1e4dc" d="M18 33H21V35H30V34H33V35H35V38H32V39H24V40H17V39H16V35H18Z"/>
+    <path fill="#91a5a9" d="M34 36H36V41H34V43H17V42H25V41H33Z M15 38H17V41H15Z"/>
+    <path fill="#dce0d4" d="M20 40H27V41H20Z"/><path fill="#748a8d" d="M16 44H35V45H16Z"/>
+  </g>
+  <!-- Idle arms on the forward thighs; reposition fingers move independently. -->
+  <g class="pm-seat-idle-arms">
+    <path fill="#60423d" d="M12 31H17V34H16V39H17V42H20V45H24V47H23V50H18V49H15V46H12V43H10V40H11V35H12Z"/>
+    <path fill="#c48e76" d="M13 32H16V35H15V39H16V42H19V45H23V47H22V49H18V48H16V45H13V42H11V40H12V35H13Z"/>
+    <path fill="#edbfa0" d="M13 32H15V36H13V39H12V41H14V43H16V44H18V45H16V44H14V42H12V39H13Z"/>
+    <g class="pm-seat-rest-palm-left"><path fill="#edbfa0" d="M19 45H23V47H22V49H18V48H17V46H19Z"/><rect x="19" y="46" width="3" height="1" fill="#f2cdb0"/></g>
+    <g class="pm-seat-idle-arm">
+      <path fill="#60423d" d="M34 31H39V34H42V39H43V43H46V45H50V48H48V50H43V49H40V47H38V44H36V39H34V34Z"/>
+      <path fill="#c48e76" d="M35 32H38V35H40V39H42V43H45V46H49V48H47V49H43V48H41V46H39V44H37V39H35V34Z"/>
+      <path fill="#edbfa0" d="M36 33H38V36H40V40H41V43H43V45H45V46H43V45H41V43H39V40H38V37H36Z"/>
+      <g class="pm-seat-rest-palm-right"><path fill="#edbfa0" d="M45 45H48V47H49V48H46V49H43V48H44V46H45Z"/><path fill="#f2cdb0" d="M45 46H48V47H45Z"/></g>
+    </g>
+  </g>
+  <!-- Wave anchored on right shoulder, pivot at elbow (44,39), palm and fingers remain attached. -->
+  <g class="pm-seat-wave-arm">
+    <path fill="#60423d" d="M35 31H40V34H42V36H46V40H44V43H40V41H37V38H34V34H35Z"/>
+    <path fill="#c48e76" d="M36 32H39V35H41V37H45V40H42V41H40V39H38V37H36Z"/>
+    <path fill="#edbfa0" d="M37 33H39V36H41V38H39V37H37Z"/>
+    <g class="pm-seat-wave-forearm">
+      <path fill="#60423d" d="M43 38H46V32H47V29H53V32H52V37H50V41H44Z"/>
+      <path fill="#c48e76" d="M46 34H48V30H51V34H50V38H48V40H44V39H46Z"/>
+      <path fill="#edbfa0" d="M48 31H50V35H48V37H46V35H48Z"/>
+      <path fill="#98635d" d="M47 28V25H45V24H44V22H46V23H47V20H49V19H51V21H53V20H55V23H56V28H55V30H49V29H47Z"/>
+      <path fill="#edc0a3" d="M48 27V24H46V23H47V24H49V20H50V23H51V22H52V24H53V22H54V25H55V28H53V29H49V28H48Z"/>
+      <path fill="#f6d5b9" d="M49 21H50V23H49Z M51 23H52V25H51Z M49 25H51V27H49Z"/>
+      <path fill="#c28d78" d="M53 25H55V28H53Z M49 28H53V29H49Z"/>
+    </g>
+  </g>
+  <!-- Stretch: two connected arms rise diagonally, elbows soft and hands relaxed overhead. -->
+  <g class="pm-seat-stretch-arms">
+    <path fill="#60423d" d="M12 31H17V29H14V26H12V22H9V18H8V15H5V17H4V22H7V27H9V31H11V35H15V33H12Z"/>
+    <path fill="#c78f77" d="M13 32H15V30H13V27H11V23H8V19H7V16H6V18H5V21H8V26H10V30H12Z"/>
+    <path fill="#efd0a9" d="M7 16H8V19H7Z M9 22H11V25H9Z M12 28H14V30H12Z"/>
+    <path fill="#60423d" d="M35 31H40V29H43V25H45V21H48V17H49V15H52V17H53V22H50V27H47V31H43V35H39V33H35Z"/>
+    <path fill="#c78f77" d="M36 32H39V30H42V26H44V22H47V18H49V16H51V18H52V21H49V26H46V30H42V33H39Z"/>
+    <path fill="#efd0a9" d="M49 16H50V19H49Z M45 22H47V25H45Z M41 28H43V30H41Z"/>
+  </g><svg class="pm-seat-head" x="0.7" y="4.5" width="50.4" height="50.96" viewBox="0 0 48 56" preserveAspectRatio="none" overflow="visible"><!-- Neck and face: angular jaw, straight nose, narrow calm eyes and warm chestnut side fringe. -->
+<path fill="#62433e" d="M20 20h8v7h-8z"/><path fill="#c08a75" d="M21 21h6v6h-6z"/><path fill="#e7b597" d="M22 21h4v5h-4z"/>
+<path fill="#5c403c" d="M16 8h17v4h3v5h2v3h-3v3h-3v2h-4v2h-7v-2h-4v-2h-3v-3h-2v-4h2v-5h2z"/>
+<path fill="#c08d78" d="M16 9h17v4h2v4h2v2h-3v3h-3v2h-4v2h-6v-2h-4v-2h-2v-3h-2v-2h2v-5h1z"/>
+<path fill="#e8b99b" d="M18 9h13v3h2v5h1v3h-3v3h-4v2h-6v-2h-3v-3h-2v-4h1v-4h1z"/>
+<path fill="#f2c9ad" d="M18 10h7v2h-4v2h-2v5h-2v-3h1zM23 18h2v3h-2z"/>
+<path fill="#b77c70" d="M31 18h2v2h-2v2h-4v2h-6v-1h5v-2h3v-2h2z"/>
+<path fill="#8d6158" d="M14 17h1v2h-1zM35 17h1v2h-1zM23 20h2v1h-2z"/>
+<path fill="#f09682" d="M16 20h4v1h-4zM29 20h4v1h-4z"/>
+<path fill="#853f3c" d="M21 22h1v1h5v-1h1v2h-1v1h-5v-1h-1z"/>
+<path fill="#fff1d2" d="M22 22h5v1h-5z"/>
+<path fill="#57332a" d="M17 15v-1h2v-1h3v1h-2v1zM26 13h3v1h2v1h-3v-1h-2z"/>
+<g class="pm-seat-face pm-seat-eyes-open">
+  <path fill="#fff6e5" d="M17 16h5v4h-5zM26 16h5v4h-5z"/>
+  <g class="pm-seat-gaze">
+    <path fill="#182739" d="M18 16h4v4h-4zM27 16h4v4h-4z"/>
+    <path fill="#4a9cab" d="M19 19h2v1h-2zM28 19h2v1h-2z"/>
+    <path fill="white" d="M18 16h1.4v1.4H18zM27 16h1.4v1.4H27z"/>
+  </g>
+  <path fill="#392c2b" d="M17 15h5v1h-5v1h-1v-1h1zM26 15h5v1h1v1h-1v-1h-5z"/>
+</g>
+<g class="pm-seat-eyes-closed" fill="#422d2b"><path d="M17 19v-2h1v-1h3v1h1v2h-1v-1h-3v1zM26 19v-2h1v-1h3v1h1v2h-1v-1h-3v1z"/></g>
+<!-- Chestnut hair: irregular brushed-down fringe, tapered sides and warm highlights. -->
+<path fill="#372b29" d="M12 9h2V6h3V4h4V2h8v1h4v2h3v3h2v6h-2v4h-2v-3h-2v-3h-3v2h-3v-3h-2v4h-3v-2h-3v3h-3v2h-2v-4h-2z"/>
+<path fill="#633d2d" d="M15 8h3V5h4V3h7v1h4v2h3v6h-2v3h-2v-4h-3v2h-2v-3h-3v4h-2v-2h-3v3h-3v-3h-2z"/>
+<path fill="#95603c" d="M17 7h3V5h3V4h5v1h-4v2h-3v3h-3v2h-2V9h1zM26 5h5v1h2v3h-2V7h-4z"/>
+<path fill="#c78955" d="M19 6h3v1h-3zM23 4h3v1h-3zM29 6h2v1h-2z"/>
+<path fill="#43312c" d="M31 7h3v2h2v6h-2v-3h-2v-3h-1zM24 7h2v4h-2v3h-2v-3h2zM18 10h2v3h-2v3h-2v-4h2z"/>
+</svg>  <!-- Real typing: laptop flat on the forward thighs. Wrists reach keys; tiny independent finger taps and forward gaze. -->
+  <g class="pm-seat-laptop">
+    <path fill="#60423d" d="M12 31H17V35H16V39H18V42H23V44H28V46H29V49H26V50H21V48H17V46H14V43H10V40H11V35H12Z M35 31H40V35H42V39H44V42H46V44H50V47H49V49H44V48H41V46H38V43H36V39H35V35H34Z"/>
+    <path fill="#c48e76" d="M13 32H16V35H15V39H17V43H22V45H27V47H28V49H26V49H22V47H18V45H15V42H11V40H12V35H13Z M36 32H39V35H41V39H43V43H45V45H49V47H48V48H44V47H42V45H39V43H37V39H36V35H35Z"/>
+    <path fill="#edbfa0" d="M13 33H15V37H13V40H15V42H18V43H21V45H24V46H21V45H17V44H15V42H12V40H13Z M36 33H38V36H40V39H41V42H43V44H45V46H43V45H41V43H39V41H38V38H36Z"/>
+    <!-- Keyboard base: rear edge nearest torso; broad flat plane extends over both thighs. -->
+    <path fill="#263544" d="M25 44H47V45H51V48H53V51H55V53H24V52H22V49H23V46H25Z"/>
+    <path fill="#829aa9" d="M26 44H46V46H50V48H52V51H24V48H25V46H26Z"/>
+    <path fill="#4d6879" d="M28 45H45V46H48V48H50V50H25V48H27V46H28Z"/>
+    <path fill="#bbcad0" d="M28 46H30V47H28Z M31 46H33V47H31Z M34 46H36V47H34Z M37 46H39V47H37Z M40 46H42V47H40Z M43 46H46V47H43Z M26 48H30V49H26Z M45 48H49V49H45Z"/>
+    <g class="pm-seat-hands">
+      <g class="pm-seat-hand-left"><path fill="#a87166" d="M24 44H28V45H31V47H30V49H26V48H23V46H24Z"/><path fill="#edc0a3" d="M25 44H27V45H30V47H29V48H26V47H24V46H25Z"/><rect x="25" y="44" width="2" height="1" fill="#f7d8bd"/><g class="pm-seat-fingers-left"><path fill="#c8947e" d="M28 47H31V48H30V49H27V48H28Z"/><rect x="28" y="47" width="2" height="1" fill="#edc0a3"/></g></g>
+      <g class="pm-seat-hand-right"><path fill="#a87166" d="M44 44H47V45H49V47H48V49H44V48H42V46H43V45H44Z"/><path fill="#edc0a3" d="M44 44H46V45H48V47H46V48H44V47H43V46H44Z"/><rect x="44" y="44" width="2" height="1" fill="#f7d8bd"/><g class="pm-seat-fingers-right"><path fill="#c8947e" d="M44 47H47V49H44V48H43V47H44Z"/><rect x="44" y="47" width="2" height="1" fill="#edc0a3"/></g></g>
+    </g>
+    <!-- Lid rotates up from visible front hinge (x30ÔÇô54,y50), oblique 3/4 view with metallic back and top bevel. -->
+    <path fill="#1e303f" d="M33 35H48V36H50V40H51V44H52V48H54V51H55V53H24V51H29V48H30V44H31V40H32V36H33Z"/>
+    <path fill="#365378" d="M34 36H48V37H49V40H50V44H51V48H52V50H30V48H31V44H32V40H33V37H34Z"/>
+    <path fill="#9cb1ba" d="M35 37H48V38H48V39H46V38H35V42H33V40H34V38H35Z"/>
+    <path fill="#3c566a" d="M49 41H50V44H51V48H52V49H31V48H49Z"/>
+    <path fill="#d7f9ff" d="M38 40h2v1h-1v1h-1v1h1v1h1v1h-2v-1h-1v-1h-1v-1h1v-1h1zM44 40h2v1h1v1h1v1h-1v1h-1v1h-2v-1h1v-1h1v-1h-1v-1h-1zM42 40h1v3h-1v3h-1v-3h1z"/>
+    <path fill="#263b4c" d="M24 51H55V53H24Z"/>
+    <path fill="#b0c1c8" d="M25 51H54V52H25Z"/><rect x="43" y="52" width="2" height="1" fill="#9bccb9"/>
+  </g>
+  <!-- Coffee break inspired by the end of the actual short, optional: near hand holds a small rounded cup and forearm touches shoulder. -->
+  <g class="pm-seat-coffee">
+    <path fill="#60423d" d="M12 31H17V35H16V39H17V42H20V45H24V48H22V50H17V48H14V45H11V42H10V40H11V35H12Z"/>
+    <path fill="#c78f77" d="M13 32H16V35H15V39H16V42H19V45H23V48H21V49H17V47H15V44H12V41H11V40H12V35H13Z"/>
+    <path fill="#edbfa0" d="M13 33H15V37H13V40H15V43H17V44H19V46H21V48H18V47H15V44H13V41H12V39H13Z"/>
+    <path fill="#60423d" d="M35 31H40V35H43V39H46V38H48V34H46V30H43V27H39V27H36V30H39V33H42V36H40V38H37V36H35Z"/>
+    <path fill="#c78f77" d="M36 32H39V36H42V39H44V38H47V34H45V31H42V28H39V29H40V31H43V35H41V39H39V37H37Z"/>
+    <path fill="#edbfa0" d="M37 33H39V36H41V38H42V36H44V33H42V31H40V29H41V30H44V32H46V35H44V38H42V40H39V37H37Z"/>
+    <g class="pm-seat-cup"><path fill="#364b56" d="M36 24H46V26H48V29H46V31H36V29H34V26H36Z"/><path fill="#b3c9cc" d="M36 25H45V27H46V29H44V30H37V29H35V26H36Z"/><path fill="#e0e5df" d="M37 25H43V26H37Z M36 27H38V29H36Z"/><rect x="38" y="25" width="5" height="1" fill="#8b644f"/></g>
+  </g>
+</svg>
