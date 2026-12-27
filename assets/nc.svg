@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
- <g stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round">
-  <path id="a" d="M18 2v10m0 12v10M2 18h10m12 0h10"/>
-  <use href="#a" transform="rotate(22.5 18 18)"/>
-  <use href="#a" transform="rotate(45 18 18)"/>
-  <use href="#a" transform="rotate(67.5 18 18)"/>
- </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -27 200 200" role="img" aria-label="NC">
+  <rect y="-27" width="200" height="200" rx="45" fill="white"/>
+  <g fill="#0b101b">
+    <path d="M22 76C11 63 48 26 65 29C74 31 71 42 65 54C50 85 33 115 19 118C11 120 10 112 18 105C33 93 57 53 63 34C50 35 18 65 24 74Q27 80 22 76Z"/>
+    <path d="M62 36C62 30 68 27 73 32C81 42 67 90 73 101C88 64 118 10 140 10C153 10 142 30 119 43C131 34 145 15 139 15C124 16 88 73 76 108C73 119 65 115 62 105C56 85 68 45 62 36Z"/>
+    <path d="M151 62C164 46 171 25 160 27C141 28 99 77 103 94C107 111 158 77 185 50C166 79 113 121 94 105C74 87 130 23 160 22C182 21 171 50 159 64C153 71 146 69 151 62Z"/>
+    <path d="M23 130C64 110 147 91 192 94C143 98 68 115 29 134Q16 139 23 130Z"/>
+  </g>
 </svg>
