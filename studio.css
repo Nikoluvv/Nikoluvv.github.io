@@ -3,7 +3,7 @@ html[data-theme=dark]{--accent:#95afff;--blue:#95afff}
 
 main,.bar{max-width:1320px}
 header{height:70px}
-.bar .brand img{width:44px;height:auto;padding:0;background:transparent;border-radius:0}
+.bar .brand :is(img,svg){width:44px;height:auto;padding:0;background:transparent;border-radius:0}
 .hero{position:relative;display:grid;grid-template-columns:1.24fr 1fr;align-items:center;padding:clamp(34px,4vw,70px) 0;gap:14px}
 .hero h1{font-size:clamp(48px,6.45vw,88px);line-height:1.08;letter-spacing:-.078em;font-weight:780;margin:18px 0 12px}
 .hero h1 span{color:var(--accent)}
@@ -24,7 +24,7 @@ header{height:70px}
 .core img{height:auto;border-radius:0}
 [data-theme=dark] :is(.core,.bar .brand) img{filter:brightness(0) invert(1)}
 
-@media(max-width:500px){.bar .brand img{width:37px}}
+@media(max-width:500px){.bar .brand :is(img,svg){width:37px}}
 
 
 #progetti{border-top:1px solid var(--line);padding-top:32px;scroll-margin-top:78px}
@@ -140,5 +140,7 @@ html[data-theme=dark] .hero h1 span{color:#93b3ff}
   .orbit .core,.orbit-control,.orbit a,.orbit.collapsed a{transition:none!important}
 }
 .orbit .core svg{display:block;width:100%;height:auto;fill:#0b101b;overflow:visible}
-.orbit .core mask path{stroke-dasharray:1.04 1.1}
+.bar .brand svg{fill:#0b101b;flex:none;overflow:visible}
+[data-theme=dark] .bar .brand svg{fill:white}
+.bar .brand mask path,.orbit .core mask path{stroke-dasharray:1.04 1.1}
 [data-theme=dark] .orbit .core svg{fill:white}

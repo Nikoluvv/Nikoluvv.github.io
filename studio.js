@@ -80,39 +80,52 @@ function updateMotion(){
   control.querySelector('path').setAttribute('d',paused?'M5 3L17 10 5 17Z':'M5 4h3v12H5zm7 0h3v12h-3z');
 }
 // Each pen stroke reveals the original silhouette through its own mask.
-const ink = signature.querySelector('svg');
-const nibs = [...ink.querySelectorAll('mask path')];
-const timings = [[0,330],[245,380],[505,400],[835,270]];
-let gestures = [];
-function animateSignature(closing, initial=false) {
-  gestures.forEach(animation=>animation.cancel());
-  gestures=[];
-  if (motion.matches) return;
-  if (closing) {
+const mainInk = signature.querySelector('svg');
+const headerInk = mainInk.cloneNode(true);
+headerInk.querySelectorAll('mask').forEach(mask => {
+  const shape = headerInk.querySelector('[mask="url(#'+mask.id+')"]');
+  mask.id = 'header-' + mask.id;
+  shape.setAttribute('mask','url(#'+mask.id+')');
+});
+document.querySelector('.brand img').replaceWith(headerInk);
+function signatureAnimator(ink) {
+  const nibs = [...ink.querySelectorAll('mask path')];
+  const timings = [[0,330],[245,380],[505,400],[835,270]];
+  let gestures = [];
+  function animateSignature(closing, initial=false) {
+    gestures.forEach(animation=>animation.cancel());
+    gestures=[];
+    if (motion.matches) return;
+    if (closing) {
+      gestures.push(ink.animate([
+        {transform:'scale(1)'},
+        {transform:'scale(.96) rotate(-2deg)',offset:.42},
+        {transform:'scale(1.09) rotate(1deg)',offset:.72},
+        {transform:'scale(.99)',offset:.9},
+        {transform:'scale(1)'}
+      ],{duration:1070,easing:'ease-in-out'}));
+      return;
+    }
+    const delay=initial?0:130;
+    nibs.forEach((path,i)=>{
+      const [start,duration]=timings[i];
+      gestures.push(path.animate([
+        {strokeDashoffset:'1.1'}, {strokeDashoffset:'0'}
+      ],{delay:delay+start,duration,fill:'backwards',easing:'cubic-bezier(.36,.1,.25,1)'}));
+    });
     gestures.push(ink.animate([
-      {transform:'scale(1)'},
-      {transform:'scale(.96) rotate(-2deg)',offset:.42},
-      {transform:'scale(1.09) rotate(1deg)',offset:.72},
-      {transform:'scale(.99)',offset:.9},
+      {transform:'scale(.94) rotate(-3deg)'},
+      {transform:'scale(1.025) rotate(.5deg)',offset:.76},
       {transform:'scale(1)'}
-    ],{duration:1070,easing:'ease-in-out'}));
-    return;
+    ],{duration:delay+1170,easing:'ease-out'}));
   }
-  const delay=initial?0:130;
-  nibs.forEach((path,i)=>{
-    const [start,duration]=timings[i];
-    gestures.push(path.animate([
-      {strokeDashoffset:'1.1'}, {strokeDashoffset:'0'}
-    ],{delay:delay+start,duration,fill:'backwards',easing:'cubic-bezier(.36,.1,.25,1)'}));
-  });
-  gestures.push(ink.animate([
-    {transform:'scale(.94) rotate(-3deg)'},
-    {transform:'scale(1.025) rotate(.5deg)',offset:.76},
-    {transform:'scale(1)'}
-  ],{duration:delay+1170,easing:'ease-out'}));
+
+  motion.addEventListener('change',()=>gestures.forEach(animation=>animation.cancel()));
+  animateSignature(false,true);
+  return animateSignature;
 }
-animateSignature(false,true);
-motion.addEventListener('change',()=>gestures.forEach(animation=>animation.cancel()));
+const animateSignature = signatureAnimator(mainInk);
+signatureAnimator(headerInk);
 signature.addEventListener('click',()=>{
   collapsed = !collapsed;
   animateSignature(collapsed);
