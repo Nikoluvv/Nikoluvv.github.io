@@ -1,0 +1,82 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f5f7"><title>DevPulse — Nicusor Cheles</title><link rel="icon" href="assets/nc.svg" type="image/svg+xml"><link rel="stylesheet" href="detail.css"><link rel="stylesheet" href="shared-theme.css"><link rel="stylesheet" href="drawer.css"><script src="preferences.js"></script><script defer src="drawer.js"></script></head><body><header class="detail-header"><div class="detail-bar"><a href="index.html" class="back-home" id="home"><span aria-hidden="true">←</span> <span data-en="All projects">Tutti i progetti</span></a><a href="index.html" class="detail-brand">Nicusor Cheles</a><div class="top-tools"><button type="button" class="theme-toggle" id="theme" aria-pressed="false" aria-label="Attiva modalità scura" title="Tema"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="moon-icon" viewBox="0 0 24 24"><path d="M20 15.6A9 9 0 0 1 8.4 4 9 9 0 1 0 20 15.6Z" fill="currentColor"/></svg></span></span></button><button id="lang" type="button" aria-label="Switch to English" lang="en">EN</button><button type="button" class="profile-link" data-about-open aria-haspopup="dialog" aria-controls="about-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 32 32" class="avatar"><defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#87b5ff"/><stop offset="1" stop-color="#285dd0"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="15" fill="url(#av)"/><circle cx="16" cy="12" r="5" fill="#fff" fill-opacity=".92"/><path d="M7 25c1.5-5 4.5-7.5 9-7.5s7.5 2.5 9 7.5" fill="#fff" fill-opacity=".92"/></svg><span>About Me</span></button></div></div></header><main><div class="detail-intro"><span class="detail-label" data-en="Project 05 · Web development">Progetto 05 · Sviluppo web</span></div>    <section id="devpulse" class="case" aria-labelledby="devpulse-title">
+      <div class="wrap">
+        <div class="story reveal">
+          <div>
+            <div class="category">React · TypeScript · Node.js</div>
+            <h1 id="devpulse-title">DevPulse</h1>
+          </div>
+          <div class="reason">
+            <h3 data-en="Why I built it">Perch&eacute; l&#39;ho creato</h3>
+            <p data-en="I often spent too much time searching for the right repository or tool for what I wanted to build. I created DevPulse to make that search faster: I describe what I need and find relevant GitHub projects, with evidence explaining the matches.">Mi capitava spesso di perdere tempo a cercare il repository o lo strumento adatto a quello che volevo costruire. Ho creato DevPulse per rendere questa ricerca pi&ugrave; rapida: descrivo ci&ograve; che mi serve e trovo progetti GitHub pertinenti, con motivazioni verificabili.</p>
+            <p data-en="I added Community with a future space in mind where developers evaluating the same project can exchange information in real time, ask questions and help each other with installation. Today it is a local demo; my longer-term goal is a global developer community.">Ho aggiunto Community pensando a uno spazio in cui sviluppatori che valutano lo stesso progetto possano confrontarsi in tempo reale, fare domande e aiutarsi con l&#39;installazione. Oggi &egrave; una demo locale; il mio obiettivo &egrave; una community globale di sviluppatori.</p>
+          </div>
+        </div>
+        <div class="devpulse-tour reveal">
+          <div class="tour-head">
+            <h3 data-en="How it works">Come funziona</h3>
+            <span data-en="Actual app previews and test sessions">Anteprime reali dell'app e sessioni di prova</span>
+          </div>
+          <div class="dp-showcases">
+            <section class="dp-highlight" aria-labelledby="dp-discover-title">
+              <div class="dp-highlight-head">
+                <span class="dp-kicker" data-en="01 · Discovery">01 · Discovery</span>
+                <h3 id="dp-discover-title" data-en="Find the right project.">Trova il progetto giusto.</h3>
+                <p data-en="With Find the Right Project, I describe what I need in Italian or English. DevPulse turns my description into a GitHub search, ranks real public repositories by matching evidence, and marks requirements that are not confirmed.">Con Find the Right Project descrivo ci&ograve; che mi serve in italiano o inglese. DevPulse trasforma la mia descrizione in una ricerca su GitHub, ordina repository pubblici reali in base alle evidenze pertinenti e segnala i requisiti non confermati.</p>
+              </div>
+              <div class="dp-flow">
+                <figure class="dp-step">
+                  <figcaption><span class="dp-kicker" data-en="STEP 1 · DESCRIBE">PASSO 1 · DESCRIVI</span><strong data-en="Enter a natural-language request">Inserisci una richiesta in linguaggio naturale</strong></figcaption>
+                  <a class="devpulse-shot dp-image" href="assets/devpulse-discovery-prompt.png" target="_blank" rel="noopener noreferrer" aria-label="Apri la schermata Discovery v0.4 a dimensione intera" data-label="Open the full-size v0.4 Discovery screen"><img src="assets/devpulse-discovery-prompt.png" alt="Schermata Find the right project di DevPulse 0.4, con campo richiesta e modalit&agrave; IA facoltativa non configurata." data-alt="DevPulse 0.4 Find the right project screen with natural-language input and optional AI mode not configured." width="1440" height="900" loading="lazy" decoding="async"></a>
+                  <p data-en="Actual v0.4 input screen, with keyword matching and an optional AI planner.">Schermata reale v0.4: ricerca per parole chiave e planner IA facoltativo.</p>
+                </figure>
+                <figure class="dp-step">
+                  <figcaption><span class="dp-kicker" data-en="STEP 2 · DISCOVER">PASSO 2 · SCOPRI</span><strong data-en="Understand why each result matches">Scopri perch&eacute; ogni risultato corrisponde</strong></figcaption>
+                  <a class="devpulse-shot dp-image" href="assets/devpulse-discovery.png" target="_blank" rel="noopener noreferrer" aria-label="Apri i risultati reali GitHub a dimensione intera" data-label="Open the full-size real GitHub results"><img src="assets/devpulse-discovery.png" alt="Risultati GitHub reali per una richiesta italiana su una dashboard TypeScript self-hosted, con evidenze per ciascun repository." data-alt="Real GitHub results for an Italian request for a self-hosted TypeScript dashboard, with evidence for each repository." width="1440" height="900" loading="lazy" decoding="async"></a>
+                  <p data-en="Real GitHub matches captured in v0.3, with source evidence and reasons for ranking.">Risultati GitHub reali acquisiti in v0.3, con evidenze e motivazioni della selezione.</p>
+                </figure>
+              </div>
+              <p class="dp-limit" data-en="I integrated an optional AI planner to interpret the request and produce validated search terms when configured. It is not connected in this local demo; standard discovery works without an API key and all repository results come from GitHub.">Ho integrato un planner IA facoltativo per interpretare meglio la richiesta e generare termini di ricerca validati quando configurato. Non &egrave; collegato in questa demo locale; la ricerca standard funziona senza chiave API e tutti i risultati provengono da GitHub.</p>
+              <p class="dp-enlarge" data-en="Select a screenshot to open it at full size.">Seleziona una schermata per aprirla a dimensione intera.</p>
+            </section>
+            <section class="dp-highlight dp-community" aria-labelledby="dp-community-title">
+              <div class="dp-highlight-head">
+                <span class="dp-kicker" data-en="02 · Community">02 · Community</span>
+                <h3 id="dp-community-title" data-en="Real-time local chat.">Chat locale in tempo reale.</h3>
+                <p data-en="The v0.4 preview was tested with two independent guest sessions exchanging messages live on the same local server. It includes topic channels, local reports and per-session muting. It is not a public online community.">L'anteprima v0.4 &egrave; stata testata con due sessioni ospiti indipendenti che si scambiano messaggi in tempo reale sullo stesso server locale. Include canali tematici, segnalazioni locali e silenziamento per sessione. Non &egrave; una community pubblica online.</p>
+                <p class="dp-enlarge" data-en="Select the screenshot to inspect the two test participants.">Seleziona la schermata per vedere i due partecipanti di prova.</p>
+              </div>
+              <figure class="dp-step">
+                <a class="devpulse-shot dp-image" href="assets/devpulse-community.png" target="_blank" rel="noopener noreferrer" aria-label="Apri Community v0.4 a dimensione intera" data-label="Open full-size Community v0.4 preview"><img src="assets/devpulse-community.png" alt="Community di DevPulse in modalit&agrave; scura, con due sessioni ospiti di test e canali tematici." data-alt="DevPulse Community in dark mode, with two guest test sessions and topic channels." width="1440" height="1182" loading="lazy" decoding="async"></a>
+                <p data-en="Actual v0.4 local test · two connected test sessions.">Test locale reale v0.4 · due sessioni di prova connesse.</p>
+              </figure>
+            </section>
+          </div>
+          <div class="tour-head">
+            <h3 data-en="Inside DevPulse">Dentro DevPulse</h3>
+            <span data-en="Actual GitHub data · captured in v0.3">Dati GitHub reali · anteprima v0.3</span>
+          </div>
+          <figure class="devpulse-shot">
+            <img src="assets/devpulse-preview.png" alt="DevPulse analizza il repository pubblico threads-analytics, con metriche, attività dei commit e linguaggi." data-alt="DevPulse analyzes the public threads-analytics repository with metrics, commit activity and languages." width="1440" height="1560" loading="lazy" decoding="async">
+          </figure>
+          <div class="devpulse-features">
+            <article><span class="dp-num" aria-hidden="true">01</span><h3 data-en="Explore">Esplora</h3><p data-en="Inspect public repositories, languages, 30-day commit activity (with sampling limits), and GitHub releases with downloads grouped by version.">Consulta repository pubblici, linguaggi, attivit&agrave; dei commit degli ultimi 30 giorni (con limiti del campione) e release GitHub con download raggruppati per versione.</p></article>
+            <article><span class="dp-num" aria-hidden="true">02</span><h3 data-en="Discover">Scopri</h3><p data-en="Describe a project in Italian or English; discover relevant repositories using GitHub metadata and see what is not confirmed.">Descrivi un progetto in italiano o inglese: scopri repository pertinenti dai metadati GitHub e ciò che non è confermato.</p></article>
+            <article><span class="dp-num" aria-hidden="true">03</span><h3 data-en="Compare">Confronta</h3><p data-en="Compare up to three shortlisted candidates side by side and export a Markdown decision brief with sources and data limitations.">Confronta fino a tre progetti affiancati e scarica un riepilogo Markdown con fonti e limiti dei dati.</p></article>
+          </div>
+          <div class="devpulse-demo"><p data-en="Local development project. The screenshots above provide a self-contained portfolio preview.">Progetto in sviluppo locale. Le schermate qui sopra rimangono consultabili direttamente nel portfolio.</p></div>
+        </div>
+      </div>
+    </section>
+
+<div class="detail-bottom"><a class="detail-back-button" href="index.html"><span aria-hidden="true">←</span> <span data-en="Back to portfolio">Torna al portfolio</span></a><a href="mailto:chelesnicu03@gmail.com" data-en="Contact me">Contattami</a></div></main><dialog id="about-drawer" class="about-drawer" aria-labelledby="about-drawer-title" aria-describedby="about-drawer-intro">
+  <div class="drawer-panel">
+    <div class="drawer-top"><span class="drawer-kicker">About Me</span><button type="button" class="drawer-close" data-about-close aria-label="Chiudi About Me" data-label-en="Close About Me" title="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="drawer-identity"><div class="drawer-monogram" aria-hidden="true">NC</div><div><h2 id="about-drawer-title">Nicusor Cheles<span>.</span></h2><p class="drawer-role" data-en="23 years old · Open to junior IT roles">23 anni · Aperto a opportunità junior IT</p></div></div>
+    <p id="about-drawer-intro" class="drawer-intro" data-en="Hi, I'm Nico. I'm looking for a stable junior opportunity in IT. I am passionate about artificial intelligence, web development and technology, and I learn by turning my ideas into personal projects.">Ciao, sono Nico. Cerco un’opportunità junior stabile nell’IT. Sono appassionato di intelligenza artificiale, sviluppo web e tecnologia, e imparo trasformando le mie idee in progetti personali.</p>
+    <div class="drawer-block"><h3 data-en="How I approach projects">Come affronto i progetti</h3><p data-en="I like experimenting, solving problems and testing what I build. I use AI-assisted development, verify results and make the distinction between prototypes and working features clear.">Mi piace sperimentare, risolvere problemi e testare ciò che costruisco. Utilizzo lo sviluppo assistito dall’IA, verifico i risultati e distinguo con chiarezza i prototipi dalle funzioni effettivamente funzionanti.</p></div>
+    <div class="drawer-block"><h3 data-en="What I bring">Cosa porto</h3><p data-en="I have carried out help desk activities and attended the University of Catania for two years in the area of Mathematics and Computer Science, completing some exams. I have spent years experimenting with technology independently and developing personal projects. I am seeking a stable junior IT opportunity to keep learning and growing.">Ho svolto attività di help desk. Ho frequentato per due anni l’Università di Catania, nell’area Matematica e Informatica, sostenendo alcuni esami. Da anni sperimento autonomamente con la tecnologia e realizzo progetti personali. Cerco un’opportunità junior stabile nell’IT per continuare a imparare e crescere.</p></div>
+    <div class="drawer-block"><h3 data-en="Where I want to grow">Dove voglio crescere</h3><p data-en="I am open to different junior paths: IT support, QA, software and web development, or AI. I am ready to learn from a team and adapt to the role.">Sono aperto a diversi percorsi junior: supporto IT, QA, sviluppo software e web oppure IA. Sono pronto a imparare da un team e ad adattarmi al ruolo.</p><div class="drawer-tags"><span>IT Support</span><span>QA</span><span>Web</span><span>AI</span></div></div>
+    <div class="drawer-footer"><a class="drawer-contact" href="mailto:chelesnicu03@gmail.com"><span data-en="Contact me">Contattami</span><span aria-hidden="true">↗</span></a><span class="drawer-location" data-en="Catania province, Italy">Provincia di Catania, Italia</span></div>
+  </div>
+</dialog>
+</body></html>

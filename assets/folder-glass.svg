@@ -1,0 +1,12 @@
+<svg class="folder-glass" viewBox="0 0 104 82" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="fBack" x1="0" x2=".82" y1="0" y2="1"><stop stop-color="#fcfeff"/><stop offset=".19" stop-color="#9fcaff"/><stop offset=".65" stop-color="#4c91f8"/><stop offset="1" stop-color="#3775d3"/></linearGradient>
+<linearGradient id="fFront" x1=".1" y1="0" x2=".72" y2="1"><stop stop-color="#e0f6ff" stop-opacity=".85"/><stop offset=".32" stop-color="#75bdff" stop-opacity=".82"/><stop offset=".82" stop-color="#2780e7" stop-opacity=".86"/><stop offset="1" stop-color="#255fd2" stop-opacity=".94"/></linearGradient>
+<linearGradient id="fPencil" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#92d7ff"/><stop offset=".55" stop-color="#4c95fa"/><stop offset="1" stop-color="#1b5bdf"/></linearGradient>
+<linearGradient id="fRim" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e6f8ff"/><stop offset="1" stop-color="#75abf4" stop-opacity=".22"/></linearGradient>
+<filter id="fShadow" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="4.3" flood-color="#3c70d7" flood-opacity=".28"/></filter></defs>
+<g filter="url(#fShadow)" transform="translate(2 2)">
+<path d="M12 19c0-6 4-10 10-10h18c3 0 5 1 7 3l7 7h30c6 0 10 4 10 10v32c0 6-4 10-10 10H22c-6 0-10-4-10-10Z" fill="url(#fBack)" stroke="url(#fRim)" stroke-width="1.4"/>
+<path d="M9 33c0-5.3 4.5-9 10-9h66c6.8 0 10.1 4.1 9.4 10.4l-3.1 30.9c-.6 5.2-4.1 8.7-9.6 8.7H20c-5.6 0-8.8-3.6-9.2-9.5Z" fill="url(#fFront)" stroke="url(#fRim)" stroke-width="1.4"/>
+<path d="M14 34c0-3.7 2.4-6.1 6.7-6.1h64.1" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="1.8" stroke-linecap="round"/>
+<g transform="translate(63 50) rotate(-43)"><rect x="-5.5" y="-25" width="11" height="38" rx="3.8" fill="url(#fPencil)" stroke="#d7efff" stroke-width=".8"/><path d="M-5.5 11 0 25 5.5 11" fill="#eaf1ff"/><path d="M-2 20 0 25 2 20" fill="#1e3c82"/><path d="M-5.5-18h11" stroke="#5c8ec7" stroke-width="1.3"/><rect x="-5.5" y="-24.5" width="11" height="6" rx="3.2" fill="#f3f8ff" fill-opacity=".9"/><path d="M-3.4-15v23" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/></g>
+</g></svg>
