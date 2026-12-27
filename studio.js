@@ -13,3 +13,70 @@ window.addEventListener('hashchange', () => {
   const match = [...cards].find(card => '#' + card.id === location.hash);
   if (match?.hidden) { selectGroup('all'); match.scrollIntoView(); }
 });
+
+// A shared clock keeps the six links separated as they drift.
+const stage = document.querySelector('.orbit');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const apps = [...stage.querySelectorAll('a')];
+const control = document.createElement('button');
+control.type = 'button';
+control.className = 'orbit-control';
+control.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20"><path/></svg>';
+stage.append(control);
+const tracks = apps.map((link,index) => {
+  const tile = document.createElement('span');
+  tile.className = 'tile';
+  tile.style.setProperty('--tint',['#3649d68c','#af33967d','#db691986','#18233980','#027e797d','#197efa82'][index]);
+  tile.append(link.querySelector('img'));
+  link.append(tile);
+  link.style.left = link.style.top = '50%';
+  const frames = Array.from({length:241},(_,step)=>{
+    const t = step*Math.PI/120;
+    const a = t + (index*60 - 9)*Math.PI/180;
+    const x = 197*Math.cos(a) + 10*Math.sin(3*t+index);
+    const y = 123*Math.sin(a) + 10*Math.cos(2*t+index*2);
+    const depth = 1+.09*Math.sin(a)+.045*Math.cos(3*t+index);
+    const tilt = 8*Math.sin(2*t+index*1.7);
+    // Translate relative to the 13%-wide square, in a 520 x 360 stage.
+    return {transform: 'translate3d('+x/0.676+'%,'+y/0.676+'%,0) perspective(480px) rotateY('+tilt+'deg) rotateX('+6*Math.cos(a)+'deg) rotateZ('+tilt*.6+'deg) scale('+depth+')'};
+  });
+  return link.animate(frames,{duration:96000,iterations:Infinity,easing:'linear'});
+});
+
+let paused=false, inView=true, timer, hiddenApp, previous;
+function visibility(link,hide) {
+  link.inert=hide;
+  link.classList.toggle('away',hide);
+}
+function exchange() {
+  const candidates=apps.filter(link=>link!==hiddenApp && link!==previous && !link.matches(':hover,:focus'));
+  const next=candidates[Math.floor(Math.random()*candidates.length)];
+  if (hiddenApp) visibility(hiddenApp,false);
+  previous=hiddenApp;
+  hiddenApp=next;
+  visibility(next,true);
+  timer=setTimeout(exchange,2600+Math.random()*1900);
+}
+function updateMotion(){
+  const showAll=paused || motion.matches || apps.some(link=>link.matches(':focus-visible'));
+  const stopped=showAll || !inView || document.hidden;
+  if(stopped){
+    clearTimeout(timer);
+    timer=null;
+    if(showAll && hiddenApp){visibility(hiddenApp,false);hiddenApp=null}
+  }else if(!timer) timer=setTimeout(exchange,hiddenApp?2800:1200);
+  for(const track of tracks) stopped ? track.pause() : track.play();
+  control.title=document.documentElement.lang==='en'
+    ? (paused?'Resume animation':'Pause animation')
+    : (paused?'Riprendi animazione':'Pausa animazione');
+  control.setAttribute('aria-label',control.title);
+  control.querySelector('path').setAttribute('d',paused?'M5 3L17 10 5 17Z':'M5 4h3v12H5zm7 0h3v12h-3z');
+}
+control.addEventListener('click',()=>{paused=!paused;updateMotion()});
+stage.addEventListener('focusin',updateMotion);
+stage.addEventListener('focusout',()=>queueMicrotask(updateMotion));
+new MutationObserver(updateMotion).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;updateMotion()}).observe(stage);
+motion.addEventListener('change',updateMotion);
+document.addEventListener('visibilitychange',updateMotion);
+updateMotion();

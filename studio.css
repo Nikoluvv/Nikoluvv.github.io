@@ -1,6 +1,6 @@
-:root{--accent:#3156ec;--blue:#3156ec;--bg:#f7f9ff}
-html[data-theme=dark]{--accent:#95afff;--blue:#95afff;--bg:#090e1b}
-body{background-image:radial-gradient(ellipse at 75% 180px,#668cff18,transparent 560px)}
+:root{--accent:#3156ec;--blue:#3156ec}
+html[data-theme=dark]{--accent:#95afff;--blue:#95afff}
+
 main,.bar{max-width:1320px}
 header{height:70px}
 .bar .brand img{width:44px;height:auto;padding:0;background:transparent;border-radius:0}
@@ -16,17 +16,17 @@ header{height:70px}
 .hero-actions .cta{background:#254ee2;color:white;box-shadow:0 7px 18px #204fe22b}
 .hero-actions .secondary{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
 .hero-actions a:hover{transform:translateY(-3px)}
-.orbit{position:relative;aspect-ratio:520/360;isolation:isolate;color:#5987f085;background:radial-gradient(#5a80cd40 1px,transparent 1.3px) center/18px 18px}
-.orbit>svg{width:100%;display:block;overflow:hidden}
-.orbit a{position:absolute;translate:-50% -50%;width:11%;aspect-ratio:1;border-radius:26%;box-shadow:0 12px 24px #102f7e33,0 2px 3px #102f7e25;transition:scale .22s}
-.orbit img{width:100%;display:block;border-radius:inherit}
+
+
+
+
 .core{position:absolute;top:50%;left:50%;width:30%;translate:-50% -50%;pointer-events:none}
 .core img{height:auto;border-radius:0}
 [data-theme=dark] :is(.core,.bar .brand) img{filter:brightness(0) invert(1)}
-.orbit>svg{mask-image:radial-gradient(ellipse at center,transparent 11%,#000 46%)}
+
 @media(max-width:500px){.bar .brand img{width:37px}}
-.orbit a:is(:hover,:focus-visible){scale:1.15;z-index:2}
-.orbit a:is(:hover,:focus-visible)::after{content:attr(data-name);position:absolute;left:50%;translate:-50% 0;top:110%;background:#122047;color:white;font-size:11px;padding:5px 10px;white-space:nowrap;border-radius:7px}
+
+
 #progetti{border-top:1px solid var(--line);padding-top:32px;scroll-margin-top:78px}
 .section-head{align-items:center;margin-bottom:24px;gap:14px;flex-wrap:wrap}
 #project-title{font-size:clamp(32px,3vw,44px);letter-spacing:-.06em}
@@ -59,7 +59,7 @@ header{height:70px}
 footer{padding:28px 0;font-size:13px}
 @media(max-width:1040px){.showcase-layout.portfolio-expanded-complete .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.orbit{width:min(100%,410px);margin:auto}.video-slot .video-widget:not(.is-expanded){display:block}.hero h1{font-size:clamp(38px,10.7vw,72px)}.hero .intro{font-size:15px}.hero-actions a{padding:0 14px;font-size:13px}.hero .availability{font-size:11px}.section-head{display:flex;align-items:start;flex-direction:column}.place{display:block}.hero{padding:30px 0 18px}.hero h1{margin-top:14px}.hero-actions{margin-top:18px}header{height:58px}}
-@media(max-width:650px){.showcase-layout.portfolio-expanded-complete .project-grid{grid-template-columns:1fr}.hero .availability{gap:6px}.place{padding-left:6px}.project-grid .project-body{padding:16px}.filters button{padding:10px 12px}.project-grid .card-bottom a{padding:8px}.hero-actions{gap:8px}.hero-actions a{padding:0 11px}.orbit a{min-width:36px}.orbit a::after{display:none}footer{font-size:11px}}
+@media(max-width:650px){.showcase-layout.portfolio-expanded-complete .project-grid{grid-template-columns:1fr}.hero .availability{gap:6px}.place{padding-left:6px}.project-grid .project-body{padding:16px}.filters button{padding:10px 12px}.project-grid .card-bottom a{padding:8px}.hero-actions{gap:8px}.hero-actions a{padding:0 11px}footer{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.project-grid .project,.orbit a,.hero-actions a{transition:none}}
 .hero h1{word-spacing:.07em;letter-spacing:-.068em}
 html[data-theme=dark] .hero h1 span{color:#93b3ff}
@@ -67,3 +67,40 @@ html[data-theme=dark] .hero h1 span{color:#93b3ff}
 .portfolio-expanded-complete .video-slot .video-widget:not(.is-expanded){display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0;gap:0}
 .video-slot .video-widget:not(.is-expanded) .video-widget-media{width:100%;height:auto;max-width:none;aspect-ratio:16/9}
 }
+
+
+/* Transparent stage. Only the individual app tiles catch light. */
+.orbit{position:relative;aspect-ratio:520/360;isolation:isolate;container-type:inline-size}
+.orbit img{width:100%;display:block}
+.orbit a{
+  position:absolute;translate:-50% -50%;width:13%;aspect-ratio:1;
+  border-radius:27%;outline-offset:5px;-webkit-tap-highlight-color:transparent;
+}
+.orbit .tile{
+  display:block;position:relative;width:100%;height:100%;border-radius:inherit;
+  background:linear-gradient(145deg,#fff9,#fff1 48%,#ffffff59);
+  box-shadow:0 1.7cqw 3.2cqw -1.4cqw var(--tint),0 .6cqw 1cqw -.55cqw #11152b40,
+    inset 0 0 0 1px #ffffff95,0 0 0 1px #161b3014;
+  transition:opacity 1.25s ease,scale 1.55s cubic-bezier(.2,.8,.2,1),filter 1.1s,transform .4s;
+}
+.tile img{height:100%;border-radius:inherit}
+.tile::before,.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.tile::before{
+  box-shadow:inset 0 .4cqw .65cqw -.25cqw #fff9,inset .24cqw 0 .5cqw -.22cqw #fff9,
+    inset 0 -.6cqw .8cqw -.4cqw #0006,inset 0 0 0 1px #ffffff60;
+  background:linear-gradient(146deg,#fff5,transparent 36%,transparent 73%,#ffffff35);
+}
+.tile::after{
+  inset:3% 4% 47%;border-radius:25% 25% 65% 35% / 52% 52% 46% 22%;
+  background:linear-gradient(166deg,#ffffff7a,#ffffff12 56%,transparent 76%);
+  border-top:1px solid #ffffff99;
+}
+.orbit a.away .tile{opacity:0;scale:.77;filter:blur(4px);transition:opacity 1.05s ease-in-out,scale 1.3s ease-in-out,filter 1.1s ease}
+.orbit a:is(:hover,:focus-visible) .tile{transform:scale(1.09);filter:brightness(1.08)}
+[data-theme=dark] .orbit .tile{box-shadow:0 0 0 1px #ffffff42,0 .6cqw 1.8cqw -1cqw var(--tint)}
+.orbit-control{position:absolute;right:1%;bottom:1%;width:34px;height:34px;display:grid;place-items:center;
+  cursor:pointer;background:transparent;color:var(--secondary);border:1px solid var(--line);border-radius:50%}
+.orbit-control svg{width:14px;fill:currentColor}
+.orbit-control:hover{background:#8882}
+@media(max-width:800px){.hero{min-width:0}.hero .orbit{width:min(100%,410px);margin:auto}}
+@media(prefers-reduced-motion:reduce){.orbit-control{display:none}.orbit .tile{transition:none}}

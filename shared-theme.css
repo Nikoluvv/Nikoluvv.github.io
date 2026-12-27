@@ -11,3 +11,63 @@
 @media(max-width:345px){.brand span{max-width:84px}.profile-link{gap:3px}.theme-toggle{min-width:45px}.top-tools{gap:2px}.avatar{width:23px;height:23px}.profile-link span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.theme-knob,.theme-knob svg,.theme-track,.glass-folder-icon img{transition:none!important}.aside-card:hover .glass-folder-icon img{transform:none}}
 
+
+/* Neutral surfaces keep the floating artwork on the page itself. */
+html[data-theme=dark] {
+  --bg:#000; --card:#101012; --surface:#111113; --nav:#000000ee;
+  --line:#29292d; --border:#343438; --secondary:#b9bac1;
+}
+html[data-theme=light] {--bg:#fff; --nav:#ffffffed}
+html[data-theme] body {background:var(--bg)}
+[data-theme=dark] .project-grid .project:hover {box-shadow:0 0 0 1px #ffffff38}
+.theme-toggle .theme-track {
+  overflow:hidden;isolation:isolate;border-color:#8fcaf3;
+  background:linear-gradient(160deg,#61b3f4,#bceaff);
+  box-shadow:inset 0 2px 4px #10519728,0 1px 2px #12265212;
+}
+.theme-track::before,.theme-track::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  transition:opacity .32s ease, transform .46s ease;
+}
+.theme-track::before {
+  background:radial-gradient(circle at 89% 72%,white 0 16%,transparent 18%),
+    radial-gradient(circle at 75% 88%,#fff 0 19%,transparent 21%),
+    radial-gradient(circle at 61% 103%,#ffffffcc 0 20%,transparent 22%);
+}
+.theme-track::after {
+  background:radial-gradient(circle at 19% 34%,white 1.2px,transparent 1.6px),
+    radial-gradient(circle at 35% 64%,#f2f6ff 1px,transparent 1.5px),
+    radial-gradient(circle at 13% 76%,#c9e8ff .7px,transparent 1.1px),
+    radial-gradient(circle at 44% 17%,#fff .7px,transparent 1.1px);
+  opacity:0;transform:translateY(-9px);
+}
+.theme-toggle .theme-knob {
+  z-index:1;background:#fff9da;color:#e48105;
+  box-shadow:0 0 8px #fff3a6,0 1px 4px #224b7826;
+  transition:transform .47s cubic-bezier(.27,.85,.25,1.18),color .3s,background-color .3s;
+}
+[data-theme=dark] .theme-toggle .theme-track {background:linear-gradient(145deg,#142354,#5964a9);border-color:#6577b7}
+[data-theme=dark] .theme-track::before {opacity:0;transform:translateY(12px)}
+[data-theme=dark] .theme-track::after {opacity:1;transform:none}
+[data-theme=dark] .theme-toggle .theme-knob {background:#e8efff;color:#394e99;box-shadow:0 0 8px #adc5ff96}
+.theme-toggle:focus-visible {outline:2px solid var(--focus);outline-offset:1px;border-radius:22px}
+
+@media (prefers-reduced-motion:no-preference) {
+  .theme-reveal::view-transition-group(root) {animation:none}
+  .theme-reveal::view-transition-old(root),.theme-reveal::view-transition-new(root) {
+    animation:none;mix-blend-mode:normal;
+  }
+  .theme-reveal::view-transition-new(root) {
+    animation:sky-reveal .68s cubic-bezier(.33,.04,.16,1) both;
+  }
+  @keyframes sky-reveal {
+    from {clip-path:circle(0 at var(--reveal-origin))}
+    to {clip-path:circle(var(--reveal-size) at var(--reveal-origin))}
+  }
+  .theme-fade :is(body,header,main,.project,.case,.about,.video-widget,h1,h2,h3,p,a,button,span) {
+    transition:background-color .32s ease,color .32s ease,border-color .32s ease;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .theme-track::before,.theme-track::after {transition:none}
+}
