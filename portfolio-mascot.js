@@ -157,7 +157,7 @@
   }
   // END_LOCAL_INTENT_MODEL
   const copy={it:{
-    assistant:'Assistente del portfolio',guide:'Assistente specializzato · risposte guidate',greet:'Ciao, come posso aiutarti?',
+    assistant:'Assistente AI - Work in progress',guide:'Assistente specializzato · risposte guidate',greet:'Ciao, come posso aiutarti?',
     placeholder:'Scrivi una domanda…',send:'Invia',close:'Chiudi chat',pause:'Pausa animazione',resume:'Riprendi animazione',
     reduced:'Animazione ridotta attiva',hide:'Nascondi assistente',restore:'Mostra assistente',avatar:'Apri assistente del portfolio',
     chips:['Download','Contatti','About Me'],
@@ -176,7 +176,7 @@
     labels:{projects:'Vai ai progetti',about:'Apri About Me',email:'chelesnicu03@gmail.com',github:'GitHub · Nikoluvv',case:'Apri la scheda',download:'Vai al download'},
     projectLead:name=>'Ecco la scheda di '+name+', con le informazioni e le prove pubbliche del progetto.'
   },en:{
-    assistant:'Portfolio assistant',guide:'Specialized assistant · guided answers',greet:'Hi, how can I help you?',
+    assistant:'AI assistant - Work in progress',guide:'Specialized assistant · guided answers',greet:'Hi, how can I help you?',
     placeholder:'Ask a question…',send:'Send',close:'Close chat',pause:'Pause animation',resume:'Resume animation',
     reduced:'Reduced motion active',hide:'Hide assistant',restore:'Show assistant',avatar:'Open portfolio assistant',
     chips:['Download','Contact','About Me'],
