@@ -318,6 +318,14 @@
   $('pm-form').addEventListener('submit',e=>{e.preventDefault();submit(input.value)});
   // Bloom from the visible clicked illustration. Positioning is independent of the two document-anchored scenes.
   const sceneButtons=[avatar,bottomAvatar,roach];
+  document.addEventListener('click', event => {
+    if ((!opened && !pendingClick) || closing) return;
+    const path = event.composedPath();
+    if (path.includes(panel) || sceneButtons.some(button => path.includes(button))) return;
+    clearTimeout(chatTimer);
+    pendingClick = false;
+    closePanel(false);
+  }, true);
   function setPose(a,pose){if(a.dataset.homePose!==pose)a.dataset.homePose=pose;}
   const artRect=a=>(a===roach?a.querySelector('.pm-roach'):a?.querySelector('.pm-seat-art'))?.getBoundingClientRect()||a?.getBoundingClientRect();
   const originVisible=a=>!!a&&a.offsetParent&&!a.classList.contains('pm-offstage')&&a.getAttribute('aria-hidden')!=='true';
