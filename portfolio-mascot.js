@@ -528,12 +528,22 @@
     if(forced)return{intent:forced,prediction:null};
     const prediction=predictIntent(text);
     if(prediction.reason==='private-or-empty')return{intent:'unknown',prediction};
+    // Only an explicit follow-up can refer to the immediately preceding answer.
+    const previous=messages[messages.length-1]?.intent||'';
+    const last=/^knowledge:p([0-5])[it]?$/.exec(previous);
+    const question=normalizeQuestion(text);
+    if(last && knowledge){
+      const base='knowledge:p'+last[1];
+      if(/^(e |and )?(come (lo |la |si |posso )?(installo|installa|scarico|scarica|avvio|avvia)|dove (lo |la |si )?(scarico|scarica|trovo)|quali (sono i )?requisiti( servono)?|how (do i|can i|to) (install|download|run) (it|this)|where can i download it|what are the requirements)$/.test(question))return{intent:base+'i',prediction};
+      if(/^(e |and )?(quali (sono i )?(test|limiti|risultati)( ha superato| ha| sono stati fatti)?|che test ha superato|i test|i limiti|what (are its limitations|tests did it pass|are the results))$/.test(question))return{intent:base+'t',prediction};
+      if(/^(e |and )?(a cosa serve|come funziona|cosa fa|how does it work|what does it do)$/.test(question))return{intent:base,prediction};
+    }
     const detail=knowledge?.direct(text);
     if(detail){
       const specific=/^(?:p[0-5][it]|compare:)/.test(detail);
       const project=/^p[0-6]$/.test(detail);
       const enriched=['skills','location','aiProjects','thanks'].includes(detail);
-      if(specific||(project&&(prediction.intent==='unknown'||prediction.intent.startsWith('project:')))||(enriched&&['unknown','projects','about','roles','education','experience'].includes(prediction.intent)))return{intent:knowledgeIntent(detail),prediction};
+      if(specific||(project&&(['unknown','projects'].includes(prediction.intent)||prediction.intent.startsWith('project:')))||(enriched&&['unknown','projects','about','roles','education','experience'].includes(prediction.intent)))return{intent:knowledgeIntent(detail),prediction};
     }
     return{intent:prediction.intent,prediction};
   }
