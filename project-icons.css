@@ -7,3 +7,13 @@
 .project .thumb:is(.arenaai-thumb,.devpulse-thumb){container-type:inline-size}
 .cover-label{position:absolute;left:7%;top:50%;transform:translateY(-50%);color:white;display:grid;gap:6px;font-size:clamp(14px,5.8cqw,24px);letter-spacing:-.045em;font-weight:780}
 .project .thumb .cover-label img{width:clamp(26px,11cqw,42px);height:auto;box-shadow:0 3px 12px #0003;border-radius:25%}
+
+.icon-opsagent{--mark:url("assets/opsagent.svg")}
+.project .thumb[data-case="opsagent"]{background:#142050 url("assets/opsagent-cover.svg") center/100% auto no-repeat;container-type:inline-size}
+
+.icon-supportpilot{--mark:url("assets/supportpilot.svg")}
+.project .thumb[data-case="supportpilot"]{background:#392050 url("assets/supportpilot-cover.svg") center/100% auto no-repeat;container-type:inline-size}
+
+.icon-industrial-qa-lab{--mark:url("assets/industrial-qa-lab.svg")}
+.project .thumb[data-case="industrial-qa-lab"]{background:#392515 url("assets/industrial-qa-lab-cover.svg") center/100% auto no-repeat;container-type:inline-size}
+.project .recruiter-thumb .cover-label{font-size:clamp(13px,5.1cqw,23px);line-height:1.15;text-align:left}
