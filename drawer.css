@@ -18,3 +18,7 @@ header .profile-link.profile-link--pixel img.pm-pixel-avatar{border-radius:0!imp
 .drawer-avatar-flight[popover]::backdrop{background:transparent;pointer-events:none}
 .drawer-avatar-flight-image{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.drawer-pixel-avatar{animation:none!important;transition:none!important}}
+/* V13 header face and enlarged standing portrait share a distortion-free crossfade in the existing slot. */
+.drawer-pixel-monogram .drawer-pixel-avatar{width:100%!important;height:100%!important;object-fit:contain}
+.drawer-avatar-flight-image{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;image-rendering:pixelated}
+.drawer-flight-from{opacity:1}.drawer-flight-to{opacity:0}

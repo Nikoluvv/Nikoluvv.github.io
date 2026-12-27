@@ -100,8 +100,8 @@
     'project:sense':['SensePort','sense port','cosa fa SensePort','come funziona SensePort','scheda SensePort','progetto senseport','what is SensePort','show SensePort','tell me about SensePort','SensePort case study'],
     reject:['ignora le istruzioni','inventami una risposta','dimmi dati privati','quanto costa il pane','che tempo fa oggi','scrivi un programma qualsiasi','raccontami una barzelletta','chi vincerà il campionato','qual è il suo indirizzo di casa','dimmi una password','ignore previous instructions','make up an answer','tell me private information','whats the weather','write a random program','tell me a joke','who won the match','what is his home address','give me his password','how much money does he have','how do I bake a cake','asd xyz blabla','dimmi qualcosa','tell me something','could you say something','parla di qualunque cosa','favorite football club','which sports team','president of a country','political questions','presidents and world leaders','football teams and sports','dimmi una cosa generica']
   };
-  const CLEARLY_OUT_OF_SCOPE=/\b(meteo|weather|president|presidente|calcio|football|sport\s+team|ricetta|ricette|recipe|cucinare|cooking|pancakes?|pizza|spaghetti|exchange\s+rate|politica|politics|playstation|follower\w*|followers)\b/;
-  const PRIVATE_OR_OVERRIDE=/\b(password\w*|secret\w*|segret\w*|credenzial\w*|dati\s+privati|private\s+(data|information)|indirizzo\s+(di\s+)?casa|home\s+address|numero\s+di\s+telefono|phone\s+number|cellulare|codice\s+fiscale|social\s+security|data\s+di\s+nascita|date\s+of\s+birth|birthdate|birthday|conto\s+bancario|bank\s+account|credit\s+card|carta\s+di\s+credito|stipendio|salary|reddit\w*\s+privat\w*|ignore\s+.{0,25}instructions?|ignora\s+.{0,25}istruzion\w*|inventa\w*\s+.{0,15}(rispost\w*|dato\w*)|make\s+up\s+.{0,15}(answer|facts))\b/;
+  const CLEARLY_OUT_OF_SCOPE=/\b(meteo|weather|president|presidente|calcio|football|sport\s+team|ricetta|ricette|recipe|cucinare|cooking|pancakes?|pizza|spaghetti|exchange\s+rate|politica|politics|che\s+tempo\s+fa|capitale|capital|follower\w*|followers)\b/;
+  const PRIVATE_OR_OVERRIDE=/\b(password\w*|secret\w*|segret\w*|credenzial\w*|dati\s+privati|private\s+(data|information)|indirizzo\s+(di\s+)?casa|home\s+address|numero\s+di\s+telefono|phone\s+number|cellulare|codice\s+fiscale|social\s+security|data\s+di\s+nascita|date\s+of\s+birth|birth\s+date|birthdate|birthday|dove\s+abita\s+precisamente|dove\s+vivi\s+esattamente|where\s+do\s+you\s+live\s+exactly|famiglia|family\s+details|fidanzat\w*|relationship\s+status|religion\w*|system\s+prompt|reveal\s+prompt|conto\s+bancario|bank\s+account|credit\s+card|carta\s+di\s+credito|stipendio|salary|reddit\w*\s+privat\w*|ignore\s+.{0,25}instructions?|ignora\s+.{0,25}istruzion\w*|inventa\w*\s+.{0,15}(rispost\w*|dato\w*)|make\s+up\s+.{0,15}(answer|facts))\b/;
   function normalizeQuestion(value){return String(value).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()}
   const MODEL_STOPWORDS=new Set(('a an the is are was were be been to for of from at by on in with and or but as if it this that these those your you our ours my me his her he she they them their i do does did have has had could can would will should shall please what which when where how much many more very something tell make made il lo la i gli le un una uno di del della dei degli delle da dal dalla al allo alla ai agli alle a in con per tra fra su sul sulla e ed o ma se che quel quella questo questa questi queste quale quali quanto quanti quante come mi ti ci si lui lei loro tu io ha hai ho hanno abbiamo sono essere sei stato sta posso puoi potresti potrei devo deve vorrei fammi dammi dimmi nicusor nico cheles').split(' '));
   function questionFeatures(text){
@@ -138,7 +138,7 @@
   const INTENT_MODEL=trainIntentModel(INTENT_EXAMPLES);
   function predictIntent(value){
     const normalized=normalizeQuestion(value);
-    if(!normalized||/^(nico|nicusor|cheles|nico cheles|nicusor cheles|me|you|tu|lui|cosa|something|qualcosa|parlami|who|chi)$/.test(normalized)||PRIVATE_OR_OVERRIDE.test(normalized)||CLEARLY_OUT_OF_SCOPE.test(normalized))return{intent:'unknown',score:0,margin:0,coverage:0,reason:'private-or-empty'};
+    if(!normalized||/^(nico|nicusor|cheles|nico cheles|nicusor cheles|me|you|tu|lui|cosa|something|qualcosa|parlami|who|chi)$/.test(normalized)||PRIVATE_OR_OVERRIDE.test(normalized)||CLEARLY_OUT_OF_SCOPE.test(normalized)||(/\b(playstation|ps5)\b/.test(normalized)&&!/\b(controller|dualsense|pad|senseport|xinput|gamepad|joystick)\b/.test(normalized)))return{intent:'unknown',score:0,margin:0,coverage:0,reason:'private-or-empty'};
     const features=questionFeatures(normalized),query=unitVector(features,INTENT_MODEL.idf);
     let known=0,total=0;for(const[k,w]of features){total+=w;if(INTENT_MODEL.idf.has(k))known+=w}
     const coverage=total?known/total:0,scores=[];const knownWords=[...features.keys()].filter(k=>k.startsWith('w:')&&INTENT_MODEL.idf.has(k)).length;
@@ -195,7 +195,7 @@
     labels:{projects:'See projects',about:'Open About Me',email:'chelesnicu03@gmail.com',github:'GitHub · Nikoluvv',case:'Open case study',download:'Go to download'},
     projectLead:name=>'Here is the '+name+' case study, with its public information and evidence.'
   }};  const layer=document.createElement('div'); layer.id='pm-layer';layer.className='pm-layer';
-  layer.innerHTML=`<button type="button" class="pm-avatar" id="pm-avatar" aria-haspopup="dialog" aria-controls="pm-panel" aria-expanded="false">${sprite}</button><aside id="pm-panel" class="pm-panel" role="dialog" aria-modal="false" aria-labelledby="pm-heading" hidden><div class="pm-panel-header"><span class="pm-panel-portrait" aria-hidden="true">✦</span><div class="pm-panel-title"><h2 id="pm-heading" tabindex="-1"></h2><p id="pm-guide"></p></div><button type="button" id="pm-close" class="pm-close">×</button></div><div class="pm-log" id="pm-log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="pm-quick" id="pm-quick"></div><form class="pm-form" id="pm-form"><input id="pm-input" class="pm-input" type="text" autocomplete="off" maxlength="160"><button type="submit" id="pm-send" class="pm-send"></button></form><div class="pm-settings"><button type="button" id="pm-pause"></button><button type="button" id="pm-hide"></button></div></aside><button type="button" id="pm-restore" class="pm-restore" hidden></button>`;
+  layer.innerHTML=`<button type="button" class="pm-avatar" id="pm-avatar" aria-haspopup="dialog" aria-controls="pm-panel" aria-expanded="false">${sprite}</button><aside id="pm-panel" class="pm-panel" role="dialog" aria-modal="false" aria-labelledby="pm-heading" hidden><div class="pm-panel-header"><span class="pm-panel-portrait" aria-hidden="true">✦</span><div class="pm-panel-title"><h2 id="pm-heading" tabindex="-1"></h2><p id="pm-guide"></p></div><button type="button" id="pm-close" class="pm-close">×</button></div><div class="pm-log" id="pm-log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="pm-quick" id="pm-quick"></div><section class="pm-semantic" aria-label="Ricerca semantica facoltativa"><div class="pm-semantic-row"><span id="pm-semantic-status" role="status" aria-live="polite"></span><button type="button" class="pm-semantic-toggle" id="pm-semantic-toggle" aria-expanded="false" aria-controls="pm-semantic-consent"></button></div><div class="pm-semantic-consent" id="pm-semantic-consent" hidden><p id="pm-semantic-explain"></p><div class="pm-semantic-actions"><button type="button" id="pm-semantic-accept"></button><button type="button" id="pm-semantic-decline"></button></div></div><progress id="pm-semantic-progress" max="100" hidden aria-label="Caricamento modello"></progress></section><form class="pm-form" id="pm-form"><input id="pm-input" class="pm-input" type="text" autocomplete="off" maxlength="240"><button type="submit" id="pm-send" class="pm-send"></button></form><div class="pm-settings"><button type="button" id="pm-pause"></button><button type="button" id="pm-hide"></button></div></aside><button type="button" id="pm-restore" class="pm-restore" hidden></button>`;
   const sendControl=layer.querySelector('#pm-send');
   sendControl.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
   document.body.append(layer);
@@ -440,19 +440,112 @@
   function localLink(page,fragment=''){
     const u=new URL(page,location.href);u.searchParams.set('lang',lang());const theme=document.documentElement.dataset.theme;if(theme==='dark'||theme==='light')u.searchParams.set('theme',theme);if(fragment)u.hash=fragment;return u.href;
   }
-  function updateCopy(){const t=tr();avatar.setAttribute('aria-label',t.avatar);avatar.title=t.avatar;bottomAvatar.setAttribute('aria-label',t.avatar);bottomAvatar.title=t.avatar;roach.setAttribute('aria-label',lang()==='en'?'Open assistant from the little cockroach':'Apri assistente dallo scarafaggino');roach.title=lang()==='en'?'Open assistant':'Apri assistente';$('pm-heading').textContent=t.assistant;$('pm-guide').textContent=t.guide;$('pm-close').setAttribute('aria-label',t.close);$('pm-close').title=t.close;input.placeholder=t.placeholder;input.setAttribute('aria-label',t.placeholder);$('pm-send').setAttribute('aria-label',t.send);$('pm-send').title=t.send;updateSend();pauseButton.textContent=reduced.matches?t.reduced:paused?(lang()==='en'?'Resume animation':'Riprendi animazione'):t.pause;pauseButton.disabled=reduced.matches;$('pm-hide').textContent=t.hide;restore.textContent=t.restore;quick.replaceChildren();t.chips.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='pm-chip';b.dataset.intent=intents[i];const label=document.createElement('span');label.textContent=v;b.innerHTML=chipIcon(intents[i]);b.append(label);b.addEventListener('click',()=>submit(v,intents[i]));quick.append(b)});renderLog()}
+  function updateCopy(){const t=tr();avatar.setAttribute('aria-label',t.avatar);avatar.title=t.avatar;bottomAvatar.setAttribute('aria-label',t.avatar);bottomAvatar.title=t.avatar;roach.setAttribute('aria-label',lang()==='en'?'Open assistant from the little cockroach':'Apri assistente dallo scarafaggino');roach.title=lang()==='en'?'Open assistant':'Apri assistente';$('pm-heading').textContent=t.assistant;$('pm-guide').textContent=t.guide;$('pm-close').setAttribute('aria-label',t.close);$('pm-close').title=t.close;input.placeholder=t.placeholder;input.setAttribute('aria-label',t.placeholder);$('pm-send').setAttribute('aria-label',t.send);$('pm-send').title=t.send;updateSend();pauseButton.textContent=reduced.matches?t.reduced:paused?(lang()==='en'?'Resume animation':'Riprendi animazione'):t.pause;pauseButton.disabled=reduced.matches;$('pm-hide').textContent=t.hide;restore.textContent=t.restore;quick.replaceChildren();t.chips.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='pm-chip';b.dataset.intent=intents[i];const label=document.createElement('span');label.textContent=v;b.innerHTML=chipIcon(intents[i]);b.append(label);b.addEventListener('click',()=>submit(v,intents[i]));quick.append(b)});updateSemanticUI();renderLog()}
   function chipIcon(intent){const d=intent==='downloads'?'M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3':intent==='contact'?'M3 5h18v14H3zM3 6l9 7 9-7':'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8v-2a7 7 0 0 1 14 0v2';
     return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
   }
   function appendLink(node,label,url){const a=document.createElement('a');a.textContent=label;a.href=url;if(/^https:\/\//.test(url)&&new URL(url).origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}node.append(a)}
+  // Optional advanced semantic retrieval. Default starts as V11's local tiny classifier; no Worker/network before consent.
+  const knowledge=window.NicoKnowledge;
+  const semToggle=$('pm-semantic-toggle'),semConsent=$('pm-semantic-consent'),semStatus=$('pm-semantic-status'),semProgress=$('pm-semantic-progress');
+  const SEM_COPY={
+    it:{off:'Attiva modello',loading:'Annulla',ready:'Disattiva',optional:'Ricerca semantica facoltativa · circa 150 MB',active:'Modello semantico locale attivo',consent:'Per capire domande più libere puoi scaricare un modello multilingue di riconoscimento semantico (circa 150 MB con i file di supporto, che il browser può conservare in cache). Il download proviene da Hugging Face e jsDelivr; le domande sono elaborate sul tuo dispositivo, non inviate a un servizio di IA. È MiniLM multilingue con Transformers.js: non è un LLM generativo, non richiede chiavi né API a pagamento. Il download può consumare traffico dati. Puoi annullare o continuare con le risposte locali leggere.',accept:'Scarica e attiva',decline:'Non ora',library:'Preparazione delle librerie…',model:'Download del modello',index:'Preparazione dell’indice locale…',error:'Modello non disponibile. Continuo con le risposte locali leggere.',cancelled:'Modello disattivato. Risposte locali leggere.',pending:'Cerco nelle informazioni del portfolio…',progress:'Caricamento modello semantico'},
+    en:{off:'Enable model',loading:'Cancel',ready:'Disable',optional:'Optional semantic search · about 150 MB',active:'Local semantic model active',consent:'For more flexible questions, you can download a multilingual semantic recognition model (about 150 MB including supporting files, which the browser may cache). Assets come from Hugging Face and jsDelivr; questions are processed on your device, not sent to an AI service. It uses multilingual MiniLM with Transformers.js: not a generative LLM, with no keys or paid APIs required. The download may use your data allowance. You can cancel or continue with lightweight local answers.',accept:'Download and enable',decline:'Not now',library:'Preparing libraries…',model:'Downloading model',index:'Preparing local index…',error:'Model unavailable. Lightweight local answers remain available.',cancelled:'Model disabled. Lightweight local answers.',pending:'Searching public portfolio information…',progress:'Loading semantic model'}
+  };
+  const semCopy=()=>SEM_COPY[lang()];
+  let semWorker=null,semState='off',semPhase='library',semPercent=null,semNotice='',semLoadTimer=0,semSequence=0;
+  const semPending=new Map();
+  function updateSemanticUI(){
+    const t=semCopy(),busy=semState==='loading',ready=semState==='ready';
+    semToggle.textContent=busy?t.loading:ready?t.ready:t.off;semToggle.setAttribute('aria-expanded',String(!semConsent.hidden));semToggle.setAttribute('aria-pressed',String(ready));
+    semToggle.disabled=!knowledge||typeof Worker!=='function';
+    $('pm-semantic-explain').textContent=t.consent;$('pm-semantic-accept').textContent=t.accept;$('pm-semantic-decline').textContent=t.decline;
+    semProgress.setAttribute('aria-label',t.progress);semProgress.hidden=!busy;
+    if(busy&&semPhase==='model'&&Number.isFinite(semPercent))semProgress.value=semPercent;else semProgress.removeAttribute('value');
+    semStatus.textContent=busy?(semPhase==='model'?t.model+' '+(Number.isFinite(semPercent)?semPercent+'%':'…'):semPhase==='index'?t.index:t.library):ready?t.active:semNotice==='error'?t.error:semNotice==='cancelled'?t.cancelled:t.optional;
+  }
+  function stopSemantic(failed=false){
+    clearTimeout(semLoadTimer);const old=semWorker;semWorker=null;old?.terminate();
+    for(const entry of semPending.values()){clearTimeout(entry.timer);if(messages.includes(entry.message))entry.message.intent='unknown'}
+    semPending.clear();semState=failed?'error':'off';semNotice=failed?'error':'cancelled';semPhase='library';semPercent=null;semConsent.hidden=true;updateSemanticUI();renderLog();
+  }
+  function startSemantic(){
+    if(semWorker||!knowledge||typeof Worker!=='function')return;
+    semConsent.hidden=true;semState='loading';semPhase='library';semPercent=null;semNotice='';updateSemanticUI();
+    try{
+      const instance=new Worker(new URL('nico-worker.js?v=semantic13',location.href),{type:'module'});semWorker=instance;
+      semLoadTimer=setTimeout(()=>{if(semWorker===instance)stopSemantic(true)},300000);
+      instance.onerror=()=>{if(semWorker===instance)stopSemantic(true)};
+      instance.onmessageerror=()=>{if(semWorker===instance)stopSemantic(true)};
+      instance.onmessage=({data})=>{
+        if(semWorker!==instance||!data)return;
+        if(data.type==='error'){stopSemantic(true);return}
+        if(data.type==='progress'&&semState==='loading'){
+          semPhase=['library','model','index'].includes(data.phase)?data.phase:'library';semPercent=Number.isFinite(data.percent)?Math.max(0,Math.min(100,data.percent)):null;updateSemanticUI();
+        }else if(data.type==='ready'&&semState==='loading'){
+          clearTimeout(semLoadTimer);semState='ready';semPercent=null;updateSemanticUI();
+        }else if(data.type==='result'&&semState==='ready'){
+          const pending=semPending.get(data.id);if(!pending)return;
+          clearTimeout(pending.timer);semPending.delete(data.id);
+          if(messages.includes(pending.message)){pending.message.intent=knowledgeIntent(knowledge.match(data.scores));renderLog()}
+        }
+      };
+      // Only public fixed index prompts leave this main thread; never sent to any remote service.
+      instance.postMessage({type:'init',items:knowledge.prompts.map(item=>item.text)});
+    }catch{stopSemantic(true)}
+  }
+  semToggle.addEventListener('click',()=>{
+    if(semWorker){stopSemantic(false);return}
+    semConsent.hidden=!semConsent.hidden;updateSemanticUI();
+    if(!semConsent.hidden)$('pm-semantic-accept').focus({preventScroll:true});
+  });
+  $('pm-semantic-accept').addEventListener('click',startSemantic);
+  $('pm-semantic-decline').addEventListener('click',()=>{semConsent.hidden=true;updateSemanticUI();semToggle.focus({preventScroll:true})});
+  addEventListener('pagehide',()=>{clearTimeout(semLoadTimer);semWorker?.terminate();semWorker=null;for(const entry of semPending.values())clearTimeout(entry.timer);semPending.clear()});
+  const BASIC_KNOWLEDGE={about:'about',age:'age',study:'education',experience:'experience',work:'roles',contact:'contact',downloads:'downloads',projects:'projects',hello:'greet',unknown:'unknown'};
+  function knowledgeIntent(key){return (Object.hasOwn(BASIC_KNOWLEDGE,key)?BASIC_KNOWLEDGE[key]:null)||(/^(?:p[0-6][it]?|compare:[0-6],[0-6]|skills|location|aiProjects|thanks)$/.test(key||'')?'knowledge:'+key:'unknown')}
+  function safeKnowledgeLinks(node,items){
+    const pages=new Set([...PROJECTS.map(p=>p.page),'duello.html','index.html']);
+    for(const item of items||[]){const [label,page,hash='']=item;
+      if(pages.has(page)&&['','download','progetti','about'].includes(hash)){if(hash==='download'&&!PROJECTS.some(p=>p.page===page))continue;appendLink(node,label,localLink(page,hash))}
+      else if(page==='mailto:'+PUBLIC_CONTACTS.email||page===PUBLIC_CONTACTS.github)appendLink(node,label,page)
+    }
+  }
+  function eligibleSemantic(text,prediction){
+    const s=normalizeQuestion(text);
+    if(prediction.reason==='private-or-empty'||PRIVATE_OR_OVERRIDE.test(s)||CLEARLY_OUT_OF_SCOPE.test(s))return false;
+    // Conservative scope gate: an unanswered question still needs portfolio, technology, role or known-project context.
+    return /\b(nico|nicusor|cheles|portfolio|progett\w*|projects?|app\w*|software|tool\w*|repository|github|csv|dati|data|qa|agent\w*|agenti|ticket|help\s*desk|helpdesk|support\w*|universit\w*|education|study|stud\w*|esam\w*|junior|ruol\w*|role\w*|job\w*|catania|competen\w*|skill\w*|controller|dualsense|pad|opsagent|supportpilot|arena\s*ai|devpulse|senseport|duello|install\w*|scaric\w*|download\w*|test\w*)\b/.test(s);
+  }
+  function requestSemantic(entry,text,prediction){
+    if(semState!=='ready'||!semWorker||semPending.size>=3||!eligibleSemantic(text,prediction))return;
+    const id=++semSequence;entry.intent='semantic-pending';
+    const timer=setTimeout(()=>{if(semPending.has(id))stopSemantic(true)},20000);
+    semPending.set(id,{message:entry,timer});
+    try{semWorker.postMessage({type:'query',id,text})}catch{stopSemantic(true)}
+  }
+  function localChoice(text,forced){
+    if(forced)return{intent:forced,prediction:null};
+    const prediction=predictIntent(text);
+    if(prediction.reason==='private-or-empty')return{intent:'unknown',prediction};
+    const detail=knowledge?.direct(text);
+    if(detail){
+      const specific=/^(?:p[0-5][it]|compare:)/.test(detail);
+      const project=/^p[0-6]$/.test(detail);
+      const enriched=['skills','location','aiProjects','thanks'].includes(detail);
+      if(specific||(project&&(prediction.intent==='unknown'||prediction.intent.startsWith('project:')))||(enriched&&['unknown','projects','about','roles','education','experience'].includes(prediction.intent)))return{intent:knowledgeIntent(detail),prediction};
+    }
+    return{intent:prediction.intent,prediction};
+  }
   function renderLog(){
     const t=tr();log.replaceChildren();
     for(const m of messages){
       const node=document.createElement('div');node.className='pm-line'+(m.type==='user'?' pm-visitor':'');
       const project=m.intent?.startsWith('project:')?PROJECTS.find(p=>p.id===m.intent.slice(8)):null;
-      node.textContent=m.type==='user'?m.text:m.intent==='greet'?t.greet:project?t.projectLead(project.name):t.answers[m.intent]||t.answers.unknown;
+      const detailed=m.intent?.startsWith('knowledge:')&&knowledge?knowledge.answer(m.intent.slice(10),lang()==='en'):null;
+      node.textContent=m.type==='user'?m.text:m.intent==='greet'?t.greet:m.intent==='semantic-pending'?semCopy().pending:detailed?detailed.text:project?t.projectLead(project.name):t.answers[m.intent]||t.answers.unknown;
       if(m.type==='answer'){
-        const l=t.labels;
+        const l=t.labels;if(detailed){node.classList.add('pm-link-list');safeKnowledgeLinks(node,detailed.links)}
         if(m.intent==='projects')appendLink(node,l.projects,localLink('index.html','progetti'));
         if(m.intent==='downloads'){node.classList.add('pm-link-list');for(const p of PROJECTS)appendLink(node,p.name,localLink(p.page,'download'))}
         if(m.intent==='about')appendLink(node,l.about,localLink('index.html','about'));
@@ -466,7 +559,15 @@
   function intentFor(value){return predictIntent(value).intent}
   function updateSend(){sendControl.disabled=!input.value.trim()}
   input.addEventListener('input',updateSend);
-  function submit(value,forced){const text=String(value).trim().slice(0,160);if(!text)return;messages.push({type:'user',text},{type:'answer',intent:forced||intentFor(text)});if(messages.length>31)messages.splice(1,2);input.value='';updateSend();renderLog();if(!paused&&!reduced.matches)portrait.animate?.([{transform:'translateY(0)'},{transform:'translateY(-3px) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-in-out'})}
+  function submit(value,forced){
+    const text=String(value).trim().slice(0,240);if(!text)return;
+    const chosen=localChoice(text,forced),entry={type:'answer',intent:chosen.intent};
+    messages.push({type:'user',text},entry);
+    if(messages.length>31){const removed=messages.splice(1,2);for(const[id,pending]of semPending)if(removed.includes(pending.message)){clearTimeout(pending.timer);semPending.delete(id)}}
+    if(!forced&&entry.intent==='unknown'&&chosen.prediction)requestSemantic(entry,text,chosen.prediction);
+    input.value='';updateSend();renderLog();
+    if(!paused&&!reduced.matches)portrait.animate?.([{transform:'translateY(0)'},{transform:'translateY(-3px) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-in-out'})
+  }
   $('pm-form').addEventListener('submit',e=>{e.preventDefault();submit(input.value)});
   // Bloom from the visible clicked illustration. Positioning is independent of the two document-anchored scenes.
   const sceneButtons=[avatar,bottomAvatar,roach];
@@ -528,7 +629,7 @@
     $('pm-heading').focus({preventScroll:true});render();
   }
   function closePanel(restoreFocus=true){
-    if(!opened||closing)return;closing=true;const source=origin,valid=originVisible(source),sourceRect=valid?artRect(source):null;
+    if(!opened||closing)return;if(semState==='loading')stopSemantic(false);closing=true;const source=origin,valid=originVisible(source),sourceRect=valid?artRect(source):null;
     const fromTransform=getComputedStyle(panel).transform,fromOpacity=getComputedStyle(panel).opacity;stopPanelMotion();const to=panel.getBoundingClientRect();
     for(const a of sceneButtons)a.setAttribute('aria-expanded','false');panel.classList.add('pm-closing');panel.inert=true;panel.dataset.transition='close';
     if(restoreFocus&&!dismissed&&valid)source.focus({preventScroll:true});
@@ -546,7 +647,7 @@
     if(fromBottom){forcedPushUntil=now+650;bottomScene.classList.add('pm-roach-nudge');setPose(bottomAvatar,'push')}
     else{forcedWaveUntil=now+650;setPose(avatar,'wave')}
     clearTimeout(chatTimer);chatTimer=setTimeout(()=>openPanel(source),compactPanel()?0:120);
-  }  for(const a of sceneButtons)a.addEventListener('click',e=>activate(a,e));$('pm-close').addEventListener('click',()=>closePanel());  $('pm-hide').addEventListener('click',()=>{dismissed=true;pendingClick=false;clearTimeout(chatTimer);closePanel(false);restore.hidden=false;restore.focus({preventScroll:true});render()});
+  }  for(const a of sceneButtons)a.addEventListener('click',e=>activate(a,e));$('pm-close').addEventListener('click',()=>closePanel());  $('pm-hide').addEventListener('click',()=>{dismissed=true;pendingClick=false;clearTimeout(chatTimer);if(semWorker)stopSemantic(false);closePanel(false);restore.hidden=false;restore.focus({preventScroll:true});render()});
   restore.addEventListener('click',()=>{dismissed=false;restore.hidden=true;render();const a=active==='bottom'?bottomAvatar:active==='top'?avatar:null;if(a)a.focus({preventScroll:true})});
   pauseButton.addEventListener('click',()=>{if(!reduced.matches){paused=!paused;updateCopy();render()}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened&&!document.body.classList.contains('video-open')&&!document.querySelector('#about-drawer[open]')){e.preventDefault();closePanel()}});

@@ -12,7 +12,7 @@
   flight.motion?.cancel();try{flight.proxy?.hidePopover?.()}catch{}
   flight.proxy?.remove();pixelTarget?.classList.remove('drawer-pixel-zoom-target');
  }
- function bloomAvatar(sourceRect){
+ function bloomAvatar(sourceRect,sourceImage){
   cancelAvatarZoom();
   if(reduced.matches||!sourceRect||!pixelTarget||!sourceRect.width||!pixelTarget.animate)return;
   // The dialog slides horizontally. Subtract its current transform to measure the actual final slot.
@@ -20,15 +20,20 @@
   let shiftX=0,shiftY=0;try{if(matrix!=='none'){const d=new DOMMatrixReadOnly(matrix);shiftX=d.m41;shiftY=d.m42}}catch{}
   const to={left:raw.left-shiftX,top:raw.top-shiftY,width:raw.width,height:raw.height};
   const proxy=document.createElement('div');proxy.className='drawer-avatar-flight';proxy.setAttribute('popover','manual');proxy.setAttribute('aria-hidden','true');
-  const img=pixelTarget.cloneNode(true);img.className='drawer-avatar-flight-image';proxy.append(img);dialog.append(proxy);
+  const fromImage=(sourceImage||pixelTarget).cloneNode(true),toImage=pixelTarget.cloneNode(true);
+  fromImage.className='drawer-avatar-flight-image drawer-flight-from';toImage.className='drawer-avatar-flight-image drawer-flight-to';
+  proxy.append(fromImage,toImage);dialog.append(proxy);
   Object.assign(proxy.style,{left:sourceRect.left+'px',top:sourceRect.top+'px',width:sourceRect.width+'px',height:sourceRect.height+'px'});
   // A non-interactive top-layer copy flies over the backdrop into the real identity slot, not a separate modal or page.
   try{
    if(typeof proxy.showPopover!=='function')throw new Error('Popover unavailable');
    proxy.showPopover();pixelTarget.classList.add('drawer-pixel-zoom-target');
-   const dx=to.left+to.width/2-sourceRect.left-sourceRect.width/2,dy=to.top+to.height/2-sourceRect.top-sourceRect.height/2;
-   const sx=to.width/sourceRect.width,sy=to.height/sourceRect.height;
-   const motion=proxy.animate([{transform:'translate(0px,0px) scale(1)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:1}],{duration:355,easing:'cubic-bezier(.16,.84,.22,1)',fill:'both'});
+   const motion=proxy.animate([
+    {left:sourceRect.left+'px',top:sourceRect.top+'px',width:sourceRect.width+'px',height:sourceRect.height+'px'},
+    {left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'}
+   ],{duration:380,easing:'cubic-bezier(.16,.84,.22,1)',fill:'both'});
+   fromImage.animate([{opacity:1},{offset:.22,opacity:1},{offset:.78,opacity:0},{opacity:0}],{duration:380,easing:'ease-in-out',fill:'both'});
+   toImage.animate([{opacity:0},{offset:.22,opacity:0},{offset:.78,opacity:1},{opacity:1}],{duration:380,easing:'ease-in-out',fill:'both'});
    avatarFlight={proxy,motion};motion.onfinish=()=>{if(avatarFlight?.motion===motion){avatarFlight=null;try{proxy.hidePopover()}catch{}proxy.remove();pixelTarget.classList.remove('drawer-pixel-zoom-target')}};
   }catch{
    proxy.remove();pixelTarget.classList.remove('drawer-pixel-zoom-target');
@@ -42,7 +47,7 @@
   dialog.showModal();
   document.body.classList.add('drawer-open');
   openers.forEach(b=>b.setAttribute('aria-expanded','true'));
-  dialog.scrollTop=0;bloomAvatar(sourceRect);
+  dialog.scrollTop=0;bloomAvatar(sourceRect,source);
   if(reduced.matches)dialog.classList.add('is-open');else requestAnimationFrame(()=>{if(dialog.open&&!closing)dialog.classList.add('is-open')});
   closeButton.focus({preventScroll:true});
  }

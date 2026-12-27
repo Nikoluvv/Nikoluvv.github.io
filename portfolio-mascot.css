@@ -411,3 +411,20 @@ header .profile-link:focus-visible{outline:2px solid var(--blue,#356bdf);outline
 /* Original Nico avatar: self-contained animated 2.5D illustration; outer geometry never moves. */
 header .profile-link img.avatar{width:36px;height:36px;flex:none;display:block;object-fit:contain;pointer-events:none;transform:none!important;transition:none!important}
 @media(max-width:610px){header .profile-link img.avatar{width:32px;height:32px}}
+/* V13 optional semantic model: separate from three ready actions; no automatic download. */
+.pm-layer .pm-semantic{padding:1px 15px 8px;background:var(--pm-chat-bg,#fff);color:var(--pm-chat-text,#191919)}
+.pm-layer .pm-semantic-row{display:flex;align-items:center;gap:7px;justify-content:space-between}
+#pm-semantic-status{font-size:10.5px;line-height:1.35;color:var(--pm-chat-muted,#737378);min-width:0;overflow-wrap:anywhere}
+.pm-layer .pm-semantic-toggle,.pm-layer .pm-semantic-actions button{flex:none;padding:6px 10px;min-height:30px;border-radius:999px;border:1px solid var(--pm-chat-outline,#d8d8dc);background:var(--pm-chat-control,#f3f3f5);color:var(--pm-chat-link,#005fc5);font:600 11px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.pm-layer .pm-semantic-toggle:hover,.pm-layer .pm-semantic-actions button:hover{background:var(--pm-chat-hover,#e7e7e9)}
+.pm-layer .pm-semantic-toggle[aria-pressed=true]{color:var(--pm-chat-text,#18181b);background:var(--pm-chat-control,#f3f3f5)}
+.pm-layer .pm-semantic-toggle:disabled{opacity:.55;cursor:default}
+.pm-semantic-consent[hidden],#pm-semantic-progress[hidden]{display:none!important}
+.pm-layer .pm-semantic-consent{margin:8px 0 2px;padding:10px;border:1px solid var(--pm-chat-line,#ebebed);border-radius:14px;background:var(--pm-chat-control,#f3f3f5)}
+.pm-layer .pm-semantic-consent p{font-size:11.5px;line-height:1.4;color:var(--pm-chat-text,#18181b);overflow-wrap:anywhere}
+.pm-layer .pm-semantic-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pm-layer .pm-semantic-actions button:first-child{background:var(--pm-chat-blue,#0866d9);color:#fff;border-color:transparent}
+.pm-layer #pm-semantic-progress{width:100%;height:4px;display:block;margin:7px 0 1px;accent-color:var(--pm-chat-blue,#0866d9)}
+.pm-layer .pm-narrow .pm-semantic{padding:3px 6px 7px}
+.pm-layer .pm-tiny .pm-semantic-row{flex-wrap:wrap}
+@media(max-width:610px){.pm-layer .pm-semantic{padding:1px 13px 7px}}
