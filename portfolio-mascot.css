@@ -328,3 +328,86 @@ body .pm-layer{position:absolute;inset:0 0 auto;height:0;z-index:auto}
 .pm-tiny .pm-settings,.pm-tiny .pm-form{display:grid;grid-template-columns:minmax(0,1fr)}
 .pm-tiny .pm-settings button,.pm-tiny .pm-send,.pm-tiny .pm-chip{overflow-wrap:anywhere;white-space:normal;min-width:0;padding:4px}
 .pm-tiny .pm-log{min-height:110px}
+
+/* V11 — compact native-feeling guided messaging surface. Local colors independent of the page. */
+.pm-layer .pm-panel{
+  --pm-chat-bg:#fff;--pm-chat-text:#18181b;--pm-chat-muted:#737378;--pm-chat-line:#ebebed;
+  --pm-chat-in:#ebebef;--pm-chat-in-text:#17171b;--pm-chat-blue:#0866d9;--pm-chat-link:#005fc5;
+  --pm-chat-control:#f3f3f5;--pm-chat-hover:#e7e7e9;--pm-chat-outline:#d8d8dc;
+  width:min(374px,calc(100vw - 28px));background:var(--pm-chat-bg);color:var(--pm-chat-text);
+  border:1px solid var(--pm-chat-line);border-radius:24px;
+  box-shadow:0 18px 56px #19213424,0 1px 5px #1e273316;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);
+}
+[data-theme=dark] .pm-layer .pm-panel{
+  --pm-chat-bg:#000;--pm-chat-text:#f5f5f7;--pm-chat-muted:#a1a1a6;--pm-chat-line:#242426;
+  --pm-chat-in:#222224;--pm-chat-in-text:#f5f5f7;--pm-chat-blue:#0871e2;--pm-chat-link:#78b7ff;
+  --pm-chat-control:#171719;--pm-chat-hover:#28282b;--pm-chat-outline:#37373b;
+  background:#000;color:var(--pm-chat-text);border-color:#303032;box-shadow:0 18px 64px #000b,0 0 0 1px #ffffff08;
+}
+.pm-layer .pm-panel-header{gap:10px;padding:15px 15px 13px;align-items:center;border-bottom:1px solid var(--pm-chat-line);background:var(--pm-chat-bg)}
+.pm-layer .pm-panel-portrait{
+  overflow:hidden;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  border:1px solid #dfe3e9;background:linear-gradient(155deg,#f0f3f9,#ccd9ec);
+  box-shadow:inset 0 1px 2px #ffffff8c;flex:none
+}
+[data-theme=dark] .pm-layer .pm-panel-portrait{background:linear-gradient(155deg,#36373b,#1a1a1d);border-color:#35353a;box-shadow:none}
+.pm-chat-portrait-art{display:block;width:35px;height:35px;overflow:hidden;pointer-events:none;image-rendering:pixelated}
+.pm-chat-portrait-art .pm-effects,.pm-chat-portrait-art .pm-step-b,.pm-chat-portrait-art .pm-wave-pose,.pm-chat-portrait-art .pm-held-arms,.pm-chat-portrait-art .pm-closed-eyes,.pm-chat-portrait-art .pm-surprise-face,.pm-chat-portrait-art .pm-laugh-mouth,.pm-chat-portrait-art .pm-phone-prop,.pm-chat-portrait-art .pm-laptop-prop,.pm-chat-portrait-art .pm-dust{display:none}
+.pm-layer .pm-panel-title h2{color:var(--pm-chat-text);font-size:15px;letter-spacing:-.025em;font-weight:720;line-height:1.28}
+.pm-layer .pm-panel-title p{color:var(--pm-chat-muted);font-size:10.5px;line-height:1.35;font-weight:450;margin-top:3px}
+.pm-layer .pm-close{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--pm-chat-control);color:var(--pm-chat-muted);font-size:22px;font-weight:400;line-height:1;border:0}
+.pm-layer .pm-close:hover{background:var(--pm-chat-hover);color:var(--pm-chat-text)}
+.pm-layer .pm-log{background:var(--pm-chat-bg);padding:16px 15px 10px;gap:8px;min-height:108px;max-height:250px;scrollbar-color:var(--pm-chat-outline) transparent;scrollbar-width:thin}
+.pm-layer .pm-line{max-width:90%;padding:10px 13px;border:0;border-radius:18px 18px 18px 7px;background:var(--pm-chat-in);color:var(--pm-chat-in-text);font-size:13px;font-weight:450;line-height:1.44;letter-spacing:-.004em;box-shadow:none}
+.pm-layer .pm-line.pm-visitor{border-radius:18px 18px 7px 18px;background:var(--pm-chat-blue);color:#fff;font-weight:480}
+.pm-layer .pm-line a,.pm-layer .pm-line button{color:var(--pm-chat-link);font-weight:620;text-decoration:underline;text-underline-offset:2px}
+.pm-layer .pm-quick{padding:3px 15px 13px;gap:6px;align-items:center;background:var(--pm-chat-bg)}
+.pm-layer .pm-chip{border-radius:999px;padding:6px 11px;min-height:31px;background:var(--pm-chat-control);border:1px solid var(--pm-chat-line);color:var(--pm-chat-link);font-size:11.5px;font-weight:620;letter-spacing:-.015em;transition:background .16s ease,color .16s ease}
+.pm-layer .pm-chip:hover{background:var(--pm-chat-hover);color:var(--pm-chat-text)}
+.pm-layer .pm-form{background:var(--pm-chat-bg);position:relative;padding:11px 15px 10px;gap:7px;align-items:center;border-top:1px solid var(--pm-chat-line)}
+.pm-layer .pm-input{height:39px;background:var(--pm-chat-bg);border:1px solid var(--pm-chat-outline);border-radius:999px;padding:8px 13px;color:var(--pm-chat-text);font-size:14px;letter-spacing:-.012em}
+.pm-layer .pm-input::placeholder{color:var(--pm-chat-muted);opacity:.88}
+.pm-layer .pm-input:focus{border-color:var(--pm-chat-blue);outline:2px solid #0871e224;outline-offset:1px}
+.pm-layer .pm-send{display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;background:var(--pm-chat-blue);color:white;box-shadow:none;flex:none;transition:filter .15s ease}
+.pm-layer .pm-send:hover{filter:brightness(1.13)}
+.pm-layer .pm-send svg{width:19px;height:19px}
+.pm-layer .pm-settings{background:var(--pm-chat-bg);padding:3px 15px 10px;border-top:0;gap:6px}
+.pm-layer .pm-settings button{color:var(--pm-chat-muted);font-size:10.5px;font-weight:500;letter-spacing:-.015em;text-decoration:none;border:0;border-radius:100px;padding:6px 9px;min-height:30px;background:transparent;transition:background .15s ease,color .15s ease}
+.pm-layer .pm-settings button:hover{background:var(--pm-chat-control);color:var(--pm-chat-text);text-decoration:none}
+.pm-layer .pm-settings button[disabled]{color:var(--pm-chat-muted);background:transparent}
+.pm-layer .pm-panel button:focus-visible,.pm-layer .pm-panel a:focus-visible{outline:2px solid var(--pm-chat-blue);outline-offset:2px}
+@media(max-width:610px){.pm-layer .pm-panel{width:calc(100vw - 24px);border-radius:22px}.pm-layer .pm-panel-header{padding:12px 13px 10px}.pm-layer .pm-log{max-height:180px;padding:13px}.pm-layer .pm-quick{padding:2px 13px 11px}.pm-layer .pm-form{padding:10px 13px 8px}.pm-layer .pm-settings{padding:2px 13px 8px}.pm-layer .pm-input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.pm-layer .pm-panel *{transition:none!important}}
+.pm-layer .pm-send:disabled{background:var(--pm-chat-control);color:var(--pm-chat-muted);cursor:default;filter:none;opacity:.82}
+
+/* Three ready actions, visible download/contact links; never fake a connection. */
+.pm-layer .pm-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pm-layer .pm-chip{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:7px 8px;white-space:nowrap;letter-spacing:-.02em}
+.pm-layer .pm-chip svg{flex:none}
+.pm-layer .pm-chip span{overflow:hidden;text-overflow:ellipsis}
+.pm-layer .pm-link-list{min-width:min(100%,216px)}
+.pm-layer .pm-link-list a{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:8px 9px;border-radius:10px;background:var(--pm-chat-bg);border:1px solid var(--pm-chat-line);text-decoration:none;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.pm-layer .pm-link-list a::after{content:"↗";font-size:12px;flex:none;opacity:.72}
+.pm-layer .pm-link-list a:hover{background:var(--pm-chat-control)}
+@media(max-width:360px){.pm-layer .pm-chip{font-size:10.5px;padding:6px;gap:4px}.pm-layer .pm-chip svg{width:12px;height:12px}}
+/* V11 profile header: icon-only; the existing About Me drawer remains the same accessible dialog. */
+header .profile-link{display:grid;place-items:center;flex:none;width:40px;height:40px;min-width:40px;min-height:40px;gap:0;padding:2px;border:0;border-radius:50%;background:transparent;transition:background .16s ease}
+header .profile-link .avatar{width:34px;height:34px;border-radius:50%;display:block;object-fit:contain;flex:none}
+header .profile-link:hover{background:#88888818}
+header .profile-link:focus-visible{outline:2px solid var(--blue,#356bdf);outline-offset:3px}
+@media(max-width:610px){header .profile-link{width:36px;height:36px;min-width:36px;min-height:36px}header .profile-link .avatar{width:31px;height:31px}}
+@media(prefers-reduced-motion:reduce){header .profile-link{transition:none!important}}
+/* Keep the newer mobile/pinch-zoom layout and compositor guard with the V11 palette. */
+.pm-layer .pm-panel.pm-narrow .pm-panel-header{padding:7px;gap:6px;background:var(--pm-chat-bg)}
+.pm-layer .pm-panel.pm-narrow .pm-quick{grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:5px;padding:6px}
+.pm-layer .pm-panel.pm-narrow .pm-form,.pm-layer .pm-panel.pm-narrow .pm-settings,.pm-layer .pm-panel.pm-narrow .pm-log{padding:6px}
+.pm-layer .pm-panel.pm-tiny .pm-quick{grid-template-columns:minmax(0,1fr)}
+.pm-layer .pm-panel.pm-tiny .pm-form,.pm-layer .pm-panel.pm-tiny .pm-settings{display:grid;grid-template-columns:minmax(0,1fr)}
+.pm-layer .pm-panel.pm-tiny .pm-send{justify-self:end}
+.pm-layer .pm-panel.pm-tiny .pm-line{max-width:100%}
+@media (max-width:760px),(pointer:coarse){.pm-layer .pm-panel{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 32px #0003}}
+/* Original Nico avatar: self-contained animated 2.5D illustration; outer geometry never moves. */
+header .profile-link img.avatar{width:36px;height:36px;flex:none;display:block;object-fit:contain;pointer-events:none;transform:none!important;transition:none!important}
+@media(max-width:610px){header .profile-link img.avatar{width:32px;height:32px}}

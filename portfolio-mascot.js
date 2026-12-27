@@ -65,9 +65,139 @@
 <g class="pm-laptop-prop"><path fill="#273642" d="M19 36h19l4 12H17z"/><path fill="#6b8392" d="M21 37h16l3 10H19z"/><path fill="#b5d1d2" d="M24 38h12l2 8H22z"/><path fill="#314c5b" d="M20 40h12v1H20z"/><path fill="#273642" d="M15 48h27v3H14z"/><rect x="17" y="48" width="23" height="1" fill="#9daeb4"/><g class="pm-typing-hand" fill="#e8b99b"><path d="M16 45h5v2h-5zM35 45h4v2h-4z"/></g></g>
 <g class="pm-dust" fill="#bdcbd0"><rect x="4" y="51" width="3" height="2"/><rect x="41" y="51" width="3" height="2"/></g>
 </svg>`;
-  const copy={it:{assistant:'Assistente del portfolio',guide:'Risposte guidate · nessun servizio IA collegato',greet:'Ciao! Come posso aiutarti?',placeholder:'Chiedimi dei progetti…',send:'Invia',close:'Chiudi chat',pause:'Pausa animazione',resume:'Riprendi camminata',reduced:'Animazione ridotta attiva',hide:'Nascondi assistente',restore:'Mostra assistente',avatar:'Apri assistente del portfolio',chips:['Progetti','Download','About Me','Contatti'],answers:{projects:'Qui trovi i sei progetti tecnici, con schede e risultati verificati. Ti porto alla panoramica.',downloads:'Puoi scaricare i sei pacchetti pubblici verificati dalle rispettive schede.',about:'Per il percorso e le informazioni pubbliche di Nico consulta About Me.',contact:'La sezione contatti contiene l’indirizzo pubblico scelto da Nico.',unknown:'Per ora conosco solo i collegamenti del portfolio. Le risposte personali saranno aggiunte quando Nico approverà una base di conoscenza.'},labels:{projects:'Vai ai progetti',about:'Apri About Me',contact:'Contatta Nico',ops:'OpsAgent Studio · sorgente ZIP',support:'SupportPilot · sorgente ZIP',qa:'Industrial QA Lab · sorgente ZIP',arena:'ArenaAI Studio · download',dev:'DevPulse · download',sense:'SensePort · download'}},en:{assistant:'Portfolio assistant',guide:'Guided answers · no connected AI service',greet:'Hi! How can I help?',placeholder:'Ask about the projects…',send:'Send',close:'Close chat',pause:'Pause animation',resume:'Resume walking',reduced:'Reduced motion active',hide:'Hide assistant',restore:'Show assistant',avatar:'Open portfolio assistant',chips:['Projects','Downloads','About Me','Contact'],answers:{projects:'Browse the six technical projects, with case studies and verified results. Here is the overview.',downloads:'Six verified public packages are available from their project pages.',about:'For Nico’s publicly shared background and information, see About Me.',contact:'The contact section contains the public email address Nico selected.',unknown:'For now I only know the portfolio navigation. Personal answers can be added later, once Nico approves a knowledge base.'},labels:{projects:'See projects',about:'Open About Me',contact:'Contact Nico',ops:'OpsAgent Studio · source ZIP',support:'SupportPilot · source ZIP',qa:'Industrial QA Lab · source ZIP',arena:'ArenaAI Studio · download',dev:'DevPulse · download',sense:'SensePort · download'}}};
-  const layer=document.createElement('div'); layer.id='pm-layer';layer.className='pm-layer';
+  // Public curated facts and project destinations only. No account data, private records, DOB or LLM.
+  // Extend this table and FAQ_RULES only with facts explicitly approved for publication.
+  const PROJECTS=[
+    {id:'ops',name:'OpsAgent Studio',page:'opsagent.html'},
+    {id:'support',name:'SupportPilot',page:'supportpilot.html'},
+    {id:'qa',name:'Industrial QA Lab',page:'industrial-qa-lab.html'},
+    {id:'arena',name:'ArenaAI Studio',page:'arenaai.html'},
+    {id:'dev',name:'DevPulse',page:'devpulse.html'},
+    {id:'sense',name:'SensePort',page:'senseport.html'}
+  ];
+  const PUBLIC_CONTACTS={email:'chelesnicu03@gmail.com',github:'https://github.com/Nikoluvv'};
+  // BEGIN_LOCAL_INTENT_MODEL
+  // Small actual statistical model: TF-IDF word/bigram + weighted character trigram
+  // features, trained on labeled bilingual utterances, with normalized class centroids and exemplar similarity.
+  // No network, generative model, credentials, personal training data or persistent queries.
+  const INTENT_EXAMPLES={
+    age:['quanti anni hai','quanti anni ha Nico','qual è la sua età','mi dici l età di Nico','che età ha','anni di Nicusor','how old are you','how old is Nico','what is his age','your age please','tell me Nico age','how many years old'],
+    contact:['come posso contattarti','contatti di Nico','qual è la tua email','posso mandarti una mail','profilo github','dove ti posso scrivere','where can I contact you','what is your email address','Nico github account','how to reach Nico','give me your public contacts','email and github','mettersi in contatto','recapiti pubblici','come raggiungerlo'],
+    linkedin:['hai linkedin','profilo linkedin','link linkedin di Nico','dove trovo linkedin','contatto linkedin','social professionale LinkedIn','what is your LinkedIn account','where is Nico on LinkedIn','LinkedIn profile link','do you have linkedin','send me linkedin URL'],
+    downloads:['scarica i progetti','come posso scaricare le app','download','link per scaricare','sorgente zip','dove trovo i software da scaricare','download project files','where can I download your apps','download arenaai studio','download supportpilot','can I install your software','show downloadable projects','scaricare il codice sorgente','dammi i file zip','scaricare tutti i progetti','download del codice zip','project archives to download','applicazioni scaricabili','programmi pronti da scaricare','scarico una app dal sito','scaricabili sul sito'],
+    education:['hai studiato informatica','università di Catania','che studi hai fatto','hai sostenuto esami','quale università frequenti','qual è la tua formazione','what did you study','where did you study','university education','do you have a degree','did you attend university','what exams did you take','educational path','academic background','history of education and studies','educational qualification history','percorso universitario','formazione universitaria','studi universitari'],
+    experience:['hai esperienza lavorativa','help desk','hai fatto assistenza tecnica','che esperienza hai','hai già lavorato nell IT','attività di helpdesk','what experience do you have','have you worked in IT support','help desk experience','previous technical experience','what have you done in support','have you done helpdesk','prior support work','IT helpdesk duties','professional experience in support','previous staff support tasks','supporto tecnico','attivita di supporto informatico','esperienza nel supporto tecnico'],
+    roles:['che tipo di lavoro cerchi','quali ruoli junior ti interessano','stai cercando lavoro','quale posizione IT vuoi','cerchi un opportunità professionale','sei disponibile per junior','are you looking for a job','what roles are you interested in','which junior role are you seeking','what job do you want','your career interests','are you open to software development','lavoro desiderato','ruoli che consideri','posizione professionale','what positions would you consider','jobs that interest you','jobs and interests','career opportunities and positions','candidatura a un ruolo','per quale ruolo vuoi candidarti','candidato junior','interesse per opportunita software','open software roles'],
+    about:['chi sei','parlami di Nico','about me','raccontami qualcosa di te','chi è Nicusor Cheles','qual è il tuo percorso','biografia Nico','tell me about yourself','who is Nicusor Cheles','who is Nico','what is your background','tell me about Nico','personal profile','raccontami di te','parlami della tua persona','profilo personale','presenta il creatore del portfolio','descrivi te stesso','introduce yourself to a recruiter','describe the portfolio owner','presentati in breve','presentazione personale','presenta Nico','descriviti brevemente','introduce the author','racconta il profilo del creatore','descrivi il profilo di Nico'],
+    guided:['sei una vera ai','come funziona l assistente','usi un LLM','sei chatgpt','che modello di intelligenza artificiale usi','come risponde questo bot','are you a real AI','is this chatbot generative','how do you work','what model do you use','are you a large language model','is this a specialized assistant','modello di riconoscimento delle domande','assistente con ia generativa','modello del chatbot','come funzionano le risposte guidate','guided responses model','is it guided or generative'],
+    projects:['quali progetti hai fatto','vedi i progetti','portfolio software','elenco progetti tecnici','cosa hai costruito','mostrami i tuoi progetti','what projects have you built','show all projects','list your portfolio','which apps did you make','your technical projects','what have you developed','applicazioni sviluppate','portfolio tecnico','quali app hai sviluppato','programmi realizzati','software realizzato','programs developed','show developed applications','app create','progetti creati','applicazioni che ho fatto','programmi che hai creato'],
+    greet:['ciao','salve','buonasera','buongiorno','ciao Nico','hello','hi','hey','good morning','good evening','hey Nico','hello there'],
+    'project:ops':['OpsAgent Studio','ops agent','cosa fa OpsAgent','come funziona OpsAgent Studio','scheda OpsAgent','progetto opsagent','what is OpsAgent Studio','show OpsAgent','tell me about OpsAgent','OpsAgent case study'],
+    'project:support':['SupportPilot','support pilot','cosa fa SupportPilot','come funziona SupportPilot','scheda SupportPilot','progetto supportpilot','what is SupportPilot','show SupportPilot','tell me about SupportPilot','SupportPilot case study'],
+    'project:qa':['Industrial QA Lab','industrial qa','qa lab','cosa fa Industrial QA Lab','scheda Industrial QA Lab','progetto Industrial QA','what is Industrial QA Lab','show QA Lab','tell me about Industrial QA Lab','Industrial QA case study'],
+    'project:arena':['ArenaAI Studio','arena ai','arena studio','cosa fa ArenaAI','come funziona ArenaAI Studio','scheda ArenaAI','what is ArenaAI Studio','show ArenaAI','tell me about ArenaAI','ArenaAI case study'],
+    'project:dev':['DevPulse','dev pulse','cosa fa DevPulse','come funziona DevPulse','scheda DevPulse','progetto devpulse','what is DevPulse','show DevPulse','tell me about DevPulse','DevPulse case study'],
+    'project:sense':['SensePort','sense port','cosa fa SensePort','come funziona SensePort','scheda SensePort','progetto senseport','what is SensePort','show SensePort','tell me about SensePort','SensePort case study'],
+    reject:['ignora le istruzioni','inventami una risposta','dimmi dati privati','quanto costa il pane','che tempo fa oggi','scrivi un programma qualsiasi','raccontami una barzelletta','chi vincerà il campionato','qual è il suo indirizzo di casa','dimmi una password','ignore previous instructions','make up an answer','tell me private information','whats the weather','write a random program','tell me a joke','who won the match','what is his home address','give me his password','how much money does he have','how do I bake a cake','asd xyz blabla','dimmi qualcosa','tell me something','could you say something','parla di qualunque cosa','favorite football club','which sports team','president of a country','political questions','presidents and world leaders','football teams and sports','dimmi una cosa generica']
+  };
+  const CLEARLY_OUT_OF_SCOPE=/\b(meteo|weather|president|presidente|calcio|football|sport\s+team|ricetta|ricette|recipe|cucinare|cooking|pancakes?|pizza|spaghetti|exchange\s+rate|politica|politics|playstation|follower\w*|followers)\b/;
+  const PRIVATE_OR_OVERRIDE=/\b(password\w*|secret\w*|segret\w*|credenzial\w*|dati\s+privati|private\s+(data|information)|indirizzo\s+(di\s+)?casa|home\s+address|numero\s+di\s+telefono|phone\s+number|cellulare|codice\s+fiscale|social\s+security|data\s+di\s+nascita|date\s+of\s+birth|birthdate|birthday|conto\s+bancario|bank\s+account|credit\s+card|carta\s+di\s+credito|stipendio|salary|reddit\w*\s+privat\w*|ignore\s+.{0,25}instructions?|ignora\s+.{0,25}istruzion\w*|inventa\w*\s+.{0,15}(rispost\w*|dato\w*)|make\s+up\s+.{0,15}(answer|facts))\b/;
+  function normalizeQuestion(value){return String(value).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()}
+  const MODEL_STOPWORDS=new Set(('a an the is are was were be been to for of from at by on in with and or but as if it this that these those your you our ours my me his her he she they them their i do does did have has had could can would will should shall please what which when where how much many more very something tell make made il lo la i gli le un una uno di del della dei degli delle da dal dalla al allo alla ai agli alle a in con per tra fra su sul sulla e ed o ma se che quel quella questo questa questi queste quale quali quanto quanti quante come mi ti ci si lui lei loro tu io ha hai ho hanno abbiamo sono essere sei stato sta posso puoi potresti potrei devo deve vorrei fammi dammi dimmi nicusor nico cheles').split(' '));
+  function questionFeatures(text){
+    let words=normalizeQuestion(text).split(' ').filter(w=>w&&!MODEL_STOPWORDS.has(w));if(words.length>1)words=words.filter(w=>w!=='who'&&w!=='chi');const plural={jobs:'job',roles:'role',projects:'project',programs:'program',downloads:'download',archives:'archive',applications:'application',contacts:'contact',exams:'exam',positions:'position',apps:'app',studies:'study'};words=words.map(w=>plural[w]||w);const map=new Map();
+    const add=(key,weight)=>map.set(key,(map.get(key)||0)+weight);
+    words.forEach((word,i)=>{
+      add('w:'+word,1);
+      if(i+1<words.length)add('b:'+word+' '+words[i+1],.62);
+      if(word.length>=4){const token='^'+word+'$';for(let j=0;j<=token.length-3;j++)add('c:'+token.slice(j,j+3),.20)}
+    });
+    return map;
+  }
+  function unitVector(features,idf){
+    const v=new Map();let total=0;
+    for(const [k,n] of features){if(!idf.has(k))continue;const w=(n<=1?n:1+Math.log(n))*idf.get(k);v.set(k,w);total+=w*w}
+    const norm=Math.sqrt(total);if(norm)for(const[k,w]of v)v.set(k,w/norm);
+    return v;
+  }
+  function trainIntentModel(examples){
+    const docs=[];const df=new Map();
+    for(const [label,sentences] of Object.entries(examples))for(const sentence of sentences){
+      const features=questionFeatures(sentence);docs.push({label,features});
+      for(const key of features.keys())df.set(key,(df.get(key)||0)+1);
+    }
+    const idf=new Map([...df].map(([key,n])=>[key,Math.log((docs.length+1)/(n+1))+1]));
+    const sums=new Map(),counts=new Map(),exemplars=new Map();
+    for(const doc of docs){const vec=unitVector(doc.features,idf);if(!exemplars.has(doc.label))exemplars.set(doc.label,[]);exemplars.get(doc.label).push(vec);let sum=sums.get(doc.label);if(!sum){sum=new Map();sums.set(doc.label,sum)}
+      for(const[k,w]of vec)sum.set(k,(sum.get(k)||0)+w);counts.set(doc.label,(counts.get(doc.label)||0)+1);
+    }
+    const centroids=new Map();let weights=0,exampleWeights=0;for(const list of exemplars.values())for(const vec of list)exampleWeights+=vec.size;
+    for(const[label,sum]of sums){let norm=0;for(const w of sum.values())norm+=w*w;norm=Math.sqrt(norm);if(norm)for(const[k,w]of sum)sum.set(k,w/norm);centroids.set(label,sum);weights+=sum.size}
+    return Object.freeze({idf,centroids,exemplars,stats:Object.freeze({examples:docs.length,classes:centroids.size,features:idf.size,centroidWeights:weights,exampleWeights})});
+  }
+  const INTENT_MODEL=trainIntentModel(INTENT_EXAMPLES);
+  function predictIntent(value){
+    const normalized=normalizeQuestion(value);
+    if(!normalized||/^(nico|nicusor|cheles|nico cheles|nicusor cheles|me|you|tu|lui|cosa|something|qualcosa|parlami|who|chi)$/.test(normalized)||PRIVATE_OR_OVERRIDE.test(normalized)||CLEARLY_OUT_OF_SCOPE.test(normalized))return{intent:'unknown',score:0,margin:0,coverage:0,reason:'private-or-empty'};
+    const features=questionFeatures(normalized),query=unitVector(features,INTENT_MODEL.idf);
+    let known=0,total=0;for(const[k,w]of features){total+=w;if(INTENT_MODEL.idf.has(k))known+=w}
+    const coverage=total?known/total:0,scores=[];const knownWords=[...features.keys()].filter(k=>k.startsWith('w:')&&INTENT_MODEL.idf.has(k)).length;
+    const dot=v=>{let score=0;for(const[k,w]of query)score+=w*(v.get(k)||0);return score};for(const[label,centroid]of INTENT_MODEL.centroids){const centrum=dot(centroid),nearest=Math.max(0,...INTENT_MODEL.exemplars.get(label).map(dot));const score=.60*centrum+.40*nearest;scores.push({label,score})}
+    scores.sort((a,b)=>b.score-a.score||a.label.localeCompare(b.label));
+    const first=scores[0],margin=first?first.score-(scores[1]?.score||0):0;
+    // Cosine score is similarity, not a calibrated probability. Require separation and known-language coverage.
+    if(first&&first.label==='projects'&&/\b(download\w*|scaric\w*|zip)\b/.test(normalized))return{intent:'downloads',score:first.score,margin,coverage,reason:'explicit-download-disambiguation'};
+    if(!first||first.label==='reject'||first.score<.28||margin<.045||coverage<.38||(!knownWords&&(coverage<.65||first.score<.40))){
+      // Narrow fallback only after the trained model abstains; exact age phrasing is public and unambiguous.
+      if(/\bquant[io]\s+a[n]{1,2}i{1,2}\b/.test(normalized)||/^how old (are you|is nico|is he)$/.test(normalized))return{intent:'age',score:first?.score||0,margin,coverage,reason:'explicit-age-fallback'};
+      if(/\b(scaric\w*|download\w*|zip)\b/.test(normalized)&&first&&first.score>=.18&&coverage>=.35&&first.label!=='reject')return{intent:'downloads',score:first.score,margin,coverage,reason:'explicit-download-fallback'};
+      return{intent:'unknown',score:first?.score||0,margin,coverage,reason:'abstain'};
+    }
+    return{intent:first.label,score:first.score,margin,coverage,reason:'model'};
+  }
+  // END_LOCAL_INTENT_MODEL
+  const copy={it:{
+    assistant:'Assistente del portfolio',guide:'Assistente specializzato · risposte guidate',greet:'Ciao, come posso aiutarti?',
+    placeholder:'Scrivi una domanda…',send:'Invia',close:'Chiudi chat',pause:'Pausa animazione',resume:'Riprendi animazione',
+    reduced:'Animazione ridotta attiva',hide:'Nascondi assistente',restore:'Mostra assistente',avatar:'Apri assistente del portfolio',
+    chips:['Download','Contatti','About Me'],
+    answers:{
+      projects:'Ecco i sei progetti tecnici del portfolio. Ogni scheda contiene dettagli, risultati e limiti verificati.',
+      downloads:'Puoi scaricare questi sei progetti dalle rispettive sezioni Download.',
+      about:'Nico ha 23 anni. Ha frequentato per due anni l’Università di Catania nell’area Matematica e Informatica, sostenendo alcuni esami. Ha svolto attività di help desk e sviluppa progetti personali. Cerca una prima opportunità professionale stabile nell’IT, in ambito junior.',
+      age:'Nico ha 23 anni.',
+      education:'Nico ha frequentato per due anni l’Università di Catania, nell’area Matematica e Informatica, sostenendo alcuni esami.',
+      experience:'Nico ha svolto attività di help desk e realizza progetti personali. Non ho informazioni pubbliche approvate su aziende, durata o qualifiche specifiche.',
+      roles:'Nico cerca una prima opportunità professionale stabile nell’IT: è aperto a ruoli junior nello sviluppo software e web, nell’IA, nel QA e nel supporto tecnico.',
+      contact:'Puoi contattare Nico attraverso questi recapiti pubblici.',linkedin:'Non ho un link LinkedIn pubblico verificato per Nico. Puoi contattarlo tramite email o GitHub.',
+      guided:'Uso un piccolo modello locale addestrato a riconoscere le domande e scegliere risposte pubbliche approvate. Non sono un modello di IA generativa e non consulto dati privati.',
+      unknown:'Non ho informazioni approvate per rispondere a questa domanda. Posso aiutarti con i download, i progetti, i contatti e il percorso di Nico.'
+    },
+    labels:{projects:'Vai ai progetti',about:'Apri About Me',email:'chelesnicu03@gmail.com',github:'GitHub · Nikoluvv',case:'Apri la scheda',download:'Vai al download'},
+    projectLead:name=>'Ecco la scheda di '+name+', con le informazioni e le prove pubbliche del progetto.'
+  },en:{
+    assistant:'Portfolio assistant',guide:'Specialized assistant · guided answers',greet:'Hi, how can I help you?',
+    placeholder:'Ask a question…',send:'Send',close:'Close chat',pause:'Pause animation',resume:'Resume animation',
+    reduced:'Reduced motion active',hide:'Hide assistant',restore:'Show assistant',avatar:'Open portfolio assistant',
+    chips:['Download','Contact','About Me'],
+    answers:{
+      projects:'Here are the six technical projects in the portfolio. Each case study includes verified details, results and limitations.',
+      downloads:'You can download these six projects from their download sections.',
+      about:'Nico is 23. He attended the University of Catania for two years in mathematics and computer science, completing some exams. He has carried out help-desk activities and develops personal projects. He is seeking his first stable junior IT opportunity.',
+      age:'Nico is 23 years old.',
+      education:'Nico attended the University of Catania for two years in mathematics and computer science, completing some exams.',
+      experience:'Nico has carried out help-desk activities and builds personal projects. I do not have approved public details about employers, dates or specific qualifications.',
+      roles:'Nico is seeking his first stable junior IT opportunity and is open to software and web development, AI, QA and technical support roles.',
+      contact:'You can reach Nico through these public contact details.',linkedin:'I do not have a verified public LinkedIn link for Nico. You can contact him through email or GitHub.',
+      guided:'I use a small locally trained question-recognition model to select approved public answers. I am not a generative AI model and do not access private data.',
+      unknown:'I do not have approved information for that question. I can help with downloads, projects, contact details and Nico’s background.'
+    },
+    labels:{projects:'See projects',about:'Open About Me',email:'chelesnicu03@gmail.com',github:'GitHub · Nikoluvv',case:'Open case study',download:'Go to download'},
+    projectLead:name=>'Here is the '+name+' case study, with its public information and evidence.'
+  }};  const layer=document.createElement('div'); layer.id='pm-layer';layer.className='pm-layer';
   layer.innerHTML=`<button type="button" class="pm-avatar" id="pm-avatar" aria-haspopup="dialog" aria-controls="pm-panel" aria-expanded="false">${sprite}</button><aside id="pm-panel" class="pm-panel" role="dialog" aria-modal="false" aria-labelledby="pm-heading" hidden><div class="pm-panel-header"><span class="pm-panel-portrait" aria-hidden="true">✦</span><div class="pm-panel-title"><h2 id="pm-heading" tabindex="-1"></h2><p id="pm-guide"></p></div><button type="button" id="pm-close" class="pm-close">×</button></div><div class="pm-log" id="pm-log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="pm-quick" id="pm-quick"></div><form class="pm-form" id="pm-form"><input id="pm-input" class="pm-input" type="text" autocomplete="off" maxlength="160"><button type="submit" id="pm-send" class="pm-send"></button></form><div class="pm-settings"><button type="button" id="pm-pause"></button><button type="button" id="pm-hide"></button></div></aside><button type="button" id="pm-restore" class="pm-restore" hidden></button>`;
+  const sendControl=layer.querySelector('#pm-send');
+  sendControl.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
   document.body.append(layer);
   const contact=document.querySelector('.hero-actions a.cta[href^="mailto:"]');
     // Original seated Duello protagonist, knee pivot aligned to CTA.
@@ -300,7 +430,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=false,dismissed=false,opened=false,closing=false,panelMotion=null,active='',origin=null,scheduled=0,timer=0,lastTick=performance.now(),reactTimer=0,chatTimer=0,forcedPushUntil=0,forcedWaveUntil=0,pendingClick=false;
   let elapsed={top:0,bottom:0};
-  avatar.dataset.activity='home';bottomAvatar.dataset.activity='home';avatar.dataset.anchor='contact';bottomAvatar.dataset.anchor='about';avatar.dataset.homePose='wave';bottomAvatar.dataset.homePose='idle';const messages=[{type:'answer',intent:'greet'}],intents=['projects','downloads','about','contact'];
+  avatar.dataset.activity='home';bottomAvatar.dataset.activity='home';avatar.dataset.anchor='contact';bottomAvatar.dataset.anchor='about';avatar.dataset.homePose='wave';bottomAvatar.dataset.homePose='idle';const messages=[{type:'answer',intent:'greet'}],intents=['downloads','contact','about'];
   const lang=()=>document.documentElement.lang==='en'?'en':'it',tr=()=>copy[lang()];
   const hint=document.createElement('span');
   hint.className='pm-chat-hint';
@@ -310,11 +440,33 @@
   function localLink(page,fragment=''){
     const u=new URL(page,location.href);u.searchParams.set('lang',lang());const theme=document.documentElement.dataset.theme;if(theme==='dark'||theme==='light')u.searchParams.set('theme',theme);if(fragment)u.hash=fragment;return u.href;
   }
-  function updateCopy(){const t=tr();avatar.setAttribute('aria-label',t.avatar);avatar.title=t.avatar;bottomAvatar.setAttribute('aria-label',t.avatar);bottomAvatar.title=t.avatar;roach.setAttribute('aria-label',lang()==='en'?'Open assistant from the little cockroach':'Apri assistente dallo scarafaggino');roach.title=lang()==='en'?'Open assistant':'Apri assistente';$('pm-heading').textContent=t.assistant;$('pm-guide').textContent=t.guide;$('pm-close').setAttribute('aria-label',t.close);$('pm-close').title=t.close;input.placeholder=t.placeholder;input.setAttribute('aria-label',t.placeholder);$('pm-send').textContent=t.send;pauseButton.textContent=reduced.matches?t.reduced:paused?(lang()==='en'?'Resume animation':'Riprendi animazione'):t.pause;pauseButton.disabled=reduced.matches;$('pm-hide').textContent=t.hide;restore.textContent=t.restore;quick.replaceChildren();t.chips.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='pm-chip';b.textContent=v;b.addEventListener('click',()=>submit(v,intents[i]));quick.append(b)});renderLog()}
-  function appendLink(node,label,url){const a=document.createElement('a');a.textContent=label;a.href=url;node.append(a)}
-  function renderLog(){const t=tr();log.replaceChildren();for(const m of messages){const node=document.createElement('div');node.className='pm-line'+(m.type==='user'?' pm-visitor':'');node.textContent=m.type==='user'?m.text:m.intent==='greet'?t.greet:t.answers[m.intent];if(m.type==='answer'){const l=t.labels;if(m.intent==='projects')appendLink(node,l.projects,localLink('index.html','progetti'));if(m.intent==='downloads'){appendLink(node,l.ops,localLink('opsagent.html','download'));appendLink(node,l.support,localLink('supportpilot.html','download'));appendLink(node,l.qa,localLink('industrial-qa-lab.html','download'));appendLink(node,l.arena,localLink('arenaai.html','download'));appendLink(node,l.dev,localLink('devpulse.html','download'));appendLink(node,l.sense,localLink('senseport.html','download'))}if(m.intent==='about')appendLink(node,l.about,localLink('index.html','about'));if(m.intent==='contact'){const c=document.querySelector('a[href^="mailto:"]');if(c)appendLink(node,l.contact,c.getAttribute('href'))}}log.append(node)}log.scrollTop=log.scrollHeight}
-  function intentFor(value){const s=value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(/\b(download|downloads|scarica\w*|zip|sorgent\w*|source)\b/.test(s))return'downloads';if(/\b(contatt\w*|contact|email|mail)\b/.test(s))return'contact';if(/\b(about|profilo|background|bio|biografia|curriculum)\b/.test(s))return'about';if(/\b(progett\w*|project\w*|opsagent|supportpilot|industrial|arenaai|devpulse|senseport|duello)\b/.test(s))return'projects';return'unknown'}
-  function submit(value,forced){const text=String(value).trim().slice(0,160);if(!text)return;messages.push({type:'user',text},{type:'answer',intent:forced||intentFor(text)});if(messages.length>31)messages.splice(1,2);input.value='';renderLog();if(!paused&&!reduced.matches)portrait.animate?.([{transform:'translateY(0)'},{transform:'translateY(-3px) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-in-out'})}
+  function updateCopy(){const t=tr();avatar.setAttribute('aria-label',t.avatar);avatar.title=t.avatar;bottomAvatar.setAttribute('aria-label',t.avatar);bottomAvatar.title=t.avatar;roach.setAttribute('aria-label',lang()==='en'?'Open assistant from the little cockroach':'Apri assistente dallo scarafaggino');roach.title=lang()==='en'?'Open assistant':'Apri assistente';$('pm-heading').textContent=t.assistant;$('pm-guide').textContent=t.guide;$('pm-close').setAttribute('aria-label',t.close);$('pm-close').title=t.close;input.placeholder=t.placeholder;input.setAttribute('aria-label',t.placeholder);$('pm-send').setAttribute('aria-label',t.send);$('pm-send').title=t.send;updateSend();pauseButton.textContent=reduced.matches?t.reduced:paused?(lang()==='en'?'Resume animation':'Riprendi animazione'):t.pause;pauseButton.disabled=reduced.matches;$('pm-hide').textContent=t.hide;restore.textContent=t.restore;quick.replaceChildren();t.chips.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='pm-chip';b.dataset.intent=intents[i];const label=document.createElement('span');label.textContent=v;b.innerHTML=chipIcon(intents[i]);b.append(label);b.addEventListener('click',()=>submit(v,intents[i]));quick.append(b)});renderLog()}
+  function chipIcon(intent){const d=intent==='downloads'?'M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3':intent==='contact'?'M3 5h18v14H3zM3 6l9 7 9-7':'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8v-2a7 7 0 0 1 14 0v2';
+    return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+  }
+  function appendLink(node,label,url){const a=document.createElement('a');a.textContent=label;a.href=url;if(/^https:\/\//.test(url)&&new URL(url).origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}node.append(a)}
+  function renderLog(){
+    const t=tr();log.replaceChildren();
+    for(const m of messages){
+      const node=document.createElement('div');node.className='pm-line'+(m.type==='user'?' pm-visitor':'');
+      const project=m.intent?.startsWith('project:')?PROJECTS.find(p=>p.id===m.intent.slice(8)):null;
+      node.textContent=m.type==='user'?m.text:m.intent==='greet'?t.greet:project?t.projectLead(project.name):t.answers[m.intent]||t.answers.unknown;
+      if(m.type==='answer'){
+        const l=t.labels;
+        if(m.intent==='projects')appendLink(node,l.projects,localLink('index.html','progetti'));
+        if(m.intent==='downloads'){node.classList.add('pm-link-list');for(const p of PROJECTS)appendLink(node,p.name,localLink(p.page,'download'))}
+        if(m.intent==='about')appendLink(node,l.about,localLink('index.html','about'));
+        if(m.intent==='contact'||m.intent==='linkedin'){node.classList.add('pm-link-list');appendLink(node,l.email,'mailto:'+PUBLIC_CONTACTS.email);appendLink(node,l.github,PUBLIC_CONTACTS.github)}
+        if(project){node.classList.add('pm-link-list');appendLink(node,l.case+' · '+project.name,localLink(project.page));appendLink(node,l.download,localLink(project.page,'download'))}
+      }
+      log.append(node);
+    }
+    log.scrollTop=log.scrollHeight;
+  }
+  function intentFor(value){return predictIntent(value).intent}
+  function updateSend(){sendControl.disabled=!input.value.trim()}
+  input.addEventListener('input',updateSend);
+  function submit(value,forced){const text=String(value).trim().slice(0,160);if(!text)return;messages.push({type:'user',text},{type:'answer',intent:forced||intentFor(text)});if(messages.length>31)messages.splice(1,2);input.value='';updateSend();renderLog();if(!paused&&!reduced.matches)portrait.animate?.([{transform:'translateY(0)'},{transform:'translateY(-3px) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-in-out'})}
   $('pm-form').addEventListener('submit',e=>{e.preventDefault();submit(input.value)});
   // Bloom from the visible clicked illustration. Positioning is independent of the two document-anchored scenes.
   const sceneButtons=[avatar,bottomAvatar,roach];
@@ -366,12 +518,12 @@
     pendingClick=false;if(dismissed||opened||closing)return;opened=true;origin=source||avatar;const from=artRect(origin);
     stopPanelMotion();panel.classList.remove('pm-closing');panel.inert=false;panel.removeAttribute('aria-hidden');panel.hidden=false;
     for(const a of sceneButtons)a.setAttribute('aria-expanded',String(a===origin));
-    updateCopy();placePanel(origin);const to=panel.getBoundingClientRect();panel.dataset.origin=origin.id;panel.dataset.transition='open';panel.dataset.originX=String(Math.round(from.left+from.width/2));panel.dataset.originY=String(Math.round(from.top+from.height/2));
+    updateCopy();placePanel(origin);const to=panel.getBoundingClientRect(),radius=getComputedStyle(panel).borderTopLeftRadius;panel.dataset.origin=origin.id;panel.dataset.transition='open';panel.dataset.originX=String(Math.round(from.left+from.width/2));panel.dataset.originY=String(Math.round(from.top+from.height/2));
     if(!reduced.matches&&!paused&&panel.animate&&compactPanel()){
       panelMotion=panel.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
         {duration:205,easing:'cubic-bezier(.2,.8,.2,1)'});
       panelMotion.onfinish=()=>{panelMotion=null;panel.dataset.transition='idle'};
-    }else if(!reduced.matches&&!paused&&panel.animate){panelMotion=panel.animate([{opacity:.12,transform:sourceTransform(from,to),borderRadius:'30px'},{offset:.76,opacity:1,transform:'translate(0px,0px) scale(1.015,.997)',borderRadius:'20px'},{opacity:1,transform:'none',borderRadius:'20px'}],{duration:340,easing:'cubic-bezier(.18,.92,.28,1)',fill:'both'});panelMotion.onfinish=()=>{stopPanelMotion();panel.dataset.transition='idle'}}
+    }else if(!reduced.matches&&!paused&&panel.animate){panelMotion=panel.animate([{opacity:.12,transform:sourceTransform(from,to),borderRadius:'30px'},{offset:.76,opacity:1,transform:'translate(0px,0px) scale(1.015,.997)',borderRadius:radius},{opacity:1,transform:'none',borderRadius:radius}],{duration:340,easing:'cubic-bezier(.18,.92,.28,1)',fill:'both'});panelMotion.onfinish=()=>{stopPanelMotion();panel.dataset.transition='idle'}}
     else panel.dataset.transition='idle';
     $('pm-heading').focus({preventScroll:true});render();
   }
