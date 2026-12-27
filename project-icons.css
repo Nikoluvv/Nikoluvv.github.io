@@ -1,0 +1,9 @@
+.icon-arenaai{--mark:url("assets/arenaai.png")}
+.icon-devpulse{--mark:url("assets/devpulse.svg")}
+.icon-senseport{--mark:url("assets/senseport.png")}
+.project-name::before{content:"";display:inline-block;width:1.32em;height:1.32em;background:var(--mark) center/contain no-repeat;vertical-align:-.29em;margin-right:.38em;filter:drop-shadow(0 2px 3px #14244820)}h1.project-name::before{width:1em;height:1em;vertical-align:-.13em;margin-right:.24em}
+.project .thumb.arenaai-thumb{background:#121c37 url(assets/arenaai-cover.svg) center right/100% auto no-repeat}
+.project .thumb.devpulse-thumb{background:#043138 url(assets/devpulse-cover.svg) center right/100% auto no-repeat}
+.project .thumb:is(.arenaai-thumb,.devpulse-thumb){container-type:inline-size}
+.cover-label{position:absolute;left:7%;top:50%;transform:translateY(-50%);color:white;display:grid;gap:6px;font-size:clamp(14px,5.8cqw,24px);letter-spacing:-.045em;font-weight:780}
+.project .thumb .cover-label img{width:clamp(26px,11cqw,42px);height:auto;box-shadow:0 3px 12px #0003;border-radius:25%}
