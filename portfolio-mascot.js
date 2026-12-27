@@ -532,6 +532,11 @@
     const previous=messages[messages.length-1]?.intent||'';
     const last=/^knowledge:p([0-5])[it]?$/.exec(previous);
     const question=normalizeQuestion(text);
+    // Employment questions are distinct from work on personal projects.
+    if(!/\b(progett\w*|projects?|app|software)\b/.test(question) &&
+      /\b(mansioni|esperienz\w* (?:di lavoro|lavorativ\w*|professional\w*)|lavori precedenti|ha lavorato|hai lavorato|work experience|professional experience|previous jobs?|previous roles?|job duties|past employment)\b/.test(question)){
+      return {intent:'experience',prediction};
+    }
     if(last && knowledge){
       const base='knowledge:p'+last[1];
       if(/^(e |and )?(come (lo |la |si |posso )?(installo|installa|scarico|scarica|avvio|avvia)|dove (lo |la |si )?(scarico|scarica|trovo)|quali (sono i )?requisiti( servono)?|how (do i|can i|to) (install|download|run) (it|this)|where can i download it|what are the requirements)$/.test(question))return{intent:base+'i',prediction};
