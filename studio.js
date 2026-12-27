@@ -125,7 +125,8 @@ function signatureAnimator(ink) {
   return animateSignature;
 }
 const animateSignature = signatureAnimator(mainInk);
-signatureAnimator(headerInk);
+const animateHeader = signatureAnimator(headerInk);
+headerInk.closest('.brand').addEventListener('click', () => animateHeader(false, true));
 signature.addEventListener('click',()=>{
   collapsed = !collapsed;
   animateSignature(collapsed);
